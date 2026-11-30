@@ -407,28 +407,29 @@
   short_fa: مدت حمله
   text_fa: هر حمله تقریباً چقدر طول کشید تا کاملاً حالتان سر جایش بیاید؟
   rationale_fa: >-
-    حملات پانیک معمولاً ظرف چند دقیقه اوج می‌گیرند و فروکش می‌کنند؛ رویدادهای
-    چندثانیه‌ای و کلیشه‌ای بیشتر با تشنج یا آریتمی، و علائمی که تا خوردن غذا
-    ادامه دارند با افت قند سازگارند.
-  evidence: [DSM5TR-PANIC.s1, TINUPER-2016-SHE.s1, ADA-2026-HYPO.s2]
+    مدت تا بهبود کامل به افتراق کمک می‌کند. زمان اوج علائم و بهبود بعد از غذا
+    جداگانه ثبت می‌شوند.
+  evidence: [DSM5TR-PANIC.s1, TINUPER-2016-SHE.s1]
   parts:
     - id: length
       kind: single
       skip_update: [unknown]
       options:
-        - {id: seconds, label_fa: چند ثانیه تا یکی دو دقیقه, keywords: [چند ثانیه, یک دقیقه, یکی دو دقیقه, خیلی کوتاه, seconds]}
-        - {id: minutes, label_fa: حدود ۵ تا ۳۰ دقیقه, keywords: [چند دقیقه, ده دقیقه, ربع ساعت, نیم ساعت, ۱۰ دقیقه, 10 دقیقه, minutes]}
-        - {id: long, label_fa: بیش از یک ساعت یا تا وقتی چیزی خوردم, keywords: [یک ساعت, چند ساعت, تا صبح, تا چیزی خوردم, hours]}
+        - {id: seconds, label_fa: کمتر از ۲ دقیقه, keywords: [چند ثانیه, یک دقیقه, seconds]}
+        - {id: two_to_five, label_fa: از ۲ تا کمتر از ۵ دقیقه, keywords: [دو دقیقه, سه دقیقه, چهار دقیقه]}
+        - {id: minutes, label_fa: از ۵ تا کمتر از ۳۰ دقیقه, keywords: [پنج دقیقه, ده دقیقه, ربع ساعت, ۱۰ دقیقه, 10 دقیقه]}
+        - {id: thirty_to_sixty, label_fa: از ۳۰ تا کمتر از ۶۰ دقیقه, keywords: [نیم ساعت, چهل دقیقه, چهل و پنج دقیقه]}
+        - {id: long, label_fa: ۶۰ دقیقه یا بیشتر, keywords: [یک ساعت, چند ساعت, تا صبح, hours]}
         - {id: unknown, label_fa: یادم نیست, keywords: [یادم نیست, نمی‌دانم]}
       likelihood:
-        npa:                {seconds: 0.15, minutes: 0.75, long: 0.10}
-        arrhythmia:         {seconds: 0.45, minutes: 0.40, long: 0.15}
-        reflex_orthostatic: {seconds: 0.60, minutes: 0.35, long: 0.05}
-        sleep_breathing:    {seconds: 0.55, minutes: 0.40, long: 0.05}
-        seizure:            {seconds: 0.75, minutes: 0.20, long: 0.05}
-        nightmare_ptsd:     {seconds: 0.25, minutes: 0.65, long: 0.10}
-        substance:          {seconds: 0.15, minutes: 0.55, long: 0.30}
-        hypoglycemia:       {seconds: 0.10, minutes: 0.45, long: 0.45}
-        thyrotoxicosis:     {seconds: 0.15, minutes: 0.60, long: 0.25}
-        vestibular:         {seconds: 0.70, minutes: 0.25, long: 0.05}
-        anemia:             {seconds: 0.30, minutes: 0.50, long: 0.20}
+        npa:                {seconds: 0.135, two_to_five: 0.090, minutes: 0.675, thirty_to_sixty: 0.010, long: 0.090}
+        arrhythmia:         {seconds: 0.405, two_to_five: 0.085, minutes: 0.360, thirty_to_sixty: 0.015, long: 0.135}
+        reflex_orthostatic: {seconds: 0.540, two_to_five: 0.095, minutes: 0.315, thirty_to_sixty: 0.005, long: 0.045}
+        sleep_breathing:    {seconds: 0.495, two_to_five: 0.095, minutes: 0.360, thirty_to_sixty: 0.005, long: 0.045}
+        seizure:            {seconds: 0.675, two_to_five: 0.095, minutes: 0.180, thirty_to_sixty: 0.005, long: 0.045}
+        nightmare_ptsd:     {seconds: 0.225, two_to_five: 0.090, minutes: 0.585, thirty_to_sixty: 0.010, long: 0.090}
+        substance:          {seconds: 0.135, two_to_five: 0.070, minutes: 0.495, thirty_to_sixty: 0.030, long: 0.270}
+        hypoglycemia:       {seconds: 0.090, two_to_five: 0.055, minutes: 0.405, thirty_to_sixty: 0.045, long: 0.405}
+        thyrotoxicosis:     {seconds: 0.135, two_to_five: 0.075, minutes: 0.540, thirty_to_sixty: 0.025, long: 0.225}
+        vestibular:         {seconds: 0.630, two_to_five: 0.095, minutes: 0.225, thirty_to_sixty: 0.005, long: 0.045}
+        anemia:             {seconds: 0.270, two_to_five: 0.080, minutes: 0.450, thirty_to_sixty: 0.020, long: 0.180}

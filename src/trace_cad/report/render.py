@@ -19,6 +19,7 @@ ACTION_FA = {
     "not_routinely_indicated": "بدون اندیکاسیون روتین",
     "contraindicated": "دارای منع مصرف",
     "completed": "انجام‌شده",
+    "deferred_for_safety": "موکول به رفع خطر فوری",
 }
 CRITERIA_FA = {"MET": "احراز شده", "NOT_MET": "برقرار نیست", "INDETERMINATE": "نامشخص", "CONFLICTING": "متناقض"}
 STEP_FA = {1: "گام ۱ — ارزیابی اولیه", 2: "گام ۲ — شاخه‌های تصمیم", 3: "گام ۳ — پیگیری"}

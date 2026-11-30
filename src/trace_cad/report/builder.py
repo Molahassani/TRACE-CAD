@@ -41,17 +41,6 @@ HYPOTHESIS_FINDINGS = {
     "vestibular": ["H1.near_loc"],
     "anemia": ["H1.near_loc"],
 }
-# Branches that depend on examination/ECG results, so they stay visible.
-BRANCHES_PENDING_EXAMINATION = {"P2-CARDIO-URGENT", "P2-AMBULATORY-ECG", "P2-PANIC", "P2-THYROID"}
-# Which question decides each derived fact (for pruning refuted branches).
-DERIVED_QUESTIONS = {
-    "tloc_reported": "awareness",
-    "seizure_feature_present": "seizure_signs",
-    "chest_symptom_in_episode": "panic_features",
-    "age_ge60": "background",
-    "palpitation_first": "cardiac_risk",
-}
-UNINFORMATIVE = {"unknown", "unsure", "conflicting"}
 BRANCH_RATIONALE = "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد."
 # Cannot be set aside before an ECG, whatever the interview shows.
 ALWAYS_LISTED = {"arrhythmia"}
@@ -115,11 +104,15 @@ def _claim(
 class _Tracer:
     """Maps fact tokens back to observation IDs."""
 
-    def __init__(self, facts: F.FactSet, answered: set[str]):
+    def __init__(self, facts: F.FactSet, answered: set[str], labs: LabResults | None = None):
         self.facts = facts
         self.answered = answered
+        self.lab_sources: dict[str, list[str]] = {}
+        for finding in labs.findings() if labs is not None else ():
+            key = "critical_flag_pending" if finding.category == "reported_critical_flag" else finding.id
+            self.lab_sources.setdefault(f"lab.{key}", []).extend(f"L:{name}" for name in finding.analytes)
 
-    def observations(self, tokens: list[str]) -> list[str]:
+    def observations(self, tokens: list[str] | tuple[str, ...]) -> list[str]:
         out: list[str] = []
         for token in tokens:
             origins = self._one(token, depth=0)
@@ -134,7 +127,7 @@ class _Tracer:
         if token in BASE_FACT_FINDING:
             return [BASE_FACT_FINDING[token]]
         if token.startswith("lab.") or token == "lab_route_selected":
-            return ["L:panel"]
+            return ["L:panel", *self.lab_sources.get(token, ())]
         if token.startswith(("H1.", "A:", "C:", "E:")):
             return [token]
         qid = token.split(".", 1)[0].split(":")[-1]
@@ -176,7 +169,14 @@ def _observations(kb: KnowledgeBase, session: Session) -> dict[str, Any]:
             "proposal_span_basis": "normalized_text; not raw offsets; user-confirmed options authoritative",
         }
     if session.labs is not None:
-        obs["L:panel"] = {"type": "labs", "values": session.labs.values(), "measurements": session.labs.measurements()}
+        measurements = session.labs.measurements()
+        obs["L:panel"] = {"type": "labs", "values": session.labs.values(), "measurements": measurements}
+        for row in measurements:
+            obs[f"L:{row['test_id']}"] = {
+                "type": "lab_measurement",
+                "text": f"{row['test_id']} = {row['value']} {row['unit'] or ''}".rstrip(),
+                **row,
+            }
     for i, observation in enumerate(session.context.observations, 1):
         obs[f"C:{i}"] = {
             "type": "clinical_observation",
@@ -201,15 +201,28 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
         "nightmare_ptsd": ("P2-NIGHTMARE",),
         "thyrotoxicosis": ("P2-THYROID",),
         "vestibular": ("P2-BPPV",),
+        "anemia": ("P2-ANEMIA-REVIEW",),
     }
     order = bayes.ranked(session.posterior)
+    score_rank = {hid: position for position, (hid, _) in enumerate(order, 1)}
     priority = {hid: i for i, hid in enumerate(("arrhythmia", "seizure", "sleep_breathing"))}
-    order.sort(
-        key=lambda row: priority.get(row[0], 3) if outcome.active_plan.intersection(links.get(row[0], ())) else 3
-    )
+    action_support = {
+        action.rule.id for action in outcome.actions if action.status == "required_now" or action.indication_clues
+    }
+    panic_supported = "panic_attack_criteria_met" in outcome.facts
+
+    def review_order(row):
+        hid, _ = row
+        if action_support.intersection(links.get(hid, ())):
+            return priority.get(hid, 3)
+        if hid in priority or (hid == "npa" and panic_supported):
+            return 4
+        return 5
+
+    order.sort(key=review_order)
     for rank, (hid, p) in enumerate(order, start=1):
         h = kb.hypothesis(hid)
-        movement = []
+        movement: list[dict[str, Any]] = []
         for record in session.records:
             before, after = record.posterior_before[hid], record.posterior_after[hid]
             ratio = after / before if before else 1.0
@@ -245,10 +258,13 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
                 extra={
                     "hypothesis": hid,
                     "rank": rank,
+                    "heuristic_score_rank": score_rank[hid],
                     "tier": t,
                     "tier_fa": bayes.TIER_FA[t],
                     "group": h.group,
-                    "compatibility": "supporting_clues" if active else "unresolved",
+                    "compatibility": "supporting_clues"
+                    if active or (hid == "npa" and panic_supported)
+                    else "unresolved",
                     "urgency": "safety_priority" if h.group == "must_not_miss" else "depends_on_findings",
                     "evidence_confidence": "unvalidated",
                     "supporting_findings": support_observations,
@@ -265,7 +281,7 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
 
 def differential_preview(session: Session) -> list[dict]:
     outcome = session.evaluate()
-    return _differential(session.kb, session, outcome, _Tracer(outcome.facts, set(session.answers)))
+    return _differential(session.kb, session, outcome, _Tracer(outcome.facts, set(session.answers), session.labs))
 
 
 def _diagnostic_statements(kb: KnowledgeBase, session: Session, facts: F.FactSet, diff: list[dict]) -> list[dict]:
@@ -414,34 +430,7 @@ def _diagnostic_statements(kb: KnowledgeBase, session: Session, facts: F.FactSet
     return out
 
 
-def _refuted(rule, answered: set[str], answers: dict) -> bool:
-    """True if the questions that decide this branch were answered informatively.
-
-    Such a branch was ruled out by the patient's own answers and is not shown.
-    Branches that also depend on future findings (ECG, examination) are kept.
-    """
-    if rule.id in BRANCHES_PENDING_EXAMINATION:
-        return False
-    deciding = set()
-    for token in (*rule.when.all, *rule.when.any):
-        qid = DERIVED_QUESTIONS.get(token) or (token.split(".", 1)[0] if "." in token else None)
-        if qid is None:
-            return False
-        deciding.add(qid)
-    for qid in deciding:
-        if qid not in answered:
-            return False
-        if any(set(v) & UNINFORMATIVE for v in answers[qid].values()):
-            return False
-        if qid in {"background", "cardiac_risk", "seizure_signs", "panic_features"} and any(
-            key in {"conditions", "risk", "signs", "symptoms"} and tuple(v) != ("none",)
-            for key, v in answers[qid].items()
-        ):
-            return False
-    return bool(deciding)
-
-
-def _rule_claims(kb: KnowledgeBase, outcome: rules_eval.Outcome, tracer: _Tracer, answers: dict) -> dict[str, list]:
+def _rule_claims(kb: KnowledgeBase, outcome: rules_eval.Outcome, tracer: _Tracer) -> dict[str, list]:
     facts = outcome.facts
     d = outcome.disposition
     disposition = _claim(
@@ -475,87 +464,45 @@ def _rule_claims(kb: KnowledgeBase, outcome: rules_eval.Outcome, tracer: _Tracer
         },
     )
     plan = []
-    for rule in kb.rules.plan:
-        active = rule.id in outcome.active_plan
-        if rule.id == "P2-PANIC-MEDICATION" and "panic_disorder_established" not in facts:
-            continue
-        if outcome.disposition.level == "emergency" and rule.id in {
-            "P2-AMBULATORY-ECG",
-            "P2-PANIC-CBT",
-            "P2-PANIC-MEDICATION",
-            "P3-FOLLOWUP",
-        }:
-            continue
-        completed = rule.id == "P1-ECG" and any(t in facts for t in ("context.ecg_normal", "context.ecg_abnormal"))
-        contraindicated = rule.id == "P2-PANIC-MEDICATION" and "context.ssri_contraindicated" in facts
-        rhythm_clues = [
-            token
-            for token in (
-                "tloc_reported",
-                "palpitation_first",
-                "cardiac_risk.risk=structural",
-                "cardiac_risk.risk=family_scd",
-                "safety.ecg_abnormal",
-            )
-            if token in facts
-        ]
-        pending = not active and (
-            rule.id == "P2-PANIC-MEDICATION" or (rule.id == "P2-AMBULATORY-ECG" and bool(rhythm_clues))
-        )
-        if not active and (not rule.branch_fa or _refuted(rule, tracer.answered, answers)):
-            continue
-        met = F.supporting(rule.when, facts)
-        if completed:
-            met = [t for t in ("context.ecg_normal", "context.ecg_abnormal") if t in facts]
-        support = (
-            met
-            if active
-            else (
-                ["context.ssri_contraindicated"]
-                if contraindicated
-                else rhythm_clues
-                if pending and rule.id == "P2-AMBULATORY-ECG"
-                else ["panic_disorder_established"]
-                if pending and rule.id == "P2-PANIC-MEDICATION"
-                else []
-            )
-        )
+    for action in outcome.actions:
+        rule = action.rule
+        active = action.status == "required_now"
+        text = {
+            "completed": "نتیجهٔ ECG در پرونده ثبت شده است. تفسیر و نیاز به بررسی مجدد با پزشک است.",
+            "contraindicated": "پزشک منع مصرف SSRI را ثبت کرده است. گزینه‌های درمانی با تیم درمان مرور شوند.",
+            "deferred_for_safety": rule.branch_fa or rule.text_fa,
+        }.get(action.status, rule.text_fa if active else (rule.branch_fa or rule.text_fa))
         plan.append(
             _claim(
                 rule.id,
                 "action",
-                "نتیجهٔ ECG در پرونده ثبت شده است. تفسیر و نیاز به بررسی مجدد با پزشک است."
-                if completed
-                else "پزشک منع مصرف SSRI را ثبت کرده است. گزینه‌های درمانی با تیم درمان مرور شوند."
-                if contraindicated
-                else rule.text_fa
+                text,
+                rule.rationale_fa
                 if active
-                else rule.branch_fa,
-                rule.rationale_fa if active else BRANCH_RATIONALE,
+                else "اولویت با اقدام ایمنی ثبت‌شده است."
+                if action.status == "deferred_for_safety"
+                else BRANCH_RATIONALE,
                 rule.evidence,
-                tracer.observations(support)
-                if support
+                tracer.observations(action.support)
+                if action.support
                 else ["H1.near_loc", "H1.confusion"]
                 if rule.id in {"P1-ECG", "P1-ASSESS"}
                 else ["H1"],
                 rule_id=rule.id,
-                status="completed" if completed else "recommended" if active else "conditional_branch",
+                status="completed"
+                if action.status == "completed"
+                else "recommended"
+                if active
+                else "conditional_branch",
                 title=rule.title_fa,
                 extra={
                     "step": rule.step,
-                    "conditions_met": met,
-                    "action_status": "completed"
-                    if completed
-                    else "contraindicated"
-                    if contraindicated
-                    else "required_now"
-                    if active
-                    else "pending_assessment"
-                    if pending
-                    else "conditional",
-                    "indication_clues": rhythm_clues if rule.id == "P2-AMBULATORY-ECG" else [],
+                    "conditions_met": list(action.conditions_met),
+                    "action_status": action.status,
+                    "indication_clues": list(action.indication_clues),
                     "prerequisites": list(rule.prerequisites),
                     "deadline_hours": rule.deadline_hours if active else None,
+                    "deferred_by": outcome.disposition.id if action.status == "deferred_for_safety" else None,
                 },
             )
         )
@@ -584,10 +531,7 @@ def _rule_claims(kb: KnowledgeBase, outcome: rules_eval.Outcome, tracer: _Tracer
             rule_id=r.id,
             status="not_recommended_now",
         )
-        for r in kb.rules.avoid
-        if F.holds(r.when, facts)
-        and not (r.unless != Condition() and F.holds(r.unless, facts))
-        and not (r.id == "X-ADMIT" and outcome.disposition.level == "emergency")
+        for r in outcome.avoid
     ]
     return {"disposition": [disposition], "plan": plan, "advice": advice, "avoid": avoid}
 
@@ -596,21 +540,12 @@ def _lab_claims(session: Session) -> list[dict]:
     if session.labs is None:
         return []
     findings = session.labs.findings()
-    reportable = {
-        "anemia",
-        "iron_deficiency",
-        "potassium_abnormal",
-        "potassium_critical",
-        "sodium_abnormal",
-        "sodium_critical",
-    }
-    findings = [f for f in findings if f.id in reportable]
     if not findings:
         return [
             _claim(
                 "LAB-NORMAL",
                 "lab_finding",
-                "در غربال محدود هموگلوبین، آهن، سدیم و پتاسیم، هشدار قابل گزارش ثبت نشد. پنل ممکن است ناقص یا خالی باشد. سایر مقادیر باید با محدوده و هشدار خود آزمایشگاه بررسی شوند.",
+                "در مقادیر قابل تفسیر، یافتهٔ قابل گزارش ثبت نشد. پنل ممکن است ناقص یا خالی باشد.",
                 "آزمایش طبیعی علل اصلی افتراق (پانیک، آریتمی، آپنه، تشنج) را تفکیک نمی‌کند.",
                 ["AAFP-2023-SYNCOPE.s2"],
                 ["L:panel"],
@@ -623,7 +558,7 @@ def _lab_claims(session: Session) -> list[dict]:
             f"LAB-{f.id}",
             "lab_finding",
             f"{f.label_fa} ({f.basis})",
-            "آستانه‌ی عمومی بزرگسالان؛ با محدوده‌ی آزمایشگاه محلی تطبیق داده شود.",
+            "محدوده و هشدار گزارش آزمایشگاه و غربال بالینی با معنای جداگانه ثبت می‌شوند.",
             (
                 ["AAFP-2023-K.s1", "UKKA-2026-K.s1"]
                 if f.id.startswith("potassium")
@@ -631,13 +566,16 @@ def _lab_claims(session: Session) -> list[dict]:
                 if f.id.startswith("sodium")
                 else ["WHO-HB-2024.s1"]
                 if f.id == "anemia"
+                else ["WHO-HB-2024.s2"]
+                if f.id in {"anemia_severe", "hb_very_low"}
                 else ["BSG-IRON-2021.s1"]
                 if f.id == "iron_deficiency"
                 else ["AAFP-2023-SYNCOPE.s2"]
             ),
-            ["L:panel"],
+            ["L:panel", *(f"L:{name}" for name in f.analytes)],
             rule_id="lab-thresholds",
             status="observed",
+            extra={"lab_category": f.category, "analytes": list(f.analytes), "severity": f.severity},
         )
         for f in findings
     ]
@@ -653,6 +591,7 @@ def _evidence_section(kb: KnowledgeBase, cited: set[str]) -> dict:
                 "title": source.title,
                 "publisher": source.publisher,
                 "year": source.year,
+                "version_year": source.updated or source.year,
                 "kind": source.kind,
                 "url": source.url,
                 "pmid": source.pmid,
@@ -665,6 +604,9 @@ def _evidence_section(kb: KnowledgeBase, cited: set[str]) -> dict:
             "locator": statement.locator,
             "text": statement.text,
             "verification": statement.verification,
+            "original_excerpt": statement.original_excerpt,
+            "original_url": statement.original_url,
+            "target_population": statement.target_population,
         }
     return out
 
@@ -705,6 +647,10 @@ def _verify(report: dict, kb: KnowledgeBase) -> None:
                     or item.get("ref") != ref
                     or item.get("locator") != statement.locator
                     or item.get("text") != statement.text
+                    or item.get("original_excerpt") != statement.original_excerpt
+                    or item.get("original_url") != statement.original_url
+                    or item.get("target_population") != statement.target_population
+                    or exported.get("version_year") != (source.updated or source.year)
                 ):
                     raise ReportError(f"{claim['id']} has incomplete or mismatched exported evidence for {ref}")
 
@@ -757,9 +703,9 @@ def build_report(
         raise ReportError("The interview is not finished")
     kb = session.kb
     outcome = session.evaluate()
-    tracer = _Tracer(outcome.facts, set(session.answers))
+    tracer = _Tracer(outcome.facts, set(session.answers), session.labs)
     diff = _differential(kb, session, outcome, tracer)
-    sections = _rule_claims(kb, outcome, tracer, session.answers)
+    sections = _rule_claims(kb, outcome, tracer)
     claims = [
         *_diagnostic_statements(kb, session, outcome.facts, diff),
         *diff,
@@ -796,6 +742,7 @@ def build_report(
         "question_limit": session.limit,
         "observations": _observations(kb, session),
         "session_inputs": {
+            "prior_profile": session.prior_profile,
             "context": session.context.model_dump(mode="json"),
             "labs": session.labs.values()
             | {"observations": [row.model_dump(mode="json") for row in session.labs.observations]}
@@ -811,11 +758,7 @@ def build_report(
         "ranking_sensitivity": bayes.sensitivity(session),
         "finding_status": finding_status(session),
         "lab_screening_unvalidated": [f.__dict__ for f in session.labs.findings()] if session.labs else [],
-        "question_budget_semantics": (
-            "one question per independently answered part"
-            if session.planning_mode in {"focused", "fixed"}
-            else "historical benchmark: one card, possibly multiple questions"
-        ),
+        "question_budget_semantics": "one question per independently answered part",
         "review": {"status": "not_run", "flags": []},
     }
     _verify(report, kb)
@@ -845,9 +788,13 @@ def build_report(
                 "source_type": source.kind,
                 "source_url": source.url,
                 "source_locator": statement.locator,
+                "source_version_year": source.updated or source.year,
+                "original_excerpt": statement.original_excerpt,
+                "original_url": statement.original_url,
                 "target_population": statement.target_population,
                 "applicability": "indirect"
-                if claim["id"] == "P1-ECG" and ref == "NICE-CG109.s2" and "tloc_reported" not in outcome.facts
+                if (claim["id"] == "P1-ECG" and ref == "NICE-CG109.s2" and "tloc_reported" not in outcome.facts)
+                or ref == "NICE-CG141.s1"
                 else "pending_review",
                 "recommendation_strength": statement.recommendation_strength,
                 "evidence_certainty": statement.evidence_certainty,
@@ -939,6 +886,7 @@ def replay_report(report: dict, kb: KnowledgeBase) -> dict:
         kb=kb,
         strategy=report["strategy"]["applied"],
         planning_mode=report["planning_mode"],
+        prior_profile=inputs.get("prior_profile", "vignette"),
         context=ClinicalContext(observations=context.observations[:initial_count], episodes=context.episodes),
     )
 

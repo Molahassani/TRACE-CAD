@@ -74,6 +74,17 @@ def build(
         if value == FindingState.PRESENT:
             facts.derive(f"context.{key}", observations)
     has = facts.__contains__
+    anemia_risks = [
+        token
+        for token in (
+            "safety.current_anemia_symptoms",
+            "safety.known_cardiovascular_disease",
+            "cardiac_risk.risk=structural",
+        )
+        if has(token)
+    ]
+    if has("lab.anemia_severe") and anemia_risks:
+        facts.derive("severe_anemia_with_risk", ["lab.anemia_severe", *anemia_risks])
 
     tloc = [
         t

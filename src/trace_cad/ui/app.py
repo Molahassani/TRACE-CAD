@@ -6,6 +6,7 @@ import html
 import json
 from pathlib import Path
 from tempfile import mkdtemp
+from typing import Any
 
 import streamlit as st
 
@@ -78,13 +79,14 @@ def mini_differential(session: Session, n: int = 5) -> None:
     for claim in differential_preview(session)[:n]:
         has_clue = claim["compatibility"] == "supporting_clues"
         label = "سرنخ ثبت شده" if has_clue else "در دست بررسی"
+        marker = fa_digits(claim["rank"]) if has_clue else "·"
         rows.append(
-            f'<div class="tc-dx"><div class="rank">{fa_digits(claim["rank"])}</div>'
+            f'<div class="tc-dx"><div class="rank">{marker}</div>'
             f'<div class="name">{e(short_name(claim["text"]))}</div>'
             f'<span class="tc-tier {"high" if has_clue else ""}">{label}</span></div>'
         )
     st.markdown("".join(rows), unsafe_allow_html=True)
-    st.caption("ترتیب پیشنهادی بررسی براساس پاسخ‌ها و سرنخ‌های ثبت‌شده است.")
+    st.caption("ترتیب بررسی بر پایهٔ اولویت ایمنی و سرنخ‌های ثبت‌شده است.")
 
 
 # ------------------------------------------------------------------ sidebar
@@ -121,10 +123,11 @@ def sidebar() -> None:
         st.progress(count / limit, text=f"بودجهٔ سؤال · {fa_digits(count)} از {fa_digits(limit)}")
         if session is None:
             st.file_uploader("یافته‌های قبلی پرونده (JSON)", type=["json"], key="clinical_context")
+        audience_labels = {"physician": "پزشک", "patient": "بیمار", "judge": "داور"}
         st.selectbox(
             "نمایش گزارش برای",
-            ["physician", "patient", "judge"],
-            format_func={"physician": "پزشک", "patient": "بیمار", "judge": "داور"}.get,
+            list(audience_labels),
+            format_func=audience_labels.__getitem__,
             key="report_audience",
         )
         if session is None:
@@ -161,7 +164,7 @@ def start() -> None:
 
 def reset() -> None:
     for key in list(st.session_state):
-        if key.startswith(("w:", "free:", "reading:", "age:", "lab:", "grade:", "draft:")) or key in {
+        if str(key).startswith(("w:", "free:", "reading:", "age:", "lab:", "grade:", "draft:")) or key in {
             "tc",
             "trace_claim",
         }:
@@ -265,7 +268,7 @@ def render_part(qid: str, part: Part) -> None:
         st.radio(
             part.id,
             [*part.option_ids, "conflicting"],
-            format_func=labels.get,
+            format_func=labels.__getitem__,
             index=None,
             key=key,
             label_visibility="collapsed",
@@ -275,7 +278,7 @@ def render_part(qid: str, part: Part) -> None:
         st.pills(
             part.id,
             [*part.option_ids, "conflicting"],
-            format_func=labels.get,
+            format_func=labels.__getitem__,
             selection_mode="multi",
             key=key,
             label_visibility="collapsed",
@@ -404,7 +407,7 @@ def interview_tab() -> None:
         elif session.awaiting_labs:
             lab_form()
         else:
-            safety = next((ev for ev in reversed(session.trace) if ev["event"] == "safety_check"), {})
+            safety: dict = next((ev for ev in reversed(session.trace) if ev["event"] == "safety_check"), {})
             if safety.get("level") == "emergency":
                 st.error(
                     "مصاحبه به دلیل یافته پرخطر متوقف شد؛ ارزیابی فوری پزشکی لازم است. در علائم خطر فعلی با اورژانس محلی تماس بگیرید."
@@ -466,7 +469,7 @@ def lab_form() -> None:
             format_func={"unknown": "نامشخص", "female": "زن", "male": "مرد"}.get,
         )
         cols = st.columns(4)
-        values = {}
+        values: dict[str, Any] = {}
         for i, (name, label) in enumerate(fields):
             values[name] = cols[i % 4].number_input(label, value=None, key=f"lab:{name}", format="%.2f")
         if st.form_submit_button("ثبت آزمایش و ساخت گزارش", type="primary"):
@@ -539,7 +542,7 @@ def report_tab() -> None:
     impression = next(c for c in claims if c["id"] == "DXS-IMPRESSION")
     st.subheader("نتیجهٔ ارزیابی")
     st.markdown(
-        f"<div class='tc-banner {level}'><span>{URGENCY_FA.get(report.get('urgency'), LEVEL_FA[level])}</span><strong>{e(disp['text'])}</strong></div>",
+        f"<div class='tc-banner {level}'><span>{URGENCY_FA.get(report.get('urgency', ''), LEVEL_FA[level])}</span><strong>{e(disp['text'])}</strong></div>",
         unsafe_allow_html=True,
     )
     audience = st.session_state.get("report_audience", "physician")
@@ -572,10 +575,17 @@ def report_tab() -> None:
         for c in rows:
             if c["status"] in {"recommended", "completed"}:
                 claim_card(kb, c, "rec")
-        conditional = [c for c in rows if c["status"] == "conditional_branch"]
+        conditional = [
+            c for c in rows if c["status"] == "conditional_branch" and c["action_status"] != "deferred_for_safety"
+        ]
         if conditional:
             with st.expander("در صورت یافتن شواهد تازه"):
                 for c in conditional:
+                    claim_card(kb, c, "cond")
+        deferred = [c for c in rows if c["action_status"] == "deferred_for_safety"]
+        if deferred:
+            with st.expander("اقدامات موکول به رفع خطر فوری"):
+                for c in deferred:
                     claim_card(kb, c, "cond")
     st.markdown("### به بیمار بگویید")
     for c in (c for c in claims if c["kind"] == "patient_advice"):
@@ -605,7 +615,7 @@ def report_tab() -> None:
             differential_row(kb, c)
     with st.expander("ممیزی معنایی شواهد و اصلاح گزارش"):
         review = report.get("semantic_review", {})
-        st.caption("ممیزی مدل فقط بر اساس بازگویی منابع است؛ معادل بررسی متن اصلی یا تأیید پزشک نیست.")
+        st.caption("ممیزی مشورتی مدل از قطعهٔ متن اصلی در صورت وجود و خلاصهٔ منبع در سایر موارد استفاده می‌کند.")
         st.write(review.get("status"), review.get("counts", {}))
         st.dataframe(
             [
@@ -613,6 +623,7 @@ def report_tab() -> None:
                     "گزاره": a["claim_id"],
                     "وضعیت": a["verdict"],
                     "منبع": a.get("evidence_ref", ""),
+                    "مبنای بررسی": a.get("basis", ""),
                     "دلیل": a.get("reason", ""),
                 }
                 for a in review.get("assessments", [])
@@ -747,7 +758,7 @@ def trace_tab() -> None:
                 if item["type"] == "answer":
                     st.write(item["question_fa"])
                     st.write("، ".join(label for labels in item["answer_labels_fa"].values() for label in labels))
-                elif item["type"] in {"labs", "episode"}:
+                elif item["type"] in {"labs", "lab_measurement", "episode"}:
                     st.json(item, expanded=False)
                 else:
                     st.markdown(
@@ -764,12 +775,17 @@ def trace_tab() -> None:
                 st.json(claim["matched_reasons"], expanded=False)
             for ref in claim["evidence"]:
                 source, statement = session.kb.statement(ref)
-                st.markdown(f"[{ref} · {source.title}]({source.url})")
+                st.markdown(f"[{ref} · {source.title}]({statement.original_url or source.url})")
                 st.markdown(
                     f'<div class="ltr tc-source-note">{e(statement.locator)} · {e(statement.text)}</div>',
                     unsafe_allow_html=True,
                 )
-            st.caption("متن هر گزاره، بازگویی ثبت‌شده در پایگاه شواهد است. پشتیبانی بالینی نیازمند بازبینی پزشک است.")
+                if statement.original_excerpt:
+                    st.markdown(
+                        f'<div class="ltr tc-source-note">{e(statement.original_excerpt)}</div>',
+                        unsafe_allow_html=True,
+                    )
+            st.caption("خلاصهٔ منبع و قطعهٔ متن اصلی، در صورت موجود بودن، به همراه محل استناد نمایش داده می‌شوند.")
             with st.expander("کاربرد و وضعیت بازبینی استنادها"):
                 st.json(claim.get("evidence_cards", []), expanded=False)
         with st.expander("نمودار پیوند یافته، قاعده و استناد"):

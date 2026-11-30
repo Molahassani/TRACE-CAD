@@ -242,6 +242,22 @@ def _is_bare(text: str, words: tuple[str, ...]) -> bool:
 def interpret(question: Question, raw_text: str) -> Interpretation:
     text = normalise(raw_text)
     result = Interpretation(answer={})
+    if question.id == "duration":
+        duration = re.fullmatch(
+            r"(?:حدود\s+|about\s+|approximately\s+)?(\d{1,4}(?:\.\d+)?)\s*"
+            r"(ثانیه|دقیقه|ساعت|seconds?|minutes?|hours?)[.!؟]?",
+            text,
+        )
+        if duration:
+            amount, unit = duration.groups()
+            multiplier = {"ثانیه": 1 / 60, "second": 1 / 60, "ساعت": 60, "hour": 60}.get(unit.rstrip("s"), 1)
+            minutes = float(amount) * multiplier
+            if minutes > 0:
+                limits = ((2, "seconds"), (5, "two_to_five"), (30, "minutes"), (60, "thirty_to_sixty"))
+                band = next((option for limit, option in limits if minutes < limit), "long")
+                result.answer["length"] = (band,)
+                result.matches["length"] = [Match(band, duration.group(), duration.start(), duration.end())]
+                return result
     for part in question.parts:
         if part.age_field:
             age = extract_age(raw_text)

@@ -17,9 +17,12 @@ from trace_cad.report.builder import ReportError, build_report, checksum, replay
 from trace_cad.report.verification import validate_assessments
 
 
-def report(*findings, answers=BASE, labs=None, episodes=()):
+def report(*findings, answers=BASE, labs=None, episodes=(), absent=()):
     return scenario_report(
-        Scenario("acceptance", answers, "soon", labs=labs, context=context(*findings, episodes=episodes)), "focused"
+        Scenario(
+            "acceptance", answers, "soon", labs=labs, context=context(*findings, episodes=episodes, absent=absent)
+        ),
+        "focused",
     )
 
 
@@ -210,7 +213,9 @@ def test_t26_t27_coexisting_diagnoses_and_medication_prerequisites():
     assert claim(result, "P2-SLEEP")["action_status"] == "required_now"
     assert claim(result, "DXS-PANIC-DISORDER")["criteria_state"] == "MET"
     assert claim(result, "P2-PANIC-MEDICATION")["action_status"] == "pending_assessment"
-    cleared = report(*PANIC_HISTORY, *MEDICATION_CHECKS)
+    unknown = report(*PANIC_HISTORY, *MEDICATION_CHECKS)
+    assert claim(unknown, "P2-PANIC-MEDICATION")["action_status"] == "pending_assessment"
+    cleared = report(*PANIC_HISTORY, *MEDICATION_CHECKS, absent=("ssri_contraindicated",))
     assert claim(cleared, "P2-PANIC-MEDICATION")["action_status"] == "required_now"
     blocked = report(*PANIC_HISTORY, *MEDICATION_CHECKS, "ssri_contraindicated")
     assert claim(blocked, "P2-PANIC-MEDICATION")["action_status"] == "contraindicated"

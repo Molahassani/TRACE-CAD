@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.1
+
+- Enforced independent-answer budgets across all planners and when submitting. Added contiguous episode duration ranges.
+- Added haemoglobin severity, active bleeding escalation, laboratory interval and quality assessments, and analyte-level report trace.
+- Required clinician-confirmed absence of an SSRI contraindication. Centralized action status and safety deferment.
+- Added an anti-anchoring benchmark, source excerpts for selected safety recommendations, report-bound review attestations, and a constrained live provider smoke command.
+- Sourced package, CLI and report versions from one definition.
+
 ## 8.0.0
 
 - Episode-scoped panic criteria, separate A–D disorder assessment, and a clinician-confirmed medication eligibility gate.

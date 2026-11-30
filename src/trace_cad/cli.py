@@ -149,7 +149,7 @@ def pilot(args) -> None:
 
     for name in args.provider:
         providers.build(name)
-    packets = [] if args.review_out else None
+    packets: list[dict] | None = [] if args.review_out else None
     result = run_pilot(tuple(dict.fromkeys(args.provider)), review_packets=packets)
     if args.out:
         path = Path(args.out)
@@ -160,6 +160,52 @@ def pilot(args) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(packets, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result["summary"], indent=2))
+
+
+def anchoring(args) -> None:
+    from .pilot import run_anchoring_benchmark
+
+    result = run_anchoring_benchmark()
+    if args.out:
+        path = Path(args.out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result["summary"], indent=2))
+
+
+def provider_smoke(args) -> None:
+    from .agents.agents import PlannerChoice
+
+    provider = providers.build(args.provider)
+    if provider is None:
+        raise LLMError("A live provider is required")
+    provider.timeout = 15
+    provider.max_network_retries = 1
+    expected_mode = "strict_tool" if args.provider == "haiku" else "json_schema"
+    if isinstance(provider, providers.Gemma):
+        provider.modes = ["json_schema"]
+    reply = provider.structured(
+        "provider_smoke",
+        "This is a synthetic transport test. Return the supplied synthetic question ID and a brief reason.",
+        {"question_id": "smoke_only"},
+        PlannerChoice,
+    )
+    call = provider.log[-1]
+    if reply.question_id != "smoke_only" or call.output_mode != expected_mode:
+        raise LLMError("Live smoke reply failed the mode or content check")
+    print(
+        json.dumps(
+            {
+                "provider": args.provider,
+                "model_id": call.model_id,
+                "schema_version": call.schema_version,
+                "output_mode": call.output_mode,
+                "latency_ms": call.latency_ms,
+                "validated_reply": call.ok,
+            },
+            indent=2,
+        )
+    )
 
 
 def kb_check(_args) -> None:
@@ -189,6 +235,11 @@ def audit(args) -> None:
     report = json.loads(Path(args.report).read_text(encoding="utf-8"))
     technical_audit(report, load())
     print("Technical trace audit passed.")
+    if args.source_review:
+        from .report.verification import validate_source_review
+
+        attestation = json.loads(Path(args.source_review).read_text(encoding="utf-8"))
+        print(json.dumps(validate_source_review(report, attestation), indent=2))
     if args.clinical_release:
         raise SystemExit(
             "Clinical release requires independent review and applicable approvals. This is a research build."
@@ -245,10 +296,17 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--out")
     p.add_argument("--review-out", help="write shuffled, model-name-blind review packets")
     p.set_defaults(func=pilot)
+    p = sub.add_parser("anchoring", help="compare priors and question policies on synthetic challenge cases")
+    p.add_argument("--out")
+    p.set_defaults(func=anchoring)
+    p = sub.add_parser("provider-smoke", help="check a live provider's constrained output on synthetic input")
+    p.add_argument("provider", choices=["haiku", "gemma"])
+    p.set_defaults(func=provider_smoke)
     sub.add_parser("kb-check", help="validate the knowledge base").set_defaults(func=kb_check)
     sub.add_parser("kb-doc", help="print docs/CLINICAL_LOGIC.md").set_defaults(func=kb_doc)
     p = sub.add_parser("audit", help="verify report integrity and technical trace")
     p.add_argument("report")
+    p.add_argument("--source-review", help="JSON attestation for an original-source review of this report")
     p.add_argument("--clinical-release", action="store_true", help="check the separate clinical release gate")
     p.set_defaults(func=audit)
     p = sub.add_parser("replay", help="rebuild the clinical result and safety trace offline")

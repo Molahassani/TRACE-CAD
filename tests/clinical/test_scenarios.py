@@ -6,6 +6,8 @@ plausible way the patient could answer. Unasked questions get 'unknown'.
 
 import pytest
 
+from trace_cad.pilot import context
+
 CLASSIC_PANIC = {
     "awareness": {"state": ["aware"]},
     "awakening": {"trigger": ["sudden"]},
@@ -59,7 +61,7 @@ def test_true_loss_of_consciousness_is_emergency(case):
     _, r = case({"awareness": {"state": ["lost"]}})
     assert r["disposition"] == "emergency"
     assert "P2-CARDIO-URGENT" in ids(r, "action", "conditional_branch")
-    assert "P2-AMBULATORY-ECG" not in ids(r, "action")
+    assert next(c for c in r["claims"] if c["id"] == "P2-AMBULATORY-ECG")["action_status"] == "deferred_for_safety"
     assert "P2-PANIC" not in ids(r, "action", "recommended")
     assert "A-DRIVING" in ids(r, "patient_advice")
     assert "X-ADMIT" not in ids(r, "not_recommended")
@@ -129,7 +131,7 @@ def test_insulin_user_gets_glucose_pathway(case):
         "panic_features": {"onset": ["gradual"], "symptoms": ["sweating", "trembling", "palpitations"]},
         "duration": {"length": ["long"]},
     }
-    _, r = case(answers)
+    _, r = case(answers, context=context("uses_insulin_or_sulfonylurea"))
     assert "P1-GLUCOSE" in ids(r, "action", "recommended")
     assert r["disposition"] in ("prompt", "emergency")
     assert top(r) in ("hypoglycemia", "arrhythmia")
@@ -137,7 +139,7 @@ def test_insulin_user_gets_glucose_pathway(case):
 
 def test_substance_route(case):
     answers = {**CLASSIC_PANIC, "background": {"age": ["lt40"], "conditions": ["alcohol_sedative", "caffeine"]}}
-    _, r = case(answers)
+    _, r = case(answers, context=context("substance_timing_clue"))
     assert "P2-SUBSTANCE" in ids(r, "action", "recommended")
 
 

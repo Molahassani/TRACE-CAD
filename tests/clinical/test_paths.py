@@ -32,7 +32,7 @@ def check(report, session):
     if lost:
         assert report["disposition"] == "emergency"
         assert claims["P2-CARDIO-URGENT"]["action_status"] == "conditional"
-        assert "P2-AMBULATORY-ECG" not in claims
+        assert claims["P2-AMBULATORY-ECG"]["action_status"] == "deferred_for_safety"
         assert claims["P2-PANIC"]["status"] != "recommended"
     for claim in report["claims"]:
         assert claim["evidence"] and claim["observations"]

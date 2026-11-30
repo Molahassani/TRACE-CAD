@@ -1,4 +1,17 @@
-TRACE-CAD 8.0.0 research release
+TRACE-CAD 8.0.1 research release
+
+186 tests passed on Windows with Python 3.12, including Streamlit AppTest and four published-history replays.
+Live local Streamlit: emergency stop, safety-deferred actions, patient view, downloads and severe Hb trace passed.
+Chrome checks: RTL and no horizontal page overflow at 1440 px and 390 px.
+Ruff lint and formatting passed. Mypy passed for the seven changed engine, reporting, CLI and UI modules checked.
+Knowledge base: kb-9b57b76341de, 33 sources, 70 statements and 22 plan rules.
+Three refreshed example reports passed technical audit and clinical replay. The unpacked 8.0.1 wheel passed version and report smoke checks.
+Synthetic pilot: focused 0/60 under-triage, fixed 1/60 under-triage, zero budget violations and zero over-triage under the fixture labels.
+Ten-fixture benchmark: 10/10 in each of focused, greedy and adaptive modes.
+Anti-anchoring challenge: 10 synthetic cases across two priors and two policies. For vignette weights, panic ranked first by score in 8/9 alternate-diagnosis cases and was displayed first in 2/9. The expected alternate diagnosis appeared among the first three displayed in 9/9. No unsupported panic disorder confirmations.
+Live transport checks: Haiku blocked by missing ANTHROPIC_API_KEY. Default Gemma endpoint unavailable. Independent clinician review and model comparisons remain pending.
+
+TRACE-CAD 8.0.0 historical research release
 
 159 tests passed on Windows with Python 3.12, including Streamlit AppTest.
 Live Streamlit smoke: independently counted questions, emergency stop, patient view and exports passed.

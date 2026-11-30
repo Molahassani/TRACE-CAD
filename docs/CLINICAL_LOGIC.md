@@ -15,10 +15,10 @@
 
 ## مسیرهای نمونه (همه‌ی پاسخ‌ها «نمی‌دانم» به‌جز سؤال اول)
 
-- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → مدت حمله → ترتیب تپش و غش
+- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → نوع سرگیجه → مدت حمله
 - **unsure**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → ترتیب تپش و غش
 - **lost**: هوشیاری در حمله
-- **delayed_recovery**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → مدت حمله
+- **delayed_recovery**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → ترتیب تپش و غش
 - **ongoing_confusion**: هوشیاری در حمله
 
 دروازه‌ی راهبرد در شروع: پنل آزمایش 0.124 bit؛ سؤال‌های جایگزین‌شونده: سن، بیماری و دارو/مواد 0.819، علت بیدار شدن 0.725، خطر قلبی 0.273، الگو و علائم حمله 0.315 ← **interview**
@@ -138,11 +138,11 @@
 
 **سؤال:** هر حمله تقریباً چقدر طول کشید تا کاملاً حالتان سر جایش بیاید؟
 
-**چرا:** حملات پانیک معمولاً ظرف چند دقیقه اوج می‌گیرند و فروکش می‌کنند؛ رویدادهای چندثانیه‌ای و کلیشه‌ای بیشتر با تشنج یا آریتمی، و علائمی که تا خوردن غذا ادامه دارند با افت قند سازگارند.
+**چرا:** مدت تا بهبود کامل به افتراق کمک می‌کند. زمان اوج علائم و بهبود بعد از غذا جداگانه ثبت می‌شوند.
 
-**منابع:** `DSM5TR-PANIC.s1`, `TINUPER-2016-SHE.s1`, `ADA-2026-HYPO.s2`
+**منابع:** `DSM5TR-PANIC.s1`, `TINUPER-2016-SHE.s1`
 
-- بخش `length` (single): `seconds` چند ثانیه تا یکی دو دقیقه · `minutes` حدود ۵ تا ۳۰ دقیقه · `long` بیش از یک ساعت یا تا وقتی چیزی خوردم · `unknown` یادم نیست
+- بخش `length` (single): `seconds` کمتر از ۲ دقیقه · `two_to_five` از ۲ تا کمتر از ۵ دقیقه · `minutes` از ۵ تا کمتر از ۳۰ دقیقه · `thirty_to_sixty` از ۳۰ تا کمتر از ۶۰ دقیقه · `long` ۶۰ دقیقه یا بیشتر · `unknown` یادم نیست
 
 ## فوریت
 
@@ -154,6 +154,9 @@
 | `DISP-ONGOING-SEIZURE` | `emergency_now` · همین حالا برای تشنج در جریان با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | همه: `safety.ongoing_seizure` | `NICE-NG217-EMERGENCY.s1`, `NHS-FAINT.s1` |
 | `DISP-SEVERE-HYPOGLYCEMIA` | `emergency_now` · همین حالا برای افت قند شدید گزارش‌شده کمک فوری پزشکی بگیرید | 0 | سیاست پرونده | همه: `safety.hypoglycemia_critical` | `ADA-2026-HYPO.s2`, `ENDO-2009-HYPO.s1` |
 | `DISP-LAB-CRITICAL` | `emergency_now` · ارزیابی فوری بیمارستانی برای اختلال شدید الکترولیت | 0 | سیاست پرونده | هرکدام: `lab.potassium_critical`, `lab.sodium_critical` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
+| `DISP-ACTIVE-BLEEDING` | `emergency_now` · همین حالا برای خون‌ریزی قابل‌توجه یا ناپایداری علائم حیاتی با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | هرکدام: `safety.significant_ongoing_bleeding`, `safety.hemodynamic_instability` | `NICE-CG141.s1` |
+| `DISP-ANEMIA-HIGH-RISK` | `emergency_same_day` · امروز برای ارزیابی بیمارستانی هموگلوبین پایین همراه با عامل خطر یا احتمال خون‌ریزی اقدام کنید | 24 | سیاست پرونده | هرکدام: `lab.hb_very_low`, `severe_anemia_with_risk`, `safety.suspected_active_blood_loss` | `WHO-HB-2024.s2`, `NICE-CG141.s1` |
+| `DISP-ANEMIA-SEVERE` | `prompt_in_person` · امروز برای ارزیابی حضوری هموگلوبین در محدودهٔ کم‌خونی شدید اقدام کنید | 24 | سیاست پرونده | همه: `lab.anemia_severe` | `WHO-HB-2024.s2` |
 | `DISP-LAB-FLAG` | `emergency_same_day` · همین حالا با تیم درمان برای تطبیق هشدار بحرانی تماس بگیرید | 24 | سیاست پرونده | همه: `lab.critical_flag_pending` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1` |
 | `DISP-EMERGENCY` | `emergency_same_day` · ارزیابی اورژانسی امروز (اورژانس بیمارستان) | 24 | سیاست پرونده | هرکدام: `tloc_reported`, `risk_unsure_tloc_plus_cardiac_flag` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NHS-FAINT.s1` |
 | `DISP-SELF-HARM` | `emergency_now` · تماس فوری با اورژانس محلی برای خطر فعلی خودآسیبی | 0 | سیاست پرونده | همه: `safety.immediate_self_harm_risk` | `NICE-NG225.s1` |
@@ -161,7 +164,7 @@
 | `DISP-CARDIAC-REFERRAL` | `urgent_specialist` · ارجاع قلبی با اولویت‌گذاری متخصص ظرف ۲۴ ساعت | 24 | راهنما | همه: `cardiac_referral_24h` | `NICE-CG109.s3`, `NICE-CG109.s8` |
 | `DISP-LAB-ABNORMAL` | `prompt_in_person` · بازبینی حضوری زودهنگام یافته آزمایشگاهی | — | سیاست پرونده | هرکدام: `lab.potassium_abnormal`, `lab.sodium_abnormal` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
 | `DISP-RECOVERY-UNCERTAIN` | `prompt_in_person` · امروز برای ارزیابی حضوری اقدام کنید | 24 | سیاست پرونده | هرکدام: `awareness.state=unsure`, `awareness.state=conflicting`, `awareness.state=delayed_recovery`, `safety.delayed_recovery` | `NICE-CG109.s8`, `NICE-CG109.s6` |
-| `DISP-PROMPT` | `prompt_in_person` · ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | 48 | سیاست پرونده | هرکدام: `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `cardiac_risk.risk=structural`, `safety.ecg_abnormal`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su`, `safety.hypoglycemia_suspected`, `safety.acute_alcohol_withdrawal` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
+| `DISP-PROMPT` | `prompt_in_person` · ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | 48 | سیاست پرونده | هرکدام: `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `cardiac_risk.risk=structural`, `safety.ecg_abnormal`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su`, `safety.uses_insulin_or_sulfonylurea`, `safety.hypoglycemia_suspected`, `safety.acute_alcohol_withdrawal` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
 | `DISP-LAB-UNSCREENED` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `lab_route_selected` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
 | `DISP-CARDIAC-UNKNOWN` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `cardiac_risk.risk=unknown` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
 | `DISP-UNSCREENED` | `prompt_in_person` · امروز برای ارزیابی حضوری تماس بگیرید | 24 | سیاست پرونده | هیچ‌کدام: `asked:awareness` | `NICE-CG109.s1`, `NICE-CG109.s8` |
@@ -173,7 +176,7 @@
 |---|---|---|---|---|---|
 | `P1-ASSESS` | 1 | ارزیابی بالینی اولیه | — | همیشه | `NICE-CG109.s1`, `AAFP-2023-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1` |
 | `P1-ECG` | 1 | نوار قلب ۱۲ اشتقاقی | — | همیشه | `NICE-CG109.s2`, `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
-| `P1-GLUCOSE` | 1 | قند خون مویرگی | — | هرکدام: `background.conditions=insulin_su`, `safety.hypoglycemia_suspected` | `ADA-2026-HYPO.s1`, `ADA-2026-HYPO.s2`, `NICE-CG109.s9`, `ENDO-2009-HYPO.s1` |
+| `P1-GLUCOSE` | 1 | قند خون مویرگی | — | هرکدام: `background.conditions=insulin_su`, `safety.uses_insulin_or_sulfonylurea`, `safety.hypoglycemia_suspected` | `ADA-2026-HYPO.s1`, `ADA-2026-HYPO.s2`, `NICE-CG109.s9`, `ENDO-2009-HYPO.s1` |
 | `P2-CARDIO-URGENT` | 2 | ارجاع فوری قلب | 24 | همه: `cardiac_referral_24h` | `NICE-CG109.s3`, `ESC-2018-SYNCOPE.s1`, `AAFP-2023-SYNCOPE.s3` |
 | `P2-AMBULATORY-ECG` | 2 | پایش سرپایی ریتم | — | همه: `context.initial_cardiac_assessment_complete`, `context.rhythm_monitor_indicated`, `context.outpatient_monitor_safe` | `NICE-CG109.s4`, `ESC-2018-SYNCOPE.s3` |
 | `P2-INPATIENT-ECG` | 2 | بررسی نیاز به پایش ریتم در بیمارستان | — | هرکدام: `risk_unsure_tloc_plus_cardiac_flag`, `safety.tloc_supine`, `safety.tloc_exertion`, `cardiac_referral_24h` | `ESC-2018-SYNCOPE.s4` |
@@ -181,10 +184,11 @@
 | `P2-SLEEP-PSG` | 2 | پلی‌سومنوگرافی در آزمایشگاه خواب | — | همه: `sleep_breathing_clue` · هرکدام: `safety.hsat_negative_or_inconclusive`, `safety.sleep_comorbidity` | `AASM-2017-OSA.s3` |
 | `P2-NEURO` | 2 | ارجاع سریع مغز و اعصاب | 336 | هرکدام: `seizure_feature_present` | `NICE-CG109.s6`, `NICE-NG217.s1`, `NICE-NG217.s2`, `NICE-NG217.s3`, `NICE-NG217.s4` |
 | `P2-NIGHTMARE` | 2 | بررسی کابوس و تروما | — | همه: `awakening.trigger=nightmare` | `CRASKE-2005.s2`, `AASM-2018-NIGHTMARE.s1`, `AASM-2018-NIGHTMARE.s2` |
-| `P2-SUBSTANCE` | 2 | اصلاح عامل دارویی/مواد | — | هرکدام: `background.conditions=caffeine`, `background.conditions=alcohol_sedative`, `background.conditions=stimulants`, `background.conditions=new_medication` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `NHS-PALPITATIONS.s2` |
+| `P2-SUBSTANCE` | 2 | اصلاح عامل دارویی/مواد | — | هرکدام: `background.conditions=caffeine`, `background.conditions=alcohol_sedative`, `safety.substance_timing_clue`, `background.conditions=stimulants`, `background.conditions=new_medication` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `NHS-PALPITATIONS.s2` |
 | `P2-ALCOHOL-WITHDRAWAL` | 2 | ارزیابی تخصصی ترک حاد الکل | — | هرکدام: `safety.acute_alcohol_withdrawal`, `safety.unstable_alcohol_withdrawal` | `NICE-CG100.s1`, `NICE-CG100.s2` |
 | `P2-THYROID` | 2 | آزمایش هدفمند تیروئید | — | هرکدام: `background.conditions=thyroid`, `context.thyroid_suspected` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `MERCK-PANIC.s1` |
 | `P2-RENAL-REVIEW` | 2 | بازبینی نتیجهٔ کلیه | — | همه: `lab.renal_impairment` | `KDIGO-2024-CKD.s1` |
+| `P2-ANEMIA-REVIEW` | 2 | بررسی هدفمند هموگلوبین پایین و احتمال از دست دادن خون | — | هرکدام: `lab.anemia`, `safety.suspected_active_blood_loss`, `safety.significant_ongoing_bleeding` | `WHO-HB-2024.s2`, `NICE-CG141.s1` |
 | `P2-HEPATIC-REVIEW` | 2 | بازبینی یافتهٔ کبدی ثبت‌شده | — | هرکدام: `lab.transaminases_raised`, `lab.bilirubin_raised` | `ACG-2017-LIVER.s1` |
 | `P2-ORTHOSTATIC` | 2 | مدیریت علت وضعیتی/موقعیتی | — | هرکدام: `awakening.trigger=standing`, `context.standing_trigger` · هیچ‌کدام: `dizziness_quality.quality=spinning` | `NICE-CG109.s7`, `ESC-2018-SYNCOPE.s2`, `AAFP-2023-SYNCOPE.s1` |
 | `P2-BPPV` | 2 | بررسی BPPV | — | همه: `positional_vertigo_pattern` | `AAO-2017-BPPV.s1` |
@@ -218,7 +222,7 @@ NHS, 2024
 NICE (UK) clinical guideline CG109, 2010
 
 - `NICE-CG109.s1` (page) **Section 1.1 (initial assessment)** — Everyone with transient loss of consciousness (TLoC) needs an initial assessment: detailed account of the event (from a witness if possible), vital signs, cardiovascular and neurological examination and a 12-lead ECG.
-- `NICE-CG109.s2` (page) **Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)** — Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.
+- `NICE-CG109.s2` (page) **Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)** — Record a 12-lead ECG in the initial assessment. Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.
 - `NICE-CG109.s3` (page) **Rec 1.1.4.2 (refer within 24 hours)** — Refer for specialist cardiovascular assessment within 24 hours anyone with TLoC plus an ECG abnormality, heart failure, TLoC during exertion, family history of sudden cardiac death under 40 or an inherited cardiac condition, new or unexplained breathlessness, or a heart murmur.
 - `NICE-CG109.s4` (page) **Recommendation 1.3.2.4 (ambulatory ECG and episode frequency)** — Match ambulatory ECG to event frequency: Holter (up to 48 h) if several times a week, external event recorder if every 1-2 weeks, implantable recorder if less than once every 2 weeks.
 - `NICE-CG109.s5` (page) **Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)** — Do not routinely use EEG to investigate TLoC; do not offer a tilt test before ambulatory ECG.
@@ -390,10 +394,16 @@ American College of Gastroenterology, 2017
 
 - `ACG-2017-LIVER.s1` (page) **Recommendation 1 (confirmation of abnormal liver chemistries)** — Confirm abnormal liver chemistry before pursuing its cause, using a repeat measurement or a clarifying test when appropriate.
 
-### `WHO-HB-2024` — [Guideline on haemoglobin cutoffs to define anaemia](https://www.ncbi.nlm.nih.gov/books/NBK602183/table/fm-ch1.tab1/)
+### `WHO-HB-2024` — [Guideline on haemoglobin cutoffs to define anaemia](https://www.who.int/publications/i/item/9789240088542)
 WHO, 2024
 
 - `WHO-HB-2024.s1` (page) **Table 2 adults aged 15–65** — Adult nonpregnant women have an anaemia cutoff of 120 g/L and adult men 130 g/L; applicability depends on age and pregnancy status.
+- `WHO-HB-2024.s2` (page) **Table 3, classification of anaemia severity** — Severe anaemia corresponds to haemoglobin below 80 g/L and moderate anaemia to 80–109 g/L in this population. This table classifies severity and gives no referral deadline.
+
+### `NICE-CG141` — [Acute upper gastrointestinal bleeding in over 16s](https://www.nice.org.uk/guidance/cg141/resources/acute-upper-gastrointestinal-bleeding-in-over-16s-management-pdf-35109565796293)
+NICE, 2012
+
+- `NICE-CG141.s1` (page) **Recommendations 1.1.1 and 1.3.1** — Assess bleeding risk at presentation. Patients with severe acute upper gastrointestinal bleeding who are unstable need resuscitation followed immediately by endoscopy. Application to undifferentiated bleeding is indirect.
 
 ### `BSG-IRON-2021` — [British Society of Gastroenterology guidelines for management of iron deficiency anaemia in adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/)
 Gut, 2021

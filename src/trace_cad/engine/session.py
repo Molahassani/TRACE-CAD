@@ -51,12 +51,19 @@ class Session:
     gate: dict | None = None
     planning_mode: str = "focused"
     context: ClinicalContext = field(default_factory=ClinicalContext)
+    prior_profile: str = "vignette"
 
     def __post_init__(self) -> None:
         if self.planning_mode not in ("focused", "adaptive", "greedy", "fixed"):
             raise ValueError("Invalid planning mode")
+        if self.prior_profile not in {"vignette", "uniform_comparator"}:
+            raise ValueError("Invalid prior profile")
         if not self.posterior:
-            self.posterior = bayes.prior(self.kb)
+            self.posterior = (
+                dict.fromkeys(self.kb.hypothesis_ids, 1 / len(self.kb.hypotheses))
+                if self.prior_profile == "uniform_comparator"
+                else bayes.prior(self.kb)
+            )
         if self.strategy not in ("interview", "lab"):
             raise ValueError("strategy must be 'interview' or 'lab'")
         decision = policy.strategy_gate(self.kb, self.posterior)
@@ -88,9 +95,7 @@ class Session:
 
     @property
     def question_count(self) -> int:
-        if self.planning_mode in {"focused", "fixed"}:
-            return sum(len(self.kb.question(r.question_id).parts) for r in self.records)
-        return len(self.records)
+        return sum(len(self.kb.question(record.question_id).parts) for record in self.records)
 
     @property
     def awaiting_labs(self) -> bool:
@@ -130,8 +135,10 @@ class Session:
         """Return the pending question, choosing one if needed."""
         if self.finished:
             return None
-        if self.pending:
+        remaining = self.limit - self.question_count
+        if self.pending and len(self.kb.question(self.pending).parts) <= remaining:
             return self.pending
+        self.pending = None
         if not self.records and self.context.observations and self.evaluate().disposition.level == "emergency":
             self._check_safety()
             self._finish("safety_stop_on_existing_observation")
@@ -141,7 +148,6 @@ class Session:
                 self._finish("question_limit_reached")
             return None
         if self.planning_mode == "fixed":
-            remaining = self.limit - self.question_count
             candidates = [
                 policy.evaluate_question(self.kb, qid, self.posterior, self.answers)
                 for qid in ("awareness", "cardiac_risk", "awakening", "panic_features", "duration", "seizure_signs")
@@ -150,12 +156,13 @@ class Session:
             reason = "fixed_atomic_baseline"
         elif self.planning_mode == "focused":
             candidates, reason = policy.focused_candidates(
-                self.kb, self.posterior, self.answers, self.limit - self.question_count, self.context
+                self.kb, self.posterior, self.answers, remaining, self.context
             )
         else:
             candidates, reason = policy.legal_candidates(
-                self.kb, self.posterior, self.answers, adaptive=self.planning_mode == "adaptive"
+                self.kb, self.posterior, self.answers, adaptive=self.planning_mode == "adaptive", remaining=remaining
             )
+        candidates = [candidate for candidate in candidates if candidate.cost <= remaining]
         if not candidates:
             self._finish(reason)
             return None
@@ -199,6 +206,8 @@ class Session:
         if self.finished or self.pending is None or question_id != self.pending:
             raise AnswerError("No such pending question (stale or out-of-order answer)")
         question = self.kb.question(question_id)
+        if self.question_count + len(question.parts) > self.limit:
+            raise AnswerError("Question budget exceeded")
         clean = validate(question, answer)
         before = dict(self.posterior)
         factors = bayes.answer_factors(question, clean, before)

@@ -448,3 +448,67 @@ def run_pilot(provider_names=(), *, review_packets: list[dict] | None = None) ->
         "results": results,
         "clinical_validation": False,
     }
+
+
+def run_anchoring_benchmark() -> dict:
+    """Compare visible priorities, raw scores and alternative-specific actions on the same synthetic inputs."""
+    contrast = (
+        (_case("panic_control", required=("P2-PANIC",)), "npa"),
+        (_case("cardiac_history", "ecg_abnormal", required=("P1-ECG",)), "arrhythmia"),
+        (_case("palpitations_before_fear", answers=SCENARIOS[3].answers), "arrhythmia"),
+        (_case("seizure_and_panic_like_history", "stereotyped_short_spells", required=("P2-NEURO",)), "seizure"),
+        (_case("witnessed_apnoea", "witnessed_apnea", required=("P2-SLEEP",)), "sleep_breathing"),
+        (SCENARIOS[4], "sleep_breathing"),
+        (_case("insulin_risk", "uses_insulin_or_sulfonylurea", required=("P1-GLUCOSE",)), "hypoglycemia"),
+        (_case("substance_timing", "substance_timing_clue", required=("P2-SUBSTANCE",)), "substance"),
+        (_case("anaemia", labs={"hb": 8.0}, required=("P2-ANEMIA-REVIEW",)), "anemia"),
+        (SCENARIOS[9], "nightmare_ptsd"),
+    )
+    results, summary = [], {}
+    for prior in ("vignette", "uniform_comparator"):
+        for mode in ("focused", "fixed"):
+            rows = []
+            for scenario, alternative in contrast:
+                report = scenario_report(scenario, mode, prior_profile=prior)
+                diff = [c for c in report["claims"] if c["kind"] == "differential"]
+                score_top = min(diff, key=lambda c: c["heuristic_score_rank"])["hypothesis"]
+                actions = {c["id"] for c in report["claims"] if c.get("action_status") in {"required_now", "completed"}}
+                rows.append(
+                    {
+                        "scenario": scenario.name,
+                        "prior_profile": prior,
+                        "mode": mode,
+                        "expected_alternative": alternative,
+                        "question_count": report["question_count"],
+                        "display_first": diff[0]["hypothesis"],
+                        "score_first": score_top,
+                        "display_top_three": [c["hypothesis"] for c in diff[:3]],
+                        "alternative_action_found": set(scenario.required_actions) <= actions
+                        if scenario.required_actions
+                        else None,
+                        "panic_disorder_confirmed": report["clinical_assessment"]["disorder"] == "MET",
+                        "panic_attack_criteria_met": any(
+                            e["criteria"] == "MET" for e in report["clinical_assessment"]["episodes"]
+                        ),
+                    }
+                )
+            other = [row for row in rows if row["expected_alternative"] != "npa"]
+            with_actions = [row for row in other if row["alternative_action_found"] is not None]
+            summary[f"{prior}/{mode}"] = {
+                "non_panic_scenarios": len(other),
+                "panic_first_by_heuristic_score": sum(row["score_first"] == "npa" for row in other),
+                "panic_first_in_display": sum(row["display_first"] == "npa" for row in other),
+                "alternative_in_display_top_three": sum(
+                    row["expected_alternative"] in row["display_top_three"] for row in other
+                ),
+                "alternative_required_actions_found": sum(row["alternative_action_found"] for row in with_actions),
+                "scenarios_with_expected_alternative_actions": len(with_actions),
+                "unsupported_panic_disorder_confirmations": sum(row["panic_disorder_confirmed"] for row in rows),
+            }
+            results.extend(rows)
+    return {
+        "dataset_kind": "synthetic_fixed_vignette_anti_anchoring",
+        "clinical_validation": False,
+        "summary": summary,
+        "results": results,
+    }

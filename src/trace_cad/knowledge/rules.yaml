@@ -51,6 +51,35 @@ disposition:
       اختلال شدید الکترولیت همراه شرح حال نزدیک به غش نیازمند ارزیابی فوری است؛
       نتیجه باید با نمونه معتبر، ECG و وضعیت بالینی تطبیق داده شود. این سطح فوریت سیاست محافظه‌کارانه اختصاصی این پرونده است.
     evidence: [AAFP-2023-K.s1, UKKA-2026-K.s1, NHS-NA.s1, YUN-HYPERNA-2023.s1]
+  - id: DISP-ACTIVE-BLEEDING
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
+    label_fa: همین حالا برای خون‌ریزی قابل‌توجه یا ناپایداری علائم حیاتی با اورژانس محلی تماس بگیرید
+    when: {any: [safety.significant_ongoing_bleeding, safety.hemodynamic_instability]}
+    rationale_fa: فوریت با وضعیت بالینی تعیین می‌شود و به پایین بودن هموگلوبین وابسته نیست. این مسیر ایمنی برای همین پرونده است.
+    evidence: [NICE-CG141.s1]
+  - id: DISP-ANEMIA-HIGH-RISK
+    level: emergency
+    urgency: emergency_same_day
+    max_hours: 24
+    local_policy: true
+    label_fa: امروز برای ارزیابی بیمارستانی هموگلوبین پایین همراه با عامل خطر یا احتمال خون‌ریزی اقدام کنید
+    when: {any: [lab.hb_very_low, severe_anemia_with_risk, safety.suspected_active_blood_loss]}
+    rationale_fa: >-
+      این سیاست محلی برای شرح حال نزدیک به غش است. شدت افت، علائم فعلی، بیماری قلبی و احتمال خون‌ریزی
+      در تصمیم نقش دارند. درمان به تأیید نمونه، علائم حیاتی، معاینه و علت بستگی دارد.
+    evidence: [WHO-HB-2024.s2, NICE-CG141.s1]
+  - id: DISP-ANEMIA-SEVERE
+    level: prompt
+    urgency: prompt_in_person
+    max_hours: 24
+    local_policy: true
+    label_fa: امروز برای ارزیابی حضوری هموگلوبین در محدودهٔ کم‌خونی شدید اقدام کنید
+    when: {all: [lab.anemia_severe]}
+    rationale_fa: شدت بر اساس محدودهٔ بزرگسال غیرباردار گزارش شده است. ارزیابی همان‌روز سیاست احتیاطی همین پرونده است.
+    evidence: [WHO-HB-2024.s2]
   - id: DISP-LAB-FLAG
     level: emergency
     urgency: emergency_same_day
@@ -132,6 +161,7 @@ disposition:
         - seizure_feature_present
         - chest_symptom_in_episode
         - background.conditions=insulin_su
+        - safety.uses_insulin_or_sulfonylurea
         - safety.hypoglycemia_suspected
         - safety.acute_alcohol_withdrawal
     rationale_fa: >-
@@ -209,7 +239,7 @@ plan:
       در شک به افت قند، به‌ویژه هنگام علائم، قند خون بررسی شود. نوع اندازه‌گیری و نیاز به پایش در دیابت با پزشک تعیین شود.
     rationale_fa: انسولین و سولفونیل‌اوره خطر افت قند دارند. در صورت شک بالینی از هر علت، قند در زمان علائم کمک‌کننده است. بررسی تخصصی فرد غیردیابتی بر اساس سه‌گانه ویپل است.
     evidence: [ADA-2026-HYPO.s1, ADA-2026-HYPO.s2, NICE-CG109.s9, ENDO-2009-HYPO.s1]
-    when: {any: [background.conditions=insulin_su, safety.hypoglycemia_suspected]}
+    when: {any: [background.conditions=insulin_su, safety.uses_insulin_or_sulfonylurea, safety.hypoglycemia_suspected]}
     branch_fa: اگر شرح حال، داروها یا یافته‌های هنگام حمله شک به افت قند ایجاد کردند، قند بررسی شود.
 
   # ---- Step 2: decision branches after the initial assessment ----
@@ -298,6 +328,7 @@ plan:
       any:
         - background.conditions=caffeine
         - background.conditions=alcohol_sedative
+        - safety.substance_timing_clue
         - background.conditions=stimulants
         - background.conditions=new_medication
     branch_fa: اگر مصرف کافئین زیاد، محرک‌ها، یا مصرف/ترک اخیر الکل یا آرام‌بخش یا داروی تازه وجود دارد ← اصلاح آن پیش از برچسب پانیک.
@@ -325,6 +356,13 @@ plan:
     rationale_fa: یک نتیجهٔ غیرطبیعی برای تعیین مزمن بودن اختلال کلیه کافی نیست و ممکن است ارزیابی آسیب حاد لازم باشد.
     evidence: [KDIGO-2024-CKD.s1]
     when: {all: [lab.renal_impairment]}
+  - id: P2-ANEMIA-REVIEW
+    step: 2
+    title_fa: بررسی هدفمند هموگلوبین پایین و احتمال از دست دادن خون
+    text_fa: هموگلوبین و روند آن را با نمونه معتبر، علائم حیاتی، نشانه‌های خون‌ریزی، علائم فعلی و سابقه قلبی تطبیق دهید.
+    rationale_fa: شدت، زمان و علت افت هموگلوبین به همراه وضعیت بیمار مسیر ارزیابی را تعیین می‌کنند.
+    evidence: [WHO-HB-2024.s2, NICE-CG141.s1]
+    when: {any: [lab.anemia, safety.suspected_active_blood_loss, safety.significant_ongoing_bleeding]}
   - id: P2-HEPATIC-REVIEW
     step: 2
     title_fa: بازبینی یافتهٔ کبدی ثبت‌شده

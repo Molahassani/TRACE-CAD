@@ -35,10 +35,14 @@ def test_lookahead_remaining_horizon(kb):
     values = plan(kb, d, ["awakening", "background"], 2)
     assert set(values) == {"awakening", "background"}
     assert all(v >= 0 for v in values.values())
-    a = {"awareness": {"state": ("aware",)}, "cardiac_risk": {"risk": ("none",)}}
+    a = {
+        "awareness": {"state": ("aware",)},
+        "cardiac_risk": {"risk": ("none",)},
+        "awakening": {"trigger": ("unknown",)},
+    }
     candidates, reason = policy.legal_candidates(kb, d, a)
     assert reason == "bounded_adaptive_lookahead"
-    assert all(c.horizon == 3 and c.lookahead_value is not None for c in candidates)
+    assert all(c.horizon == 2 and c.cost <= 2 and c.lookahead_value is not None for c in candidates)
 
 
 def test_semantic_requires_real_cited_excerpt():

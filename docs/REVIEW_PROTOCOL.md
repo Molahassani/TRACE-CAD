@@ -10,3 +10,30 @@ This protocol is a proposed review process, **not** the official rubric.
 6. Revise YAML only after human adjudication; add regression test; re-run all tests and regenerate clinical logic documentation and examples. Audit provenance and repeat the independent review.
 
 Release gates: no critical safety regression, documented scoring assumptions, live backend/Streamlit smoke tests, no secrets or patient identifiers in artifacts, clinician signoff. A software test pass is not a clinical validation result.
+
+## Record original-source review
+
+Use `trace-cad audit report.json --source-review attestation.json` to validate a reviewer’s recorded assessments against the report hash and evidence snapshot. Each assessment binds one claim-reference pair to the original version and locator. Copy the source URL from `original_url` when provided and use `source_url` otherwise. The tool checks excerpts against any excerpt saved in that snapshot. Reviewers must open the original guidance and assess the full recommendation in context.
+
+```json
+{
+  "report_sha256": "<report integrity.sha256>",
+  "reviewer_id": "<reviewer identifier>",
+  "reviewed_on": "2026-11-30",
+  "assessments": [
+    {
+      "claim_id": "<claim ID>",
+      "evidence_ref": "<statement reference>",
+      "source_version_year": 2023,
+      "source_locator": "<locator from the report>",
+      "source_url": "<source URL or original URL>",
+      "excerpt": "<short exact excerpt>",
+      "applicability": "indirect",
+      "verdict": "partial",
+      "reason": "<reason and material omissions>"
+    }
+  ]
+}
+```
+
+Store two reviewers’ files separately. Compare their verdicts and applicability on shared claim-reference pairs and obtain third-reviewer adjudication for disagreements. Preserve report hashes and source versions for each decision. Identity verification, adjudication and clinical release approval require the research team.

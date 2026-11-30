@@ -99,18 +99,33 @@ def legal_candidates(
     top_k: int = 3,
     *,
     adaptive: bool = True,
+    remaining: int | None = None,
 ) -> tuple[list[Candidate], str]:
     """Candidates the planner may choose from, and the reason for the set."""
     asked = set(answers)
-    if len(asked) >= QUESTION_LIMIT:
+    if remaining is None:
+        remaining = QUESTION_LIMIT - sum(len(kb.question(qid).parts) for qid in asked)
+    if remaining <= 0:
         return [], "question_budget_exhausted"
     if MANDATORY_FIRST not in asked:
         return [evaluate_question(kb, MANDATORY_FIRST, dist, answers)], "mandatory_safety_question"
     if "cardiac_risk" not in asked:
         return [evaluate_question(kb, "cardiac_risk", dist, answers)], "mandatory_cardiac_screen"
-    if answers.get("awareness", {}).get("state") == ("unsure",) and "seizure_signs" not in asked:
+    if (
+        answers.get("awareness", {}).get("state") == ("unsure",)
+        and "seizure_signs" not in asked
+        and len(kb.question("seizure_signs").parts) <= remaining
+    ):
         return [evaluate_question(kb, "seizure_signs", dist, answers)], "mandatory_uncertain_awareness_screen"
-    ranked = [c for c in score(kb, dist, asked, answers) if c.utility >= MIN_UTILITY]
+    if "awakening" not in asked:
+        return [evaluate_question(kb, "awakening", dist, answers)], "targeted_awakening_history"
+    if (
+        answers["awakening"].get("trigger") == ("sudden",)
+        and "panic_features" not in asked
+        and len(kb.question("panic_features").parts) <= remaining
+    ):
+        return [evaluate_question(kb, "panic_features", dist, answers)], "targeted_panic_episode_criteria"
+    ranked = [c for c in score(kb, dist, asked, answers) if c.utility >= MIN_UTILITY and c.cost <= remaining]
     if not ranked:
         return [], "no_question_changes_the_differential"
     if not adaptive:
@@ -118,12 +133,15 @@ def legal_candidates(
     # A choking awakening has a competing sleep/medical pathway. The available
     # background card screens age, medications and medical alternatives; don't
     # spend this slot on panic history alone.
-    if answers.get("awakening", {}).get("trigger") == ("choking",) and "background" not in asked:
+    if (
+        answers.get("awakening", {}).get("trigger") == ("choking",)
+        and "background" not in asked
+        and len(kb.question("background").parts) <= remaining
+    ):
         return [evaluate_question(kb, "background", dist, answers)], "targeted_sleep_medical_screen"
     from .lookahead import plan
 
-    remaining = QUESTION_LIMIT - len(asked)
-    values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining)
+    values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining, atomic=True)
     ranked = [replace(c, lookahead_value=values[c.question_id], horizon=remaining) for c in ranked]
     ranked.sort(key=lambda c: (-c.lookahead_value, -c.utility, c.question_id))
     return ranked[:top_k], "bounded_adaptive_lookahead"

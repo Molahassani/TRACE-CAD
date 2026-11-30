@@ -1,4 +1,4 @@
-# TRACE-CAD 8.0 — Case-specific traceable clinical decision support
+# TRACE-CAD 8.0.1 — Case-specific traceable clinical decision support
 
 > **Research / competition prototype; not a validated medical device.** This system cannot diagnose a patient or replace examination, ECG or professional judgement. In a real emergency, seek local emergency care without waiting for the software.
 
@@ -43,6 +43,9 @@ trace-cad crawl --out runs/review --max-records 300 --snowball --fulltext-limit 
 trace-cad kb-check
 trace-cad benchmark --out out/benchmark.json
 trace-cad pilot --out out/pilot.json
+trace-cad anchoring --out out/anchoring.json
+trace-cad provider-smoke haiku
+trace-cad provider-smoke gemma
 trace-cad audit out/report.json
 trace-cad replay out/report.json --out out/replayed.json
 python -m pytest -q
@@ -87,4 +90,4 @@ This source archive excludes `.git`, build artifacts and caches. To retain your 
 
 The default patient workflow counts each independently answered part, and stops immediately for ongoing confusion. The displayed English handout uses the initial history only. In the report tab a clinician can record a diagnosis grade (−2 to +2), action credit (0 to 10), and an explicit deduction for unnecessary actions, with claim IDs and a written rationale. The form exports separately against the report checksum. No grade is assigned before review. The report field `model_execution` records successful structured replies and failed calls. A selected model name alone is insufficient evidence of a model run.
 
-The focused planner charges each independent answer and compares feasible questions using a bounded forecast of ranking, safety and action changes. Mandatory safety screens run first. Historical card-based greedy and adaptive modes are marked separately. The 60-scenario development pilot compares focused and fixed atomic-budget workflows. Optional `pilot --provider haiku --provider gemma` adds the assisted workflows and raw models given the same observed input from each assisted interview. Clinical adjudication and validation require independent data and reviewers. See the [research release audit](docs/V8_ACCEPTANCE.md).
+All planning modes charge each independent answer. The default focused planner compares feasible questions using a bounded forecast of ranking, safety and action changes. Mandatory safety screens run first. The 60-scenario development pilot compares focused and fixed planning. Optional `pilot --provider haiku --provider gemma` adds the assisted workflows and raw models given the same observed input from each assisted interview. The anti-anchoring comparison keeps heuristic scores distinct from visible clinical priorities. Clinical adjudication and validation require independent data and reviewers. See the [research release audit](docs/V8_ACCEPTANCE.md).

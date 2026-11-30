@@ -32,6 +32,8 @@ class Statement(Frozen):
     recommendation_strength: str | None = None
     evidence_certainty: str | None = None
     text: str
+    original_excerpt: str | None = None
+    original_url: str | None = None
 
 
 class Source(Frozen):

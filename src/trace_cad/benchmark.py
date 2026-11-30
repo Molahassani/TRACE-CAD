@@ -114,11 +114,14 @@ SCENARIOS = (
 )
 
 
-def scenario_report(scenario: Scenario, mode: str, planner=None, critic=None, provider=None) -> dict:
+def scenario_report(
+    scenario: Scenario, mode: str, planner=None, critic=None, provider=None, *, prior_profile="vignette"
+) -> dict:
     session = Session(
         strategy="lab" if scenario.labs is not None else "interview",
         planning_mode=mode,
         context=scenario.context or ClinicalContext(),
+        prior_profile=prior_profile,
     )
     while (qid := session.next_question(planner)) is not None:
         session.submit(qid, scenario.answers.get(qid, unknown_answer(session.kb.question(qid))))

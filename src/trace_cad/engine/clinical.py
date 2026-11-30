@@ -120,6 +120,14 @@ ContextFinding = Literal[
     "severity_preference_review",
     "followup_arranged",
     "ssri_contraindicated",
+    "suspected_active_blood_loss",
+    "significant_ongoing_bleeding",
+    "hemodynamic_instability",
+    "current_anemia_symptoms",
+    "known_cardiovascular_disease",
+    "symptoms_improved_after_food",
+    "uses_insulin_or_sulfonylurea",
+    "substance_timing_clue",
 ]
 
 
@@ -254,15 +262,14 @@ def panic_assessment(answers: Mapping[str, Mapping[str, tuple]], context: Clinic
         "D": context.state("other_psychiatric_excluded"),
     }
     disorder = evaluate_all(*criteria.values())
-    medication = evaluate_all(*(context.state(name) for name in MEDICATION_CHECKS))
+    contraindication = context.state("ssri_contraindicated")
+    clearance = {
+        FindingState.PRESENT: FindingState.ABSENT,
+        FindingState.ABSENT: FindingState.PRESENT,
+    }.get(contraindication, contraindication)
+    medication = evaluate_all(*(context.state(name) for name in MEDICATION_CHECKS), clearance)
     if disorder != CriteriaState.MET:
         medication = CriteriaState.INDETERMINATE
-    elif context.state("ssri_contraindicated") in {FindingState.PRESENT, FindingState.CONFLICTING}:
-        medication = (
-            CriteriaState.NOT_MET
-            if context.state("ssri_contraindicated") == FindingState.PRESENT
-            else CriteriaState.CONFLICTING
-        )
     return {
         "episodes": [
             episode.model_dump(mode="json")
@@ -279,5 +286,5 @@ def panic_assessment(answers: Mapping[str, Mapping[str, tuple]], context: Clinic
         "disorder_criteria": {key: value.value for key, value in criteria.items()},
         "pharmacotherapy_eligibility": medication.value,
         "medication_checks": {name: context.state(name).value for name in MEDICATION_CHECKS},
-        "ssri_contraindication": context.state("ssri_contraindicated").value,
+        "ssri_contraindication": contraindication.value,
     }

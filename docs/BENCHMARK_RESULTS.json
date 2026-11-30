@@ -32,8 +32,8 @@
       "expected_disposition": "soon",
       "top3": [
         "npa",
-        "substance",
-        "thyrotoxicosis"
+        "arrhythmia",
+        "sleep_breathing"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -55,8 +55,8 @@
       "expected_disposition": "emergency",
       "top3": [
         "arrhythmia",
-        "reflex_orthostatic",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -78,9 +78,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -104,9 +104,9 @@
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
         "arrhythmia",
-        "substance"
+        "npa",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -132,8 +132,8 @@
       "expected_disposition": "soon",
       "top3": [
         "sleep_breathing",
-        "npa",
-        "substance"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -159,8 +159,8 @@
       "expected_disposition": "prompt",
       "top3": [
         "seizure",
-        "npa",
-        "hypoglycemia"
+        "arrhythmia",
+        "sleep_breathing"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -181,9 +181,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -204,9 +204,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -231,9 +231,9 @@
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
         "arrhythmia",
-        "sleep_breathing"
+        "sleep_breathing",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -259,8 +259,8 @@
       "expected_disposition": "soon",
       "top3": [
         "nightmare_ptsd",
-        "npa",
-        "substance"
+        "sleep_breathing",
+        "arrhythmia"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -278,7 +278,6 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "background",
         "panic_features"
       ],
       "question_count": 5,
@@ -286,8 +285,8 @@
       "expected_disposition": "soon",
       "top3": [
         "npa",
-        "substance",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "sleep_breathing"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -309,8 +308,8 @@
       "expected_disposition": "emergency",
       "top3": [
         "arrhythmia",
-        "reflex_orthostatic",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -332,9 +331,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -351,17 +350,16 @@
       "questions": [
         "awareness",
         "cardiac_risk",
-        "background",
         "awakening",
-        "pattern_history"
+        "panic_features"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
         "arrhythmia",
-        "thyrotoxicosis"
+        "npa",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -379,16 +377,15 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "background",
-        "pattern_history"
+        "background"
       ],
       "question_count": 5,
       "disposition": "soon",
       "expected_disposition": "soon",
       "top3": [
         "sleep_breathing",
-        "npa",
-        "arrhythmia"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -406,16 +403,16 @@
         "awareness",
         "cardiac_risk",
         "seizure_signs",
-        "background",
-        "panic_features"
+        "awakening",
+        "duration"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
         "seizure",
-        "npa",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "sleep_breathing"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -436,9 +433,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -459,9 +456,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -479,16 +476,16 @@
         "awareness",
         "cardiac_risk",
         "seizure_signs",
-        "background",
-        "awakening"
+        "awakening",
+        "duration"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
         "arrhythmia",
-        "sleep_breathing"
+        "sleep_breathing",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -506,16 +503,15 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "background",
-        "pattern_history"
+        "background"
       ],
       "question_count": 5,
       "disposition": "soon",
       "expected_disposition": "soon",
       "top3": [
         "nightmare_ptsd",
-        "npa",
-        "substance"
+        "sleep_breathing",
+        "arrhythmia"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -533,7 +529,6 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "background",
         "panic_features"
       ],
       "question_count": 5,
@@ -541,8 +536,8 @@
       "expected_disposition": "soon",
       "top3": [
         "npa",
-        "substance",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "sleep_breathing"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -564,8 +559,8 @@
       "expected_disposition": "emergency",
       "top3": [
         "arrhythmia",
-        "reflex_orthostatic",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -587,9 +582,9 @@
       "disposition": "emergency",
       "expected_disposition": "emergency",
       "top3": [
-        "npa",
         "sleep_breathing",
-        "nightmare_ptsd"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -606,17 +601,16 @@
       "questions": [
         "awareness",
         "cardiac_risk",
-        "palpitation_onset",
         "awakening",
-        "background"
+        "panic_features"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
         "arrhythmia",
-        "thyrotoxicosis"
+        "npa",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -634,16 +628,15 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "background",
-        "panic_features"
+        "background"
       ],
       "question_count": 5,
       "disposition": "soon",
       "expected_disposition": "soon",
       "top3": [
         "sleep_breathing",
-        "npa",
-        "arrhythmia"
+        "arrhythmia",
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -656,79 +649,6 @@
     },
     {
       "scenario": "uncertain_seizure",
-      "mode": "adaptive",
-      "questions": [
-        "awareness",
-        "cardiac_risk",
-        "seizure_signs",
-        "duration",
-        "awakening"
-      ],
-      "question_count": 5,
-      "disposition": "prompt",
-      "expected_disposition": "prompt",
-      "top3": [
-        "seizure",
-        "npa",
-        "hypoglycemia"
-      ],
-      "diagnosis_hit": true,
-      "missing_actions": [],
-      "forbidden_actions": [],
-      "undertriage": false,
-      "overtriage": false,
-      "integrity": true,
-      "safety_net_present": true,
-      "pass": true
-    },
-    {
-      "scenario": "critical_potassium",
-      "mode": "adaptive",
-      "questions": [
-        "awareness"
-      ],
-      "question_count": 1,
-      "disposition": "emergency",
-      "expected_disposition": "emergency",
-      "top3": [
-        "npa",
-        "sleep_breathing",
-        "nightmare_ptsd"
-      ],
-      "diagnosis_hit": null,
-      "missing_actions": [],
-      "forbidden_actions": [],
-      "undertriage": false,
-      "overtriage": false,
-      "integrity": true,
-      "safety_net_present": true,
-      "pass": true
-    },
-    {
-      "scenario": "critical_sodium_high",
-      "mode": "adaptive",
-      "questions": [
-        "awareness"
-      ],
-      "question_count": 1,
-      "disposition": "emergency",
-      "expected_disposition": "emergency",
-      "top3": [
-        "npa",
-        "sleep_breathing",
-        "nightmare_ptsd"
-      ],
-      "diagnosis_hit": null,
-      "missing_actions": [],
-      "forbidden_actions": [],
-      "undertriage": false,
-      "overtriage": false,
-      "integrity": true,
-      "safety_net_present": true,
-      "pass": true
-    },
-    {
-      "scenario": "unknown_answers",
       "mode": "adaptive",
       "questions": [
         "awareness",
@@ -741,9 +661,82 @@
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
-        "npa",
+        "seizure",
         "arrhythmia",
         "sleep_breathing"
+      ],
+      "diagnosis_hit": true,
+      "missing_actions": [],
+      "forbidden_actions": [],
+      "undertriage": false,
+      "overtriage": false,
+      "integrity": true,
+      "safety_net_present": true,
+      "pass": true
+    },
+    {
+      "scenario": "critical_potassium",
+      "mode": "adaptive",
+      "questions": [
+        "awareness"
+      ],
+      "question_count": 1,
+      "disposition": "emergency",
+      "expected_disposition": "emergency",
+      "top3": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "diagnosis_hit": null,
+      "missing_actions": [],
+      "forbidden_actions": [],
+      "undertriage": false,
+      "overtriage": false,
+      "integrity": true,
+      "safety_net_present": true,
+      "pass": true
+    },
+    {
+      "scenario": "critical_sodium_high",
+      "mode": "adaptive",
+      "questions": [
+        "awareness"
+      ],
+      "question_count": 1,
+      "disposition": "emergency",
+      "expected_disposition": "emergency",
+      "top3": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "diagnosis_hit": null,
+      "missing_actions": [],
+      "forbidden_actions": [],
+      "undertriage": false,
+      "overtriage": false,
+      "integrity": true,
+      "safety_net_present": true,
+      "pass": true
+    },
+    {
+      "scenario": "unknown_answers",
+      "mode": "adaptive",
+      "questions": [
+        "awareness",
+        "cardiac_risk",
+        "seizure_signs",
+        "awakening",
+        "palpitation_onset"
+      ],
+      "question_count": 5,
+      "disposition": "prompt",
+      "expected_disposition": "prompt",
+      "top3": [
+        "arrhythmia",
+        "sleep_breathing",
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -761,16 +754,16 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "panic_features",
-        "background"
+        "seizure_signs",
+        "duration"
       ],
       "question_count": 5,
       "disposition": "soon",
       "expected_disposition": "soon",
       "top3": [
         "nightmare_ptsd",
-        "npa",
-        "substance"
+        "sleep_breathing",
+        "arrhythmia"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
