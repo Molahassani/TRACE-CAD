@@ -5,7 +5,7 @@ import json
 import pytest
 
 from trace_cad.agents.agents import Critic, Planner, PlannerChoice, Reading, Review, interpret_with_model
-from trace_cad.llm.base import HTTPStatusError, LLMError, extract_json
+from trace_cad.llm.base import HTTPStatusError, LLMError, ModelRefusal, ModelTruncation, extract_json
 from trace_cad.llm.providers import Gemma, Haiku
 from trace_cad.llm.schema import strict_schema
 
@@ -79,6 +79,42 @@ def test_network_retry_then_success(monkeypatch):
     assert Haiku(transport=rec).structured("planner", "s", {}, PlannerChoice).question_id == "awakening"
 
 
+def test_haiku_55_uses_version_compatible_strict_tool():
+    recorder = Recorder(
+        {
+            "stop_reason": "tool_use",
+            "content": [
+                {"type": "thinking", "thinking": "ignored"},
+                {"type": "tool_use", "name": "submit", "input": {"question_id": "awareness", "reason": "first"}},
+            ],
+        }
+    )
+    provider = Haiku(api_key="test-key", model="claude-haiku-5-5", transport=recorder)
+    assert provider.structured("planner", "s", {}, PlannerChoice).question_id == "awareness"
+    assert "temperature" not in recorder.calls[0][1]
+    assert provider.log[0].output_mode == "strict_tool" and provider.log[0].schema_version
+
+
+@pytest.mark.parametrize(("stop", "error"), [("refusal", ModelRefusal), ("max_tokens", ModelTruncation)])
+def test_t20_refusal_and_truncation_are_never_reused(stop, error):
+    reply = tool_reply({"question_id": "awareness", "reason": "synthetic"}) | {"stop_reason": stop}
+    recorder = Recorder(reply)
+    provider = Haiku(api_key="test-key", transport=recorder)
+    with pytest.raises(error):
+        provider.structured("planner", "s", {}, PlannerChoice)
+    assert len(recorder.calls) == 1 and not provider.log[0].ok
+    assert provider.log[0].error == error.__name__
+
+
+def test_t19_strict_gemma_rejects_prose_and_incomplete_json():
+    recorder = Recorder(chat_reply('prefix {"question_id":"awareness","reason":"r"}'), chat_reply('{"question_id":'))
+    provider = Gemma(transport=recorder)
+    with pytest.raises(LLMError, match="invalid structured output"):
+        provider.structured("planner", "s", {}, PlannerChoice)
+    assert all(call[1]["response_format"]["type"] == "json_schema" for call in recorder.calls)
+    assert provider.log[0].network_attempts == 2 and not provider.log[0].ok
+
+
 def test_gemma_falls_back_through_response_formats(monkeypatch):
     monkeypatch.delenv("TRACE_GEMMA_BASE_URL", raising=False)
     monkeypatch.delenv("TRACE_GEMMA_MODEL", raising=False)
@@ -86,7 +122,7 @@ def test_gemma_falls_back_through_response_formats(monkeypatch):
         HTTPStatusError(400, "response_format json_schema not supported"),
         chat_reply('<think>hmm</think>```json\n{"question_id": "awakening", "reason": "r"}\n```'),
     )
-    provider = Gemma(transport=rec)
+    provider = Gemma(transport=rec, modes=["json_schema", "json_object", "prompt"])
     assert provider.structured("planner", "s", {}, PlannerChoice).question_id == "awakening"
     assert rec.calls[0][1]["response_format"]["type"] == "json_schema"
     assert rec.calls[1][1]["response_format"]["type"] == "json_object"

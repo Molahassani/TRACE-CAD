@@ -13,13 +13,16 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .agents.agents import Critic, Planner, interpret_with_model
 from .engine.answers import AnswerError, unknown_answer
 from .engine.case import VIGNETTE
+from .engine.clinical import ClinicalContext, ClinicalObservation
 from .engine.kb import load
 from .engine.session import Session
 from .llm import providers
-from .report.builder import build_report
+from .llm.base import LLMError
+from .report.builder import ReportError, build_report, replay_report, technical_audit
 from .report.render import to_html, to_markdown
 
 
@@ -43,9 +46,13 @@ def _write(report: dict, out: str | None) -> None:
     print(f"wrote {path}, {path.with_suffix('.md')}, {path.with_suffix('.html')}", file=sys.stderr)
 
 
+def _context(path: str | None) -> ClinicalContext:
+    return ClinicalContext.model_validate_json(Path(path).read_bytes()) if path else ClinicalContext()
+
+
 def interview(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
-    session = Session(planning_mode="focused")
+    session = Session(planning_mode="focused", context=_context(args.context))
     print(VIGNETTE, "\n")
     print(
         "اگر اکنون درد قفسه سینه، تنگی نفس شدید، غش یا کاهش هوشیاری دارید، منتظر مصاحبه نمانید و با اورژانس محلی تماس بگیرید."
@@ -55,6 +62,16 @@ def interview(args) -> None:
         print(f"\n[{session.question_count + 1}/5] {question.text_fa}")
         while True:
             raw = input("پاسخ بیمار > ").strip()
+            if raw == "/urgent-self-harm":
+                session.record_existing_observation(
+                    ClinicalObservation(
+                        finding="immediate_self_harm_risk",
+                        assertion="present",
+                        source="patient",
+                        note="Operator confirmed a volunteered report of immediate self-harm risk.",
+                    )
+                )
+                break
             reading = interpret_with_model(provider, question, raw)
             print(
                 "تفسیر:",
@@ -80,7 +97,8 @@ def interview(args) -> None:
 def demo(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
     scripted = json.loads(Path(args.answers).read_text(encoding="utf-8")) if args.answers else {}
-    session = Session(strategy="lab" if args.lab else "interview", planning_mode="focused")
+    context = _context(args.context) if args.context else ClinicalContext.model_validate(scripted.get("context", {}))
+    session = Session(strategy="lab" if args.lab else "interview", planning_mode="focused", context=context)
     while (qid := session.next_question(planner)) is not None:
         answer = scripted.get(qid) or unknown_answer(session.kb.question(qid))
         session.submit(qid, answer)
@@ -88,6 +106,8 @@ def demo(args) -> None:
         from .engine.labs import LabResults
 
         session.submit_labs(LabResults(**scripted.get("labs", {})))
+    if session.evaluate().disposition.level == "emergency":
+        critic = None
     report = build_report(session, model=model, critic=critic, provider=provider)
     _write(report, args.out)
     if provider and report["model_execution"]["status"] != "validated_reply_received":
@@ -124,6 +144,24 @@ def benchmark(args) -> None:
     print(json.dumps(result["summary"], indent=2))
 
 
+def pilot(args) -> None:
+    from .pilot import run_pilot
+
+    for name in args.provider:
+        providers.build(name)
+    packets = [] if args.review_out else None
+    result = run_pilot(tuple(dict.fromkeys(args.provider)), review_packets=packets)
+    if args.out:
+        path = Path(args.out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.review_out:
+        path = Path(args.review_out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(packets, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(result["summary"], indent=2))
+
+
 def kb_check(_args) -> None:
     kb = load()
     print(
@@ -147,19 +185,39 @@ def kb_doc(_args) -> None:
     print(generate(load()))
 
 
+def audit(args) -> None:
+    report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    technical_audit(report, load())
+    print("Technical trace audit passed.")
+    if args.clinical_release:
+        raise SystemExit(
+            "Clinical release requires independent review and applicable approvals. This is a research build."
+        )
+
+
+def replay(args) -> None:
+    report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    reproduced = replay_report(report, load())
+    print("Clinical result and safety trace matched.", file=sys.stderr)
+    _write(reproduced, args.out)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="trace-cad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
+    parser.add_argument("--version", action="version", version=f"TRACE-CAD {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("interview", help="interactive five-question interview")
     p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
     p.add_argument("--out")
+    p.add_argument("--context", help="JSON with existing confirmed observations and episode records")
     p.set_defaults(func=interview)
     p = sub.add_parser("demo", help="scripted answers (unknown for anything missing)")
     p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
     p.add_argument("--answers", help="JSON file {question_id: {part_id: [option ids]}}")
     p.add_argument("--lab", action="store_true", help="force the 1 question + lab panel route")
+    p.add_argument("--context", help="JSON with existing confirmed observations and episode records")
     p.add_argument("--out")
     p.set_defaults(func=demo)
     p = sub.add_parser("crawl", help="evidence discovery (needs internet)")
@@ -176,10 +234,34 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
     p.add_argument("--out")
     p.set_defaults(func=benchmark)
+    p = sub.add_parser("pilot", help="run the fixed-vignette synthetic pilot")
+    p.add_argument(
+        "--provider",
+        action="append",
+        default=[],
+        choices=["haiku", "gemma"],
+        help="enable the assisted and matched-input raw baselines for a configured provider",
+    )
+    p.add_argument("--out")
+    p.add_argument("--review-out", help="write shuffled, model-name-blind review packets")
+    p.set_defaults(func=pilot)
     sub.add_parser("kb-check", help="validate the knowledge base").set_defaults(func=kb_check)
     sub.add_parser("kb-doc", help="print docs/CLINICAL_LOGIC.md").set_defaults(func=kb_doc)
+    p = sub.add_parser("audit", help="verify report integrity and technical trace")
+    p.add_argument("report")
+    p.add_argument("--clinical-release", action="store_true", help="check the separate clinical release gate")
+    p.set_defaults(func=audit)
+    p = sub.add_parser("replay", help="rebuild the clinical result and safety trace offline")
+    p.add_argument("report")
+    p.add_argument("--out")
+    p.set_defaults(func=replay)
     args = parser.parse_args(argv)
-    args.func(args)
+    try:
+        args.func(args)
+    except (ReportError, LLMError) as exc:
+        parser.exit(1, f"TRACE-CAD: {exc}\n")
+    except (TypeError, ValueError):
+        parser.exit(1, "TRACE-CAD: invalid input structure or value. See the input format in the documentation.\n")
 
 
 if __name__ == "__main__":

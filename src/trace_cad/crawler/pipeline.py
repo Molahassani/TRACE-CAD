@@ -73,8 +73,12 @@ def plan_queries(kb: KnowledgeBase, config: CrawlConfig) -> list[Query]:
     # Interleave hypotheses and facets so a finite job budget does not exhaust
     # the panic queries before reaching cardiac or sleep differentials.
     groups = {h.id: [q for q in queries if q.hypothesis == h.id] for h in kb.hypotheses}
-    return [group[i] for i in range(max(map(len, groups.values()), default=0))
-            for group in groups.values() if i < len(group)]
+    return [
+        group[i]
+        for i in range(max(map(len, groups.values()), default=0))
+        for group in groups.values()
+        if i < len(group)
+    ]
 
 
 def _statement_terms(text: str) -> list[str]:
@@ -89,7 +93,12 @@ def support_candidates(kb: KnowledgeBase, records: list[Record], limit: int = 5)
     out: dict[str, list[dict]] = {}
     sentences = []
     for idx, record in enumerate(records):
-        if record.retracted or record.identifier_conflict or record.notices or re.match(r"^\s*(retracted|withdrawn)\b", record.title, re.I):
+        if (
+            record.retracted
+            or record.identifier_conflict
+            or record.notices
+            or re.match(r"^\s*(retracted|withdrawn)\b", record.title, re.I)
+        ):
             continue
         for sentence in re.split(r"(?<=[.!?])\s+", record.abstract):
             if 40 <= len(sentence) <= 600:
@@ -152,14 +161,14 @@ def run(config: CrawlConfig, out_dir: Path, http: HttpClient | None = None, kb: 
         for offset in range(0, len(jobs), config.workers):
             if len(records) >= config.max_records:
                 break
-            for name, query, found, error in pool.map(work, jobs[offset:offset + config.workers]):
+            for name, query, found, error in pool.map(work, jobs[offset : offset + config.workers]):
                 completed_jobs += 1
                 status[name]["retrieved"] += len(found)
                 if error:
                     status[name]["errors"] += 1
                     errors.append({"source": name, "query": query.text, "error": error})
                 records.extend(found)
-            records = deduplicate(records)[:config.max_records]
+            records = deduplicate(records)[: config.max_records]
     records = [r for r in deduplicate(records) if r.title]
 
     if config.snowball and "openalex" in {s.name for s in active}:
@@ -170,7 +179,7 @@ def run(config: CrawlConfig, out_dir: Path, http: HttpClient | None = None, kb: 
             for r in extra:
                 r.sources.add("snowball:openalex_references")
                 r.hypotheses |= {h for s in seeds if r.openalex in s.references for h in s.hypotheses}
-            records = deduplicate(records + extra)[:config.max_records]
+            records = deduplicate(records + extra)[: config.max_records]
         except FetchError as exc:
             errors.append({"source": "snowball", "error": str(exc)})
 
@@ -205,7 +214,7 @@ def run(config: CrawlConfig, out_dir: Path, http: HttpClient | None = None, kb: 
     if not 0 <= config.fulltext_limit <= 100:
         raise ValueError("fulltext_limit must be between 0 and 100")
     eligible = [row for row in rows if row["pmcid"] and not row["appraisal"]["integrity_flags"]]
-    for row in eligible[:config.fulltext_limit]:
+    for row in eligible[: config.fulltext_limit]:
         try:
             doc = retrieve(http, row["pmcid"])
             paragraphs = doc.pop("paragraphs")
@@ -220,10 +229,18 @@ def run(config: CrawlConfig, out_dir: Path, http: HttpClient | None = None, kb: 
                     for overlap, par in best:
                         if overlap >= 0.3:
                             # Export pointer, not full article text; no automated entailment claim.
-                            support.setdefault(f"{source.id}.{statement.id}", []).append({
-                                "record": row["link"], "title": row["title"], "fulltext_url": doc["url"],
-                                "section": par["section"], "paragraph": par["paragraph"], "content_sha256": doc["sha256"],
-                                "term_overlap": round(overlap, 2), "status": "unverified_pointer"})
+                            support.setdefault(f"{source.id}.{statement.id}", []).append(
+                                {
+                                    "record": row["link"],
+                                    "title": row["title"],
+                                    "fulltext_url": doc["url"],
+                                    "section": par["section"],
+                                    "paragraph": par["paragraph"],
+                                    "content_sha256": doc["sha256"],
+                                    "term_overlap": round(overlap, 2),
+                                    "status": "unverified_pointer",
+                                }
+                            )
         except (FetchError, ValueError, ET.ParseError) as exc:
             errors.append({"source": "europepmc_fulltext", "pmcid": row["pmcid"], "error": str(exc)[:160]})
     for ref, candidates in support.items():
@@ -236,7 +253,14 @@ def run(config: CrawlConfig, out_dir: Path, http: HttpClient | None = None, kb: 
                 seen.add(key)
                 unique.append(candidate)
         support[ref] = unique[:10]
-    usable = [r for r in rows if not any(f in ("retracted_or_withdrawn", "identifier_conflict") or f.startswith("notice:") for f in r["appraisal"]["integrity_flags"])]
+    usable = [
+        r
+        for r in rows
+        if not any(
+            f in ("retracted_or_withdrawn", "identifier_conflict") or f.startswith("notice:")
+            for f in r["appraisal"]["integrity_flags"]
+        )
+    ]
     by_hypothesis = {h.id: [r["link"] for r in usable if h.id in r["hypotheses"]][:15] for h in kb.hypotheses}
     summary = {
         "queries": len(queries),

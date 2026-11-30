@@ -15,8 +15,8 @@
 
 ## مسیرهای نمونه (همه‌ی پاسخ‌ها «نمی‌دانم» به‌جز سؤال اول)
 
-- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → سن، بیماری و دارو/مواد
-- **unsure**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → مدت حمله
+- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → مدت حمله → ترتیب تپش و غش
+- **unsure**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → ترتیب تپش و غش
 - **lost**: هوشیاری در حمله
 - **delayed_recovery**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → مدت حمله
 - **ongoing_confusion**: هوشیاری در حمله
@@ -49,7 +49,7 @@
 
 **منابع:** `NICE-CG109.s1`, `NICE-CG109.s8`, `NHS-CONFUSION.s1`, `ESC-2018-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1`
 
-- بخش `state` (single): `lost` واقعاً بیهوش شدم یا شاهدی دید که پاسخ نمی‌دادم · `aware` هوشیار ماندم و بعد از حمله به حالت عادی برگشتم · `unsure` مطمئن نیستم / تنها بودم و کسی ندید · `delayed_recovery` پس از پایان حمله مدتی گیج ماندم، ولی اکنون به حالت عادی برگشته‌ام · `ongoing_confusion` هنوز گیجم یا هوشیاری‌ام به حالت عادی برنگشته است
+- بخش `state` (single): `lost` واقعاً بیهوش شدم یا شاهدی دید که پاسخ نمی‌دادم · `aware` هوشیار ماندم و بعد از حمله به حالت عادی برگشتم · `unsure` مطمئن نیستم / تنها بودم و کسی ندید · `delayed_recovery` پس از پایان حمله مدتی گیج ماندم، ولی اکنون به حالت عادی برگشته‌ام · `lost_delayed_recovery` بیهوش شدم و بعد از به هوش آمدن مدتی گیج ماندم، اکنون بهترم · `ongoing_confusion` هنوز گیجم یا هوشیاری‌ام به حالت عادی برنگشته است
 
 ### `awakening` — علت بیدار شدن
 
@@ -59,17 +59,17 @@
 
 **منابع:** `CRASKE-2005.s2`, `NICE-CG109.s7`, `AASM-2017-OSA.s1`, `AAO-2017-BPPV.s1`
 
-- بخش `trigger` (single): `nightmare` با کابوس یا خواب ترسناکی که یادم هست · `choking` با خفگی، نفس‌نفس زدن یا قطع نفس (یا خروپف شدید) · `sudden` بی‌دلیل و ناگهانی، بدون خواب دیدن · `positional` با غلت زدن یا بلند شدن از تخت (مثلاً برای دستشویی) · `unknown` نمی‌دانم
+- بخش `trigger` (single): `nightmare` با کابوس یا خواب ترسناکی که یادم هست · `choking` با خفگی، نفس‌نفس زدن یا قطع نفس (یا خروپف شدید) · `sudden` بی‌دلیل و ناگهانی، بدون خواب دیدن · `positional` با تغییر وضعیت، نوع حرکت معلوم نیست · `standing` با برخاستن از تخت یا ادرار کردن · `rolling` با غلت زدن در تخت یا چرخاندن سر · `unknown` نمی‌دانم
 
 ### `panic_features` — الگو و علائم حمله
 
-**سؤال:** در حمله‌ای که احساس غش داشتید، آیا ترس به‌صورت موجی ناگهانی آمد که ظرف چند دقیقه به اوج رسید؟ در همان حمله کدام‌یک از نشانه‌های فهرست‌شده همراه احساس غش بود؟
+**سؤال:** یک حمله مشخص را در نظر بگیرید که در آن احساس غش داشتید. آیا موج ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید؟ در همان حمله کدام‌یک از نشانه‌های فهرست‌شده همراه احساس غش بود؟
 
 **چرا:** حمله‌ی پانیک طبق DSM-5-TR موجی ناگهانی است که ظرف چند دقیقه به اوج می‌رسد و دست‌کم ۴ علامت از ۱۳ علامت دارد؛ «احساس غش» در شرح حال وجود دارد، پس دست‌کم ۳ علامت دیگر لازم است. درد قفسه سینه یا تنگی نفس هم برای ایمنی ثبت می‌شود.
 
 **منابع:** `DSM5TR-PANIC.s1`, `AAFP-2022-ANXIETY.s2`
 
-- بخش `onset` (single): `abrupt` بله، ناگهانی و ظرف چند دقیقه به اوج رسید · `gradual` نه، کم‌کم شروع شد یا طولانی شد · `unknown` یادم نیست
+- بخش `onset` (single): `abrupt` بله، ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید · `gradual` نه، شروع تدریجی بود · `late_peak` شروع ناگهانی بود، ولی اوج پس از چند دقیقه بود · `no_intense` موج ترس یا ناراحتی شدید نداشتم · `unknown` یادم نیست
 - بخش `symptoms` (count): `palpitations` تپش قلب یا ضربان تند · `sweating` تعریق · `trembling` لرزش · `dyspnea` احساس تنگی نفس · `choking_sx` احساس خفگی · `chest_pain` درد یا فشار قفسه سینه · `nausea` تهوع یا ناراحتی شکم · `heat_chills` گر گرفتن یا لرز · `paresthesia` گزگز یا بی‌حسی · `derealization` احساس غیرواقعی بودن یا جدا شدن از خود · `fear_control` ترس از دست دادن کنترل یا دیوانه شدن · `fear_dying` ترس از مردن · `none` هیچ‌کدام · `unknown` یادم نیست
 
 ### `background` — سن، بیماری و دارو/مواد
@@ -144,51 +144,68 @@
 
 - بخش `length` (single): `seconds` چند ثانیه تا یکی دو دقیقه · `minutes` حدود ۵ تا ۳۰ دقیقه · `long` بیش از یک ساعت یا تا وقتی چیزی خوردم · `unknown` یادم نیست
 
-## فوریت (اولین قاعده‌ی برقرار)
+## فوریت
 
-| قاعده | سطح | شرط | منابع |
-|---|---|---|---|
-| `DISP-INCOMPLETE-RECOVERY` | همین حالا با اورژانس محلی تماس بگیرید | هرکدام: `awareness.state=ongoing_confusion`, `cardiac_risk.risk=current_danger` | `NHS-CONFUSION.s1`, `NICE-CG109.s8`, `NHS-FAINT.s1`, `NHS-PALPITATIONS.s1` |
-| `DISP-LAB-CRITICAL` | ارزیابی فوری بیمارستانی برای اختلال شدید الکترولیت | هرکدام: `lab.potassium_critical`, `lab.sodium_critical` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
-| `DISP-EMERGENCY` | ارزیابی اورژانسی امروز (اورژانس بیمارستان) | هرکدام: `tloc_reported`, `cardiac_risk.risk=current_danger`, `cardiac_risk.risk=structural`, `risk_unsure_tloc_plus_cardiac_flag` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NHS-FAINT.s1` |
-| `DISP-LAB-ABNORMAL` | بازبینی حضوری زودهنگام یافته آزمایشگاهی | هرکدام: `lab.potassium_abnormal`, `lab.sodium_abnormal` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
-| `DISP-RECOVERY-UNCERTAIN` | امروز برای ارزیابی حضوری اقدام کنید | هرکدام: `awareness.state=unsure`, `awareness.state=delayed_recovery` | `NICE-CG109.s8`, `NICE-CG109.s6` |
-| `DISP-PROMPT` | ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | هرکدام: `awareness.state=unsure`, `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
-| `DISP-LAB-UNSCREENED` | امروز برای بررسی حضوری تماس بگیرید | همه: `lab_route_selected` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
-| `DISP-CARDIAC-UNKNOWN` | امروز برای بررسی حضوری تماس بگیرید | همه: `cardiac_risk.risk=unknown` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
-| `DISP-SOON` | ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته) | همیشه | `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
+همهٔ قواعد مرتبط ثبت می‌شوند. بالاترین فوریت و کوتاه‌ترین مهلت اولویت دارند.
+
+| قاعده | سطح | مهلت به ساعت | مبنا | شرط | منابع |
+|---|---|---|---|---|---|
+| `DISP-INCOMPLETE-RECOVERY` | `emergency_now` · همین حالا با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | هرکدام: `awareness.state=ongoing_confusion`, `cardiac_risk.risk=current_danger`, `safety.ongoing_confusion`, `safety.current_danger` | `NHS-CONFUSION.s1`, `NICE-CG109.s8`, `NHS-FAINT.s1`, `NHS-PALPITATIONS.s1` |
+| `DISP-ONGOING-SEIZURE` | `emergency_now` · همین حالا برای تشنج در جریان با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | همه: `safety.ongoing_seizure` | `NICE-NG217-EMERGENCY.s1`, `NHS-FAINT.s1` |
+| `DISP-SEVERE-HYPOGLYCEMIA` | `emergency_now` · همین حالا برای افت قند شدید گزارش‌شده کمک فوری پزشکی بگیرید | 0 | سیاست پرونده | همه: `safety.hypoglycemia_critical` | `ADA-2026-HYPO.s2`, `ENDO-2009-HYPO.s1` |
+| `DISP-LAB-CRITICAL` | `emergency_now` · ارزیابی فوری بیمارستانی برای اختلال شدید الکترولیت | 0 | سیاست پرونده | هرکدام: `lab.potassium_critical`, `lab.sodium_critical` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
+| `DISP-LAB-FLAG` | `emergency_same_day` · همین حالا با تیم درمان برای تطبیق هشدار بحرانی تماس بگیرید | 24 | سیاست پرونده | همه: `lab.critical_flag_pending` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1` |
+| `DISP-EMERGENCY` | `emergency_same_day` · ارزیابی اورژانسی امروز (اورژانس بیمارستان) | 24 | سیاست پرونده | هرکدام: `tloc_reported`, `risk_unsure_tloc_plus_cardiac_flag` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NHS-FAINT.s1` |
+| `DISP-SELF-HARM` | `emergency_now` · تماس فوری با اورژانس محلی برای خطر فعلی خودآسیبی | 0 | سیاست پرونده | همه: `safety.immediate_self_harm_risk` | `NICE-NG225.s1` |
+| `DISP-ALCOHOL-WITHDRAWAL` | `emergency_now` · ارزیابی فوری بیمارستانی برای علائم شدید ترک الکل | 0 | راهنما | همه: `safety.unstable_alcohol_withdrawal` | `NICE-CG100.s1` |
+| `DISP-CARDIAC-REFERRAL` | `urgent_specialist` · ارجاع قلبی با اولویت‌گذاری متخصص ظرف ۲۴ ساعت | 24 | راهنما | همه: `cardiac_referral_24h` | `NICE-CG109.s3`, `NICE-CG109.s8` |
+| `DISP-LAB-ABNORMAL` | `prompt_in_person` · بازبینی حضوری زودهنگام یافته آزمایشگاهی | — | سیاست پرونده | هرکدام: `lab.potassium_abnormal`, `lab.sodium_abnormal` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
+| `DISP-RECOVERY-UNCERTAIN` | `prompt_in_person` · امروز برای ارزیابی حضوری اقدام کنید | 24 | سیاست پرونده | هرکدام: `awareness.state=unsure`, `awareness.state=conflicting`, `awareness.state=delayed_recovery`, `safety.delayed_recovery` | `NICE-CG109.s8`, `NICE-CG109.s6` |
+| `DISP-PROMPT` | `prompt_in_person` · ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | 48 | سیاست پرونده | هرکدام: `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `cardiac_risk.risk=structural`, `safety.ecg_abnormal`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su`, `safety.hypoglycemia_suspected`, `safety.acute_alcohol_withdrawal` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
+| `DISP-LAB-UNSCREENED` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `lab_route_selected` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
+| `DISP-CARDIAC-UNKNOWN` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `cardiac_risk.risk=unknown` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
+| `DISP-UNSCREENED` | `prompt_in_person` · امروز برای ارزیابی حضوری تماس بگیرید | 24 | سیاست پرونده | هیچ‌کدام: `asked:awareness` | `NICE-CG109.s1`, `NICE-CG109.s8` |
+| `DISP-SOON` | `routine_followup` · ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته) | 168 | سیاست پرونده | همیشه | `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
 
 ## برنامه
 
-| قاعده | گام | عنوان | شرط فعال شدن | منابع |
-|---|---|---|---|---|
-| `P1-ASSESS` | 1 | ارزیابی بالینی اولیه | همیشه | `NICE-CG109.s1`, `AAFP-2023-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1` |
-| `P1-ECG` | 1 | نوار قلب ۱۲ اشتقاقی | همیشه | `NICE-CG109.s2`, `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
-| `P1-GLUCOSE` | 1 | قند خون مویرگی | همه: `background.conditions=insulin_su` | `ADA-2026-HYPO.s1`, `ADA-2026-HYPO.s2` |
-| `P2-CARDIO-URGENT` | 2 | ارجاع فوری قلب | هرکدام: `tloc_reported`, `cardiac_risk.risk=structural`, `risk_unsure_tloc_plus_cardiac_flag` | `NICE-CG109.s3`, `ESC-2018-SYNCOPE.s1`, `AAFP-2023-SYNCOPE.s3` |
-| `P2-AMBULATORY-ECG` | 2 | پایش سرپایی ریتم | هرکدام: `palpitation_first`, `tloc_reported`, `awareness.state=unsure`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=structural` | `NICE-CG109.s4`, `ESC-2018-SYNCOPE.s3` |
-| `P2-SLEEP` | 2 | ارزیابی تخصصی خواب | همه: `awakening.trigger=choking` | `AASM-2017-OSA.s1`, `AASM-2017-OSA.s2`, `CRASKE-2005.s3`, `TERZAGHI-2014-NFLE.s1` |
-| `P2-NEURO` | 2 | ارجاع سریع مغز و اعصاب | هرکدام: `seizure_feature_present` | `NICE-CG109.s6`, `NICE-NG217.s1`, `NICE-NG217.s2`, `NICE-NG217.s3` |
-| `P2-NIGHTMARE` | 2 | بررسی کابوس و تروما | همه: `awakening.trigger=nightmare` | `CRASKE-2005.s2`, `AASM-2018-NIGHTMARE.s1`, `AASM-2018-NIGHTMARE.s2` |
-| `P2-SUBSTANCE` | 2 | اصلاح عامل دارویی/مواد | هرکدام: `background.conditions=caffeine`, `background.conditions=alcohol_sedative`, `background.conditions=stimulants`, `background.conditions=new_medication` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `NHS-PALPITATIONS.s2` |
-| `P2-THYROID` | 2 | آزمایش هدفمند تیروئید | هرکدام: `background.conditions=thyroid` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `MERCK-PANIC.s1` |
-| `P2-ORTHOSTATIC` | 2 | مدیریت علت وضعیتی/موقعیتی | همه: `awakening.trigger=positional` · هیچ‌کدام: `dizziness_quality.quality=spinning` | `NICE-CG109.s7`, `ESC-2018-SYNCOPE.s2`, `AAFP-2023-SYNCOPE.s1` |
-| `P2-BPPV` | 2 | بررسی BPPV | همه: `dizziness_quality.quality=spinning` | `AAO-2017-BPPV.s1` |
-| `P2-PANIC` | 2 | مسیر پانیک (پس از ارزیابی طبی طبیعی) | هرکدام: `panic_pathway_active` | `NICE-CG113.s1`, `NICE-CG113.s3`, `NICE-CG113.s4`, `NICE-CG113.s5`, `CRASKE-2005.s4`, `AAFP-2022-ANXIETY.s4` |
-| `P3-FOLLOWUP` | 3 | پیگیری | همیشه | `DSM5TR-PANIC.s2`, `NICE-CG113.s6`, `NHS-PALPITATIONS.s2` |
+| قاعده | گام | عنوان | مهلت مستقل به ساعت | شرط فعال شدن | منابع |
+|---|---|---|---|---|---|
+| `P1-ASSESS` | 1 | ارزیابی بالینی اولیه | — | همیشه | `NICE-CG109.s1`, `AAFP-2023-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1` |
+| `P1-ECG` | 1 | نوار قلب ۱۲ اشتقاقی | — | همیشه | `NICE-CG109.s2`, `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
+| `P1-GLUCOSE` | 1 | قند خون مویرگی | — | هرکدام: `background.conditions=insulin_su`, `safety.hypoglycemia_suspected` | `ADA-2026-HYPO.s1`, `ADA-2026-HYPO.s2`, `NICE-CG109.s9`, `ENDO-2009-HYPO.s1` |
+| `P2-CARDIO-URGENT` | 2 | ارجاع فوری قلب | 24 | همه: `cardiac_referral_24h` | `NICE-CG109.s3`, `ESC-2018-SYNCOPE.s1`, `AAFP-2023-SYNCOPE.s3` |
+| `P2-AMBULATORY-ECG` | 2 | پایش سرپایی ریتم | — | همه: `context.initial_cardiac_assessment_complete`, `context.rhythm_monitor_indicated`, `context.outpatient_monitor_safe` | `NICE-CG109.s4`, `ESC-2018-SYNCOPE.s3` |
+| `P2-INPATIENT-ECG` | 2 | بررسی نیاز به پایش ریتم در بیمارستان | — | هرکدام: `risk_unsure_tloc_plus_cardiac_flag`, `safety.tloc_supine`, `safety.tloc_exertion`, `cardiac_referral_24h` | `ESC-2018-SYNCOPE.s4` |
+| `P2-SLEEP` | 2 | ارزیابی تخصصی خواب | — | همه: `sleep_breathing_clue` | `AASM-2017-OSA.s1`, `AASM-2017-OSA.s2`, `CRASKE-2005.s3`, `TERZAGHI-2014-NFLE.s1` |
+| `P2-SLEEP-PSG` | 2 | پلی‌سومنوگرافی در آزمایشگاه خواب | — | همه: `sleep_breathing_clue` · هرکدام: `safety.hsat_negative_or_inconclusive`, `safety.sleep_comorbidity` | `AASM-2017-OSA.s3` |
+| `P2-NEURO` | 2 | ارجاع سریع مغز و اعصاب | 336 | هرکدام: `seizure_feature_present` | `NICE-CG109.s6`, `NICE-NG217.s1`, `NICE-NG217.s2`, `NICE-NG217.s3`, `NICE-NG217.s4` |
+| `P2-NIGHTMARE` | 2 | بررسی کابوس و تروما | — | همه: `awakening.trigger=nightmare` | `CRASKE-2005.s2`, `AASM-2018-NIGHTMARE.s1`, `AASM-2018-NIGHTMARE.s2` |
+| `P2-SUBSTANCE` | 2 | اصلاح عامل دارویی/مواد | — | هرکدام: `background.conditions=caffeine`, `background.conditions=alcohol_sedative`, `background.conditions=stimulants`, `background.conditions=new_medication` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `NHS-PALPITATIONS.s2` |
+| `P2-ALCOHOL-WITHDRAWAL` | 2 | ارزیابی تخصصی ترک حاد الکل | — | هرکدام: `safety.acute_alcohol_withdrawal`, `safety.unstable_alcohol_withdrawal` | `NICE-CG100.s1`, `NICE-CG100.s2` |
+| `P2-THYROID` | 2 | آزمایش هدفمند تیروئید | — | هرکدام: `background.conditions=thyroid`, `context.thyroid_suspected` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `MERCK-PANIC.s1` |
+| `P2-RENAL-REVIEW` | 2 | بازبینی نتیجهٔ کلیه | — | همه: `lab.renal_impairment` | `KDIGO-2024-CKD.s1` |
+| `P2-HEPATIC-REVIEW` | 2 | بازبینی یافتهٔ کبدی ثبت‌شده | — | هرکدام: `lab.transaminases_raised`, `lab.bilirubin_raised` | `ACG-2017-LIVER.s1` |
+| `P2-ORTHOSTATIC` | 2 | مدیریت علت وضعیتی/موقعیتی | — | هرکدام: `awakening.trigger=standing`, `context.standing_trigger` · هیچ‌کدام: `dizziness_quality.quality=spinning` | `NICE-CG109.s7`, `ESC-2018-SYNCOPE.s2`, `AAFP-2023-SYNCOPE.s1` |
+| `P2-BPPV` | 2 | بررسی BPPV | — | همه: `positional_vertigo_pattern` | `AAO-2017-BPPV.s1` |
+| `P2-PANIC` | 2 | ارزیابی علت الگوی پانیک | — | هرکدام: `panic_pathway_active` | `NICE-CG113.s1`, `DSM5TR-PANIC.s1`, `DSM5TR-PANIC.s2` |
+| `P2-PANIC-CBT` | 2 | بررسی گزینه‌های روان‌درمانی | — | همه: `panic_disorder_established` | `NICE-CG113.s3`, `DSM5TR-PANIC.s2` |
+| `P2-PANIC-MEDICATION` | 2 | تصمیم مشترک دربارهٔ درمان دارویی | — | همه: `panic_pharmacotherapy_eligible` | `NICE-CG113.s4`, `NICE-CG113.s6`, `FDA-SERTRALINE.s1` |
+| `P3-FOLLOWUP` | 3 | پیگیری | — | همیشه | `NICE-CG109.s1`, `NHS-PALPITATIONS.s2` |
 
 ## اقدامات عمداً توصیه‌نشده
 
 | قاعده | اقدام | مگر | منابع |
 |---|---|---|---|
-| `X-BROAD-LABS` | پنل آزمایش گسترده (CBC و دیفرانسیل، پروفایل آهن، آزمایش کبد و کلیه) بدون اندیکاسیون از شرح حال یا معاینه | هرکدام: `lab_route_selected` | `AAFP-2023-SYNCOPE.s2`, `AAFP-2017-SYNCOPE.s1`, `NICE-CG113.s1` |
-| `X-NEUROIMAGING` | CT یا MRI مغز به‌صورت روتین | هرکدام: `seizure_feature_present` | `AAFP-2017-SYNCOPE.s1` |
+| `X-BROAD-LABS` | درخواست پنل آزمایش جدید و گسترده بدون اندیکاسیون. نتیجهٔ موجود را براساس واحد و شرایط نمونه مرور کنید. | هرکدام: `lab_route_selected` | `AAFP-2023-SYNCOPE.s2`, `AAFP-2017-SYNCOPE.s1`, `NICE-CG113.s1` |
+| `X-NEUROIMAGING` | CT یا MRI مغز به‌صورت روتین | هرکدام: `seizure_feature_present`, `safety.focal_neurology`, `safety.head_injury` | `AAFP-2017-SYNCOPE.s1` |
 | `X-EEG` | EEG روتین | هرکدام: `seizure_feature_present` | `NICE-CG109.s5`, `NICE-NG217.s3` |
 | `X-TILT` | تست تیلت پیش از ارزیابی اولیه و پایش ریتم | — | `NICE-CG109.s5` |
-| `X-ECHO-CAROTID` | اکوکاردیوگرافی یا داپلر کاروتید روتین بدون یافته‌ی قلبی | هرکدام: `cardiac_risk.risk=structural` | `AAFP-2023-SYNCOPE.s3` |
-| `X-SLEEP-STUDY` | مطالعه‌ی خواب بدون علائم اختلال تنفسی خواب | هرکدام: `awakening.trigger=choking` | `AASM-2017-OSA.s1` |
+| `X-ECHO` | اکوکاردیوگرافی روتین بدون شک به بیماری ساختاری | هرکدام: `cardiac_risk.risk=structural`, `safety.heart_failure`, `safety.cardiac_murmur` | `AAFP-2023-SYNCOPE.s3` |
+| `X-CAROTID` | داپلر کاروتید روتین برای بررسی غش | هرکدام: `safety.focal_neurology` | `AAFP-2023-SYNCOPE.s4` |
+| `X-SLEEP-STUDY` | مطالعهٔ خواب روتین در غیاب سرنخ یا اندیکاسیون مشخص اختلال خواب | هرکدام: `sleep_breathing_clue`, `seizure_feature_present`, `safety.sleep_comorbidity` | `AASM-2017-OSA.s1` |
 | `X-BENZO` | بنزودیازپین یا آنتی‌هیستامین آرام‌بخش برای پانیک | — | `NICE-CG113.s5`, `AAFP-2022-ANXIETY.s4` |
-| `X-ADMIT` | بستری برای حمله‌ی پانیک | هرکدام: `tloc_reported`, `awareness.state=ongoing_confusion`, `cardiac_risk.risk=structural`, `cardiac_risk.risk=current_danger`, `lab.potassium_critical`, `lab.sodium_critical` | `NICE-CG113.s1` |
+| `X-ADMIT` | بستری برای حمله‌ی پانیک | هرکدام: `tloc_reported`, `awareness.state=ongoing_confusion`, `cardiac_risk.risk=structural`, `cardiac_risk.risk=current_danger`, `lab.potassium_critical`, `lab.sodium_critical`, `safety.immediate_self_harm_risk`, `safety.unstable_alcohol_withdrawal` | `NICE-CG113.s1` |
 
 ## رجیستری شواهد
 
@@ -201,13 +218,14 @@ NHS, 2024
 NICE (UK) clinical guideline CG109, 2010
 
 - `NICE-CG109.s1` (page) **Section 1.1 (initial assessment)** — Everyone with transient loss of consciousness (TLoC) needs an initial assessment: detailed account of the event (from a witness if possible), vital signs, cardiovascular and neurological examination and a 12-lead ECG.
-- `NICE-CG109.s2` (page) **Section 1.1.2 (12-lead ECG)** — Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.
+- `NICE-CG109.s2` (page) **Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)** — Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.
 - `NICE-CG109.s3` (page) **Rec 1.1.4.2 (refer within 24 hours)** — Refer for specialist cardiovascular assessment within 24 hours anyone with TLoC plus an ECG abnormality, heart failure, TLoC during exertion, family history of sudden cardiac death under 40 or an inherited cardiac condition, new or unexplained breathlessness, or a heart murmur.
-- `NICE-CG109.s4` (page) **Section 1.3.2 (ambulatory ECG)** — Match ambulatory ECG to event frequency: Holter (up to 48 h) if several times a week, external event recorder if every 1-2 weeks, implantable recorder if less than once every 2 weeks.
-- `NICE-CG109.s5` (page) **Section 1.3 (do-not recommendations)** — Do not routinely use EEG to investigate TLoC; do not offer a tilt test before ambulatory ECG.
-- `NICE-CG109.s6` (page) **Section 1.1 (features suggesting epileptic seizure)** — Bitten tongue, head-turning to one side, unusual posturing, prolonged limb jerking, confusion after the event, prodromal deja vu/jamais vu, or unremembered witnessed abnormal behaviour suggest an epileptic seizure and warrant referral to an epilepsy specialist.
+- `NICE-CG109.s4` (page) **Recommendation 1.3.2.4 (ambulatory ECG and episode frequency)** — Match ambulatory ECG to event frequency: Holter (up to 48 h) if several times a week, external event recorder if every 1-2 weeks, implantable recorder if less than once every 2 weeks.
+- `NICE-CG109.s5` (page) **Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)** — Do not routinely use EEG to investigate TLoC; do not offer a tilt test before ambulatory ECG.
+- `NICE-CG109.s6` (page) **Recommendation 1.2.2.1 (features suggesting epileptic seizure)** — Bitten tongue, head-turning to one side, unusual posturing, prolonged limb jerking, confusion after the event, prodromal deja vu/jamais vu, or unremembered witnessed abnormal behaviour suggest an epileptic seizure and warrant referral to an epilepsy specialist.
 - `NICE-CG109.s7` (page) **Section 1.1 (situational syncope; postural hypotension)** — Situational syncope is diagnosed when events are consistently provoked by straining at micturition, cough or swallowing; suspect postural hypotension when symptoms follow standing and no alternative diagnosis is suggested.
 - `NICE-CG109.s8` (page) **Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)** — Document recovery and confusion after the event. Incomplete recovery requires assessment of urgency. When loss of consciousness remains uncertain, manage it as suspected transient loss of consciousness.
+- `NICE-CG109.s9` (page) **Recommendation 1.1.2.4 (targeted tests in the initial assessment)** — Investigate suspected contributors to transient loss of consciousness with targeted tests, including blood glucose for suspected diabetic hypoglycemia and hemoglobin for suspected anemia or bleeding.
 
 ### `ESC-2018-SYNCOPE` — [2018 ESC Guidelines for the diagnosis and management of syncope](https://pubmed.ncbi.nlm.nih.gov/29562304/)
 European Society of Cardiology (Eur Heart J 2018;39:1883-1948), 2018 · PMID 29562304
@@ -215,6 +233,7 @@ European Society of Cardiology (Eur Heart J 2018;39:1883-1948), 2018 · PMID 295
 - `ESC-2018-SYNCOPE.s1` (secondary) **Table 5 (high-risk features at initial evaluation)** — Major high-risk features include syncope during exertion or when supine, sudden palpitation immediately followed by syncope, new chest discomfort or breathlessness, and structural heart disease; family history of sudden cardiac death at a young age is a minor high-risk feature.
 - `ESC-2018-SYNCOPE.s2` (secondary) **Table 5 (low-risk features)** — Low-risk features include a typical reflex prodrome (light-headedness, warmth, sweating, nausea), triggers such as micturition, and symptoms on standing from lying or sitting.
 - `ESC-2018-SYNCOPE.s3` (secondary) **Section 4 (ECG and ECG monitoring)** — Prolonged ECG monitoring (external or implantable) is indicated for recurrent unexplained events with clinical or ECG features suggesting arrhythmic syncope.
+- `ESC-2018-SYNCOPE.s4` (secondary) **Section 4.2.4.1 (in-hospital ECG monitoring)** — High-risk patients whose presentation suggests arrhythmic syncope may need immediate in-hospital rhythm monitoring.
 
 ### `AAFP-2023-SYNCOPE` — [Syncope: Evaluation and Differential Diagnosis](https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html)
 American Family Physician 2023;108(5):454-463, 2023 · PMID 37983697
@@ -222,6 +241,7 @@ American Family Physician 2023;108(5):454-463, 2023 · PMID 37983697
 - `AAFP-2023-SYNCOPE.s1` (page) **Abstract; initial evaluation** — Evaluation centres on history, physical examination including orthostatic blood pressure, and the ECG; further testing is for inconclusive cases with possible adverse outcomes.
 - `AAFP-2023-SYNCOPE.s2` (page) **Laboratory tests** — Laboratory tests should be guided by history and examination (for example haemoglobin when bleeding is suspected) rather than ordered routinely.
 - `AAFP-2023-SYNCOPE.s3` (page) **Further testing** — Prolonged ECG monitoring, stress testing and echocardiography are for patients at higher risk of cardiac syncope; testing otherwise has limited utility.
+- `AAFP-2023-SYNCOPE.s4` (page) **Clinical recommendations and Table 5 (carotid ultrasonography)** — Carotid ultrasonography is not part of routine syncope evaluation in the absence of focal neurologic findings.
 
 ### `AAFP-2017-SYNCOPE` — [Syncope: Evaluation and Differential Diagnosis](https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html)
 American Family Physician 2017;95(5):303-312, 2017
@@ -270,6 +290,7 @@ Kapur VK et al. J Clin Sleep Med 2017;13(3):479-504 (AASM), 2017 · PMID 2816215
 
 - `AASM-2017-OSA.s1` (secondary) **Good practice statement; Recommendation 1** — Diagnostic testing for OSA should be performed together with a comprehensive sleep evaluation; questionnaires and prediction tools should not be used to diagnose OSA without polysomnography or home sleep apnoea testing.
 - `AASM-2017-OSA.s2` (secondary) **Recommendations 2-3** — Polysomnography, or a technically adequate home sleep apnoea test in uncomplicated adults with signs of moderate-severe OSA, is used to diagnose OSA.
+- `AASM-2017-OSA.s3` (page) **Recommendations 3 and 4 (negative HSAT and populations requiring PSG)** — Use polysomnography after a negative, inconclusive or inadequate home study when OSA is suspected. Prefer polysomnography initially in affected comorbid populations such as significant cardiorespiratory disease.
 
 ### `TERZAGHI-2014-NFLE` — [Choking in the Night Due to NFLE Seizures in a Patient with Comorbid OSA](https://pmc.ncbi.nlm.nih.gov/articles/PMC4173094/)
 Journal of Clinical Sleep Medicine, 2014 · PMID 25317097
@@ -288,6 +309,12 @@ NICE (UK) guideline NG217, 2022
 - `NICE-NG217.s1` (page) **Rec 1.1.1 (referral after a first seizure)** — Refer adults urgently, for an appointment within 2 weeks, to a clinician with expertise in first seizures after a first suspected seizure.
 - `NICE-NG217.s2` (page) **Rec 1.1.6 (information after a first seizure)** — After a first seizure give information on recognising a further seizure and on first aid and safety.
 - `NICE-NG217.s3` (page) **Rationale (EEG and imaging)** — Routine interictal EEG has low sensitivity; witness reports and video footage increase the accuracy of an expert diagnosis.
+- `NICE-NG217.s4` (page) **Recommendations 1.2.6 to 1.2.9 (EEG)** — Do not use normal EEG to exclude epilepsy. If EEG is requested after a first seizure, aim for testing ideally within 72 hours.
+
+### `NICE-NG217-EMERGENCY` — [Treating status epilepticus, repeated or cluster seizures, and prolonged seizures](https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures)
+NICE, 2022
+
+- `NICE-NG217-EMERGENCY.s1` (page) **Recommendations 7.1.1 and 7.3.1 (emergency treatment and prolonged seizures)** — Provide emergency treatment for prolonged convulsive seizures, including convulsive status epilepticus lasting at least five minutes.
 
 ### `TINUPER-2016-SHE` — [Definition and diagnostic criteria of sleep-related hypermotor epilepsy](https://pubmed.ncbi.nlm.nih.gov/27164717/)
 Tinuper P et al. Neurology 2016;86(19):1834-1842, 2016 · PMID 27164717
@@ -299,6 +326,27 @@ American Diabetes Association. Diabetes Care 2026;49(Suppl 1):S132-S149, 2026 ·
 
 - `ADA-2026-HYPO.s1` (secondary) **Hypoglycemia (risk and assessment)** — People treated with insulin or insulin secretagogues (sulfonylureas, meglitinides) are at risk of hypoglycaemia; glucose monitoring (BGM or CGM) and review of these medicines are used to detect and prevent it.
 - `ADA-2026-HYPO.s2` (secondary) **Hypoglycemia (symptoms)** — Hypoglycaemia causes adrenergic symptoms such as shakiness, sweating, palpitations and anxiety, and neuroglycopenic symptoms up to loss of consciousness.
+
+### `ENDO-2009-HYPO` — [Evaluation and Management of Adult Hypoglycemic Disorders](https://doi.org/10.1210/jc.2008-1410)
+Endocrine Society, 2009
+
+- `ENDO-2009-HYPO.s1` (page) **Recommendations 1.1 and 2.1 (Whipple's triad and testing during symptoms)** — Establish Whipple's triad before the specific workup for a hypoglycemic disorder. Glucose measured during a suspected episode can help document whether the triad is present.
+
+### `NICE-NG225` — [Self-harm, assessment, management and preventing recurrence](https://www.nice.org.uk/guidance/ng225/chapter/Recommendations)
+NICE, 2022
+
+- `NICE-NG225.s1` (page) **Recommendations 1.7.2 and 1.7.12 to 1.7.13 (immediate safety and assessment)** — Assess immediate physical and psychological safety and urgent healthcare needs at presentation following self-harm. Arrange timely psychosocial assessment alongside medical care.
+
+### `NICE-CG100` — [Alcohol-use disorders, physical complications](https://www.nice.org.uk/guidance/cg100/chapter/Recommendations)
+NICE, 2010
+
+- `NICE-CG100.s1` (page) **Recommendation 1.1.1.1 (hospital admission)** — Offer hospital admission for medically assisted withdrawal to people with acute alcohol withdrawal and current or high risk of withdrawal seizures or delirium tremens.
+- `NICE-CG100.s2` (page) **Recommendation 1.1.3 (pharmacotherapy for acute withdrawal)** — Benzodiazepines are a clinician-directed option for acute alcohol withdrawal based on monitoring and the clinical setting.
+
+### `FDA-SERTRALINE` — [Sertraline hydrochloride prescribing information](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61835f25-bfe4-49ac-9dbf-3d6387866e78)
+DailyMed, 2026
+
+- `FDA-SERTRALINE.s1` (page) **Sections 2.3, 4, 5, 7 and 8 (prescribing safety)** — Assess history of bipolar disorder, mania or hypomania before starting treatment. Review contraindications, interactions, suicide risk, special populations and monitoring needs.
 
 ### `AAO-2017-BPPV` — [Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update)](https://pubmed.ncbi.nlm.nih.gov/28248609/)
 Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47, 2017 · PMID 28248609
@@ -331,6 +379,16 @@ UK Kidney Association, 2026
 NHS Ayrshire and Arran Medicines, 2026
 
 - `NHS-NA.s1` (page) **Severity classification and management** — Sodium below 125 mmol/L requires urgent investigation according to symptoms; severe neurological symptoms constitute an emergency.
+
+### `KDIGO-2024-CKD` — [KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf)
+KDIGO, 2024
+
+- `KDIGO-2024-CKD.s1` (page) **Practice Points 1.1.1.2 and 1.1.3.1 to 1.1.3.2** — Confirm incident abnormalities in eGFR in clinical context. One result does not establish chronicity and may reflect acute kidney injury or disease.
+
+### `ACG-2017-LIVER` — [Evaluation of Abnormal Liver Chemistries](https://gi.org/guideline/evaluation-of-abnormal-liver-chemistries/)
+American College of Gastroenterology, 2017
+
+- `ACG-2017-LIVER.s1` (page) **Recommendation 1 (confirmation of abnormal liver chemistries)** — Confirm abnormal liver chemistry before pursuing its cause, using a repeat measurement or a clarifying test when appropriate.
 
 ### `WHO-HB-2024` — [Guideline on haemoglobin cutoffs to define anaemia](https://www.ncbi.nlm.nih.gov/books/NBK602183/table/fm-ch1.tab1/)
 WHO, 2024

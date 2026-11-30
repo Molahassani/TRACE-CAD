@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.0
+
+- Episode-scoped panic criteria, separate A–D disorder assessment, and a clinician-confirmed medication eligibility gate.
+- Prioritized safety rules retain competing reasons and referral deadlines. The report distinguishes current, conditional, pending, completed and contraindicated actions.
+- Confirmed existing observations, clinical conflicts, laboratory measurement metadata, exact model quotation spans, and independent technical and clinical release checks.
+- Atomic-budget adaptive planning and a 60-scenario synthetic pilot with fixed and optional matched-input raw model comparisons.
+- Strict model contracts, visible refusal and truncation outcomes, reproducible clinical report replay, and separate Streamlit report views.
+
 ## 5.0.0 — 2026-11-25
 Complete rewrite focused on the single nocturnal panic-like vignette.
 - Value-of-information question policy (severity-weighted entropy + decision value), mandatory awareness question first, computed 5-question vs lab-panel strategy gate.

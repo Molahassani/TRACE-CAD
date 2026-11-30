@@ -1,5 +1,7 @@
 # TRACE-CAD 7.0 — engineering and clinical design audit
 
+This file records the 7.0 baseline. See the [8.0 research release review](docs/V8_ACCEPTANCE.md) for the implemented changes and current validation status.
+
 Scope: one fixed nocturnal panic-like vignette, research/competition prototype. Not validated for clinical use.
 
 ## Published history replay

@@ -101,6 +101,9 @@ def validate(question: Question, answer: dict) -> Answer:
             raise AnswerError(f"Invalid option type for {part.id}")
         if len(values) != len(set(values)):
             raise AnswerError(f"Duplicate options in {part.id}")
+        if values == ("conflicting",):
+            clean[part.id] = values
+            continue
         if not set(values) <= set(part.option_ids):
             raise AnswerError(f"Invalid option for {part.id}: {values}")
         if part.kind == "single" and len(values) != 1:
@@ -139,6 +142,8 @@ class Match:
     keyword: str
     start: int
     end: int
+    assertion: str = "present"
+    temporality: str = "unspecified"
 
 
 @dataclass
@@ -148,6 +153,7 @@ class Interpretation:
     unresolved: list[str] = field(default_factory=list)
     age: int | None = None
     method: str = "offline_keywords"
+    model_observations: list[dict] = field(default_factory=list)
 
     @property
     def complete(self) -> bool:
@@ -160,13 +166,29 @@ class Interpretation:
             "unresolved_parts": self.unresolved,
             "age": self.age,
             "matches": {part: [m.__dict__ for m in found] for part, found in self.matches.items()},
+            "model_observations": self.model_observations,
         }
 
 
-def _negated(text: str, end: int) -> bool:
-    """True if one of the next two words negates the match ("تپش نداشتم")."""
-    tail = re.split(r"[،,.؛;!?]|\b(?:ولی|اما|بلکه)\b", text[end : end + 35], maxsplit=1)[0]
-    return bool(re.match(r"^\s*(?:(?:را|رو|هم|اصلا|اصلاً|هیچ|قلب)\s+)?(?:نه|نمی\s*|ندارم|نداشتم|نداره|نبود|نیست|نکردم|نشدم|نرفتم|نخوردم|نکشیدم)\b", tail))
+_CLAUSE_BOUNDARY = r"[،,.؛;!?]|\b(?:ولی|اما|بلکه|but|however)\b"
+_PAST = r"\b(?:دیروز|قبلا|پریروز|yesterday|previously|last (?:night|week))\b"
+_MULTIPLE_EPISODES = r"\b(?:different (?:episodes|nights)|first (?:episode|night)|second (?:episode|night)|شب اول|شب دوم|حمله اول|حمله دوم|حمله‌های مختلف)\b"
+
+
+def _local_cues(text: str, start: int, end: int) -> tuple[str, str]:
+    """Conservative cues for a proposed reading, followed by human confirmation."""
+    prefix = re.split(_CLAUSE_BOUNDARY, text[:start])[-1]
+    tail = re.split(_CLAUSE_BOUNDARY, text[end:], maxsplit=1)[0]
+    negative_before = re.search(
+        r"\b(?:no|without|denies|denied|never|don't have|didn't have|did not have|does not have|not having)\s*$", prefix
+    )
+    negative_after = re.match(
+        r"^\s*(?:(?:را|رو|هم|اصلا|اصلاً|هیچ|قلب)\s+)?(?:نه|نمی\s*|ندارم|نداشتم|نداره|نبود|نیست|نکردم|نشدم|نرفتم|نخوردم|نکشیدم)\b",
+        tail,
+    )
+    assertion = "absent" if negative_before or negative_after else "present"
+    time = "historical" if re.search(_PAST, prefix + " " + tail) else "unspecified"
+    return assertion, time
 
 
 def _find(text: str, part: Part) -> list[Match]:
@@ -178,11 +200,12 @@ def _find(text: str, part: Part) -> list[Match]:
                 continue
             for hit in re.finditer(re.escape(key), text):
                 negatable = option.id not in (part.none_option, part.unknown_option)
-                if negatable and _negated(text, hit.end()):
+                assertion, time = _local_cues(text, hit.start(), hit.end()) if negatable else ("present", "unspecified")
+                if option.id == "caffeine" and not re.search(
+                    r"(?:زیاد|چندین|چهار|پنج|[4-9]\s*(?:تا|فنجان|لیوان)|بیش از)", text
+                ):
                     continue
-                if option.id == "caffeine" and not re.search(r"(?:زیاد|چندین|چهار|پنج|[4-9]\s*(?:تا|فنجان|لیوان)|بیش از)", text):
-                    continue
-                found.append(Match(option.id, keyword, hit.start(), hit.end()))
+                found.append(Match(option.id, keyword, hit.start(), hit.end(), assertion, time))
     # drop matches fully contained in a longer match of a different option
     kept = []
     for m in found:
@@ -229,16 +252,41 @@ def interpret(question: Question, raw_text: str) -> Interpretation:
             continue
         matches = _find(text, part)
         result.matches[part.id] = matches
-        chosen = list(dict.fromkeys(m.option for m in sorted(matches, key=lambda m: m.start)))
+        contradictory = any(
+            {m.assertion for m in matches if m.option == option and m.temporality == "unspecified"}
+            == {"present", "absent"}
+            for option in part.items
+        )
+        if contradictory:
+            result.answer[part.id] = ("conflicting",)
+            result.unresolved.append(part.id)
+            continue
+        if question.id == "panic_features" and re.search(_MULTIPLE_EPISODES, text):
+            result.answer[part.id] = ("unknown",)
+            result.unresolved.append(part.id)
+            continue
+        positive = [
+            m
+            for m in matches
+            if m.assertion == "present" and (question.id != "panic_features" or m.temporality != "historical")
+        ]
+        chosen = list(dict.fromkeys(m.option for m in sorted(positive, key=lambda m: m.start)))
         if part.kind == "single":
+            if question.id == "awareness" and "ongoing_confusion" in chosen:
+                result.answer[part.id] = ("ongoing_confusion",)
+                continue
+            if question.id == "awareness" and set(chosen) == {"lost", "delayed_recovery"}:
+                result.answer[part.id] = ("lost_delayed_recovery",)
+                continue
             if chosen:
                 score: dict[str, int] = {}
-                for m in matches:
+                for m in positive:
                     score[m.option] = score.get(m.option, 0) + (m.end - m.start)
-                best = max(score, key=lambda k: (score[k], -chosen.index(k)))
-                result.answer[part.id] = (best,)
                 if len(score) > 1:
-                    result.unresolved.append(part.id)  # conflicting cues: confirm
+                    result.answer[part.id] = ("conflicting",)
+                    result.unresolved.append(part.id)
+                else:
+                    result.answer[part.id] = (chosen[0],)
                 continue
             yes, no = YES_NO.get((question.id, part.id), (None, None))
             if yes and _is_bare(text, _YES):
@@ -253,7 +301,9 @@ def interpret(question: Question, raw_text: str) -> Interpretation:
             result.answer[part.id] = tuple(items)
         elif part.unknown_option in chosen:
             result.answer[part.id] = (part.unknown_option,)
-        elif _is_bare(text, _NO) or (part.none_option in chosen and text in {normalise(k) for k in part.option(part.none_option).keywords}):
+        elif _is_bare(text, _NO) or (
+            part.none_option in chosen and text in {normalise(k) for k in part.option(part.none_option).keywords}
+        ):
             result.answer[part.id] = (part.none_option,)
         else:
             result.unresolved.append(part.id)

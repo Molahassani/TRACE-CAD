@@ -1,4 +1,4 @@
-# TRACE-CAD 7.0 — Case-specific traceable clinical decision support
+# TRACE-CAD 8.0 — Case-specific traceable clinical decision support
 
 > **Research / competition prototype; not a validated medical device.** This system cannot diagnose a patient or replace examination, ECG or professional judgement. In a real emergency, seek local emergency care without waiting for the software.
 
@@ -32,6 +32,8 @@ $env:TRACE_GEMMA_MODEL = "google/gemma-4-31B-it"
 
 در Streamlit مدل را از sidebar انتخاب کنید. متغیرهای آدرس و کلید Gemma در `.env.example` آمده‌اند. مدل و توانایی JSON Schema را با سرور واقعی تطبیق دهید.
 
+Haiku از ابزار سخت‌گیرانهٔ Anthropic استفاده می‌کند. تنظیمات نمونه‌گیری ۴٫۵ روی ۵٫۵ ارسال نمی‌شود. Gemma به‌طور پیش‌فرض اجرای JSON Schema سمت سرور را لازم می‌داند. حالت آزمایشی `TRACE_GEMMA_ALLOW_DEGRADED=1` در گزارش به‌عنوان اجرای بدون تضمین طرح سمت سرور ثبت می‌شود. تنها پس از انتخاب صریح یک مدل آنلاین، درخواست مدل ارسال می‌شود.
+
 ```powershell
 trace-cad interview --provider haiku
 trace-cad demo --provider gemma --answers examples/answers_classic_panic.json --out out/gemma.json
@@ -40,8 +42,13 @@ trace-cad demo --lab --answers examples/answers_critical_potassium.json --out ou
 trace-cad crawl --out runs/review --max-records 300 --snowball --fulltext-limit 15
 trace-cad kb-check
 trace-cad benchmark --out out/benchmark.json
+trace-cad pilot --out out/pilot.json
+trace-cad audit out/report.json
+trace-cad replay out/report.json --out out/replayed.json
 python -m pytest -q
 ```
+
+برای وارد کردن اطلاعاتی که از قبل در پرونده وجود دارند، در Streamlit فایل JSON را در نوار کناری بارگذاری کنید یا در CLI از `--context` استفاده کنید. قالب شامل `observations` برای یافته‌های تأییدشده و `episodes` برای داده‌های جداگانهٔ حمله‌هاست. فایل‌های خروجی ممکن است متن و یافته‌های پرونده را داشته باشند و برای استفادهٔ پژوهشی با دادهٔ مصنوعی‌اند. قالب داده و وضعیت پذیرش در [بازبینی نسخهٔ ۸](docs/V8_ACCEPTANCE.md) است.
 
 ### Architecture
 
@@ -76,8 +83,8 @@ See [AUDIT.md](AUDIT.md), [Clinical logic](docs/CLINICAL_LOGIC.md), [Review prot
 
 This source archive excludes `.git`, build artifacts and caches. To retain your history, copy the source changes into your existing checkout, then inspect `git diff`, run tests, and commit. Choose an appropriate licence before public distribution. Never commit patient data, API keys or literature cache.
 
-### Version 7 planning and evaluation
+### Planning and evaluation
 
 The default patient workflow counts each independently answered part, and stops immediately for ongoing confusion. The displayed English handout uses the initial history only. In the report tab a clinician can record a diagnosis grade (−2 to +2), action credit (0 to 10), and an explicit deduction for unnecessary actions, with claim IDs and a written rationale. The form exports separately against the report checksum. No grade is assigned before review. The report field `model_execution` records successful structured replies and failed calls. A selected model name alone is insufficient evidence of a model run.
 
-The historical adaptive planner evaluates up to three remaining optional cards using a compressed predictive model (three representative outcomes plus residual mass, beam width two). Mandatory safety cards precede it, and a targeted medical screen follows a reported choking awakening. This is a surrogate decision-theoretic objective, not validated patient-outcome utility. The greedy baseline remains available for the synthetic benchmark. The Evidence Verifier audits curated paraphrases in batches and checks exact quoted excerpts; missing/invalid verdicts remain unverified. A bounded correction pass only annotates flagged claims for clinician review; it never rewrites medical advice, removes safety actions, or claims verification of original articles. The benchmark contains public synthetic development fixtures; it is not an official rubric or a held-out clinical test. See [V7 audit](AUDIT.md).
+The focused planner charges each independent answer and compares feasible questions using a bounded forecast of ranking, safety and action changes. Mandatory safety screens run first. Historical card-based greedy and adaptive modes are marked separately. The 60-scenario development pilot compares focused and fixed atomic-budget workflows. Optional `pilot --provider haiku --provider gemma` adds the assisted workflows and raw models given the same observed input from each assisted interview. Clinical adjudication and validation require independent data and reviewers. See the [research release audit](docs/V8_ACCEPTANCE.md).

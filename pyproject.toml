@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trace-cad"
-version = "7.0.0"
+version = "8.0.0"
 description = "Traceable, constrained-agentic clinical decision support for one nocturnal panic-like vignette (research prototype)"
 readme = "README.md"
 requires-python = ">=3.11"

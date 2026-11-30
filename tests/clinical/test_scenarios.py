@@ -43,7 +43,8 @@ def test_classic_nocturnal_panic(case):
     assert not recommended & {"P2-AMBULATORY-ECG", "P2-SLEEP", "P2-NEURO", "P2-CARDIO-URGENT", "P1-GLUCOSE"}
     assert "X-BROAD-LABS" in ids(r, "not_recommended")
     # branches already ruled out by the patient's answers are not shown
-    assert not {"P2-NIGHTMARE", "P2-SLEEP", "P1-GLUCOSE", "P2-ORTHOSTATIC"} & ids(r, "action")
+    assert "P2-NIGHTMARE" not in ids(r, "action")
+    assert not {"P2-SLEEP", "P1-GLUCOSE", "P2-ORTHOSTATIC"} & ids(r, "action", "recommended")
     # branches still open stay as explicit if-then steps
     assert {"P2-CARDIO-URGENT", "P2-AMBULATORY-ECG"} <= ids(r, "action", "conditional_branch")
     attack = next(c for c in r["claims"] if c["id"] == "DXS-PANIC-ATTACK")
@@ -57,7 +58,8 @@ def test_classic_nocturnal_panic(case):
 def test_true_loss_of_consciousness_is_emergency(case):
     _, r = case({"awareness": {"state": ["lost"]}})
     assert r["disposition"] == "emergency"
-    assert {"P2-CARDIO-URGENT", "P2-AMBULATORY-ECG"} <= ids(r, "action", "recommended")
+    assert "P2-CARDIO-URGENT" in ids(r, "action", "conditional_branch")
+    assert "P2-AMBULATORY-ECG" not in ids(r, "action")
     assert "P2-PANIC" not in ids(r, "action", "recommended")
     assert "A-DRIVING" in ids(r, "patient_advice")
     assert "X-ADMIT" not in ids(r, "not_recommended")
@@ -69,7 +71,7 @@ def test_palpitations_first_triggers_rhythm_monitoring(case):
     session, r = case(answers)
     assert "cardiac_risk" in session.answers
     assert r["disposition"] == "prompt"
-    assert "P2-AMBULATORY-ECG" in ids(r, "action", "recommended")
+    assert next(c for c in r["claims"] if c["id"] == "P2-AMBULATORY-ECG")["action_status"] == "pending_assessment"
     assert "palpitation_first" in r["derived_facts"]
 
 
@@ -78,7 +80,7 @@ def test_family_sudden_death_escalates(case):
     session, r = case(answers)
     assert "cardiac_risk" in session.answers
     assert r["disposition"] == "prompt"
-    assert "P2-AMBULATORY-ECG" in ids(r, "action", "recommended")
+    assert next(c for c in r["claims"] if c["id"] == "P2-AMBULATORY-ECG")["action_status"] == "pending_assessment"
 
 
 def test_sleep_apnoea_pattern(case):
@@ -142,7 +144,7 @@ def test_substance_route(case):
 def test_positional_spinning_is_bppv(case):
     answers = {
         "awareness": {"state": ["aware"]},
-        "awakening": {"trigger": ["positional"]},
+        "awakening": {"trigger": ["rolling"]},
         "dizziness_quality": {"quality": ["spinning"]},
         "background": {"age": ["ge60"], "conditions": ["none"]},
     }

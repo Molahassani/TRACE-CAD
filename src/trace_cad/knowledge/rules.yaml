@@ -12,60 +12,128 @@
 # when its `when` is not met (the condition is still unknown or pending).
 
 disposition:
-  # First matching level wins (most urgent first).
+  # All matching reasons are retained. Highest urgency and shortest deadline win.
   - id: DISP-INCOMPLETE-RECOVERY
     level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
     label_fa: همین حالا با اورژانس محلی تماس بگیرید
-    when: {any: [awareness.state=ongoing_confusion, cardiac_risk.risk=current_danger]}
+    when: {any: [awareness.state=ongoing_confusion, cardiac_risk.risk=current_danger, safety.ongoing_confusion, safety.current_danger]}
     rationale_fa: گیجی ادامه‌دار یا علامت خطر فعلی نیازمند ارزیابی فوری است. این زمان‌بندی تصمیم احتیاطی برای همین شرح حال است.
     evidence: [NHS-CONFUSION.s1, NICE-CG109.s8, NHS-FAINT.s1, NHS-PALPITATIONS.s1]
+  - id: DISP-ONGOING-SEIZURE
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
+    label_fa: همین حالا برای تشنج در جریان با اورژانس محلی تماس بگیرید
+    when: {all: [safety.ongoing_seizure]}
+    rationale_fa: به علت گزارش تشنج در جریان، تعیین مدت و ارزیابی فوری در اولویت است.
+    evidence: [NICE-NG217-EMERGENCY.s1, NHS-FAINT.s1]
+  - id: DISP-SEVERE-HYPOGLYCEMIA
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
+    label_fa: همین حالا برای افت قند شدید گزارش‌شده کمک فوری پزشکی بگیرید
+    when: {all: [safety.hypoglycemia_critical]}
+    rationale_fa: افت قند شدیدِ ثبت‌شده می‌تواند هوشیاری را مختل کند و مسیر رسیدگی فوری لازم است.
+    evidence: [ADA-2026-HYPO.s2, ENDO-2009-HYPO.s1]
   - id: DISP-LAB-CRITICAL
     level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
     label_fa: ارزیابی فوری بیمارستانی برای اختلال شدید الکترولیت
     when: {any: [lab.potassium_critical, lab.sodium_critical]}
     rationale_fa: >-
       اختلال شدید الکترولیت همراه شرح حال نزدیک به غش نیازمند ارزیابی فوری است؛
       نتیجه باید با نمونه معتبر، ECG و وضعیت بالینی تطبیق داده شود. این سطح فوریت سیاست محافظه‌کارانه اختصاصی این پرونده است.
     evidence: [AAFP-2023-K.s1, UKKA-2026-K.s1, NHS-NA.s1, YUN-HYPERNA-2023.s1]
+  - id: DISP-LAB-FLAG
+    level: emergency
+    urgency: emergency_same_day
+    max_hours: 24
+    local_policy: true
+    label_fa: همین حالا با تیم درمان برای تطبیق هشدار بحرانی تماس بگیرید
+    when: {all: [lab.critical_flag_pending]}
+    rationale_fa: هشدار بحرانی آزمایشگاه در داده‌ها ثبت شده است. نتیجه، واحد و اعتبار نمونه باید فوری با آزمایشگاه و تیم درمان تطبیق داده شود.
+    evidence: [AAFP-2023-K.s1, UKKA-2026-K.s1, NHS-NA.s1]
   - id: DISP-EMERGENCY
     level: emergency
+    urgency: emergency_same_day
+    max_hours: 24
+    local_policy: true
     label_fa: ارزیابی اورژانسی امروز (اورژانس بیمارستان)
     when:
       any:
         - tloc_reported
-        - cardiac_risk.risk=current_danger
-        - cardiac_risk.risk=structural
         - risk_unsure_tloc_plus_cardiac_flag
     rationale_fa: >-
-      ازدست‌رفتن واقعی هوشیاری با وضعیت بدنی نامشخص، علائم خطر فعلی، یا احساس غش همراه بیماری
-      ساختاری قلب، از ویژگی‌های پرخطر سنکوپ است و ارزیابی فوری و ECG/پایش را
-      لازم می‌کند. ارجاع امروز آستانهٔ احتیاطی همین پرونده است.
+      در این پروندهٔ شبانهٔ تکرارشونده، قطع هوشیاری گزارش‌شده یا شک به آن همراه با علائم خطر قلبی، آستانهٔ احتیاطی ارزیابی همان‌روز را برقرار می‌کند.
     evidence: [ESC-2018-SYNCOPE.s1, NICE-CG109.s3, NHS-FAINT.s1]
+  - id: DISP-SELF-HARM
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    local_policy: true
+    label_fa: تماس فوری با اورژانس محلی برای خطر فعلی خودآسیبی
+    when: {all: [safety.immediate_self_harm_risk]}
+    rationale_fa: در اطلاعات ثبت‌شده خطر فوری خودآسیبی وجود دارد و اقدام ایمنی مقدم است.
+    evidence: [NICE-NG225.s1]
+  - id: DISP-ALCOHOL-WITHDRAWAL
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    label_fa: ارزیابی فوری بیمارستانی برای علائم شدید ترک الکل
+    when: {all: [safety.unstable_alcohol_withdrawal]}
+    rationale_fa: ترک حاد همراه دلیریوم، تشنج یا خطر بالای آن نیاز به ارزیابی بیمارستانی دارد.
+    evidence: [NICE-CG100.s1]
+  - id: DISP-CARDIAC-REFERRAL
+    level: prompt
+    urgency: urgent_specialist
+    max_hours: 24
+    label_fa: ارجاع قلبی با اولویت‌گذاری متخصص ظرف ۲۴ ساعت
+    when: {all: [cardiac_referral_24h]}
+    rationale_fa: قطع هوشیاری یا شک به آن با یکی از علائم خطر تعریف‌شده در راهنما همراه است.
+    evidence: [NICE-CG109.s3, NICE-CG109.s8]
   - id: DISP-LAB-ABNORMAL
     level: prompt
+    urgency: prompt_in_person
+    local_policy: true
     label_fa: بازبینی حضوری زودهنگام یافته آزمایشگاهی
     when: {any: [lab.potassium_abnormal, lab.sodium_abnormal]}
     rationale_fa: اختلال الکترولیت ممکن است در علائم نقش داشته باشد؛ شدت و علت باید بررسی شوند.
     evidence: [AAFP-2023-K.s1, UKKA-2026-K.s1, NHS-NA.s1, YUN-HYPERNA-2023.s1]
   - id: DISP-RECOVERY-UNCERTAIN
     level: prompt
+    urgency: prompt_in_person
+    max_hours: 24
+    local_policy: true
     label_fa: امروز برای ارزیابی حضوری اقدام کنید
-    when: {any: [awareness.state=unsure, awareness.state=delayed_recovery]}
+    when: {any: [awareness.state=unsure, awareness.state=conflicting, awareness.state=delayed_recovery, safety.delayed_recovery]}
     rationale_fa: برای این بیمار با سه رویداد اخیر و گیجی، نامشخص بودن هوشیاری یا بهبود با تأخیر، ارزیابی همان روز را توجیه می‌کند. زمان‌بندی قضاوت بالینی این مسیر است.
     evidence: [NICE-CG109.s8, NICE-CG109.s6]
   - id: DISP-PROMPT
     level: prompt
+    urgency: prompt_in_person
+    max_hours: 48
+    local_policy: true
     label_fa: ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت
     when:
       any:
-        - awareness.state=unsure
         - palpitation_first
         - cardiac_risk.risk=family_scd
         - cardiac_risk.risk=exertional
+        - cardiac_risk.risk=structural
+        - safety.ecg_abnormal
         - age_ge60
         - seizure_feature_present
         - chest_symptom_in_episode
         - background.conditions=insulin_su
+        - safety.hypoglycemia_suspected
+        - safety.acute_alcohol_withdrawal
     rationale_fa: >-
       وجود یک یافته‌ی خطر (هوشیاری نامشخص، تپش مقدم، سابقه‌ی خانوادگی مرگ
       ناگهانی، علائم حین فعالیت، سن بالا، نشانه‌ی تشنج، درد/تنگی نفس، یا خطر افت
@@ -73,18 +141,36 @@ disposition:
     evidence: [ESC-2018-SYNCOPE.s1, NICE-CG109.s3, NICE-NG217.s1, AAFP-2022-ANXIETY.s2]
   - id: DISP-LAB-UNSCREENED
     level: prompt
+    urgency: prompt_in_person
+    max_hours: 24
+    local_policy: true
     label_fa: امروز برای بررسی حضوری تماس بگیرید
     when: {all: [lab_route_selected]}
     rationale_fa: در مسیر تک‌سؤالی سابقهٔ قلبی هنوز بررسی نشده است. نتیجهٔ پنل علت حمله و گیجی را تعیین نمی‌کند. زمان‌بندی با توجه به تکرار حملات انتخاب شده است.
     evidence: [NICE-CG109.s8, NICE-CG109.s1, NICE-CG113.s1]
   - id: DISP-CARDIAC-UNKNOWN
     level: prompt
+    urgency: prompt_in_person
+    max_hours: 24
+    local_policy: true
     label_fa: امروز برای بررسی حضوری تماس بگیرید
     when: {all: [cardiac_risk.risk=unknown]}
     rationale_fa: با وجود احساس غش تکرارشونده، وضعیت عوامل خطر قلبی نامعلوم مانده است. زمان‌بندی تصمیم احتیاطی برای همین شرح حال است.
     evidence: [NICE-CG109.s1, NICE-CG109.s2, ESC-2018-SYNCOPE.s1]
+  - id: DISP-UNSCREENED
+    level: prompt
+    urgency: prompt_in_person
+    max_hours: 24
+    local_policy: true
+    label_fa: امروز برای ارزیابی حضوری تماس بگیرید
+    when: {none: [asked:awareness]}
+    rationale_fa: در شرح حال اولیه، وضعیت هوشیاری و بهبود پس از چند رویداد شبانه روشن نیست.
+    evidence: [NICE-CG109.s1, NICE-CG109.s8]
   - id: DISP-SOON
     level: soon
+    urgency: routine_followup
+    max_hours: 168
+    local_policy: true
     label_fa: ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته)
     when: {}
     rationale_fa: >-
@@ -120,50 +206,47 @@ plan:
     step: 1
     title_fa: قند خون مویرگی
     text_fa: >-
-      اندازه‌گیری قند خون مویرگی در ویزیت و آموزش اندازه‌گیری قند در لحظه‌ی حمله
-      ؛ در صورت اندیکاسیون و نظر پزشک CGM.
-    rationale_fa: مصرف انسولین/سولفونیل‌اوره خطر افت قند شبانه با علائم آدرنرژیک دارد.
-    evidence: [ADA-2026-HYPO.s1, ADA-2026-HYPO.s2]
-    when: {all: [background.conditions=insulin_su]}
-    branch_fa: اگر بیمار دیابت تحت درمان با انسولین/سولفونیل‌اوره دارد ← قند مویرگی و پایش قند شبانه.
+      در شک به افت قند، به‌ویژه هنگام علائم، قند خون بررسی شود. نوع اندازه‌گیری و نیاز به پایش در دیابت با پزشک تعیین شود.
+    rationale_fa: انسولین و سولفونیل‌اوره خطر افت قند دارند. در صورت شک بالینی از هر علت، قند در زمان علائم کمک‌کننده است. بررسی تخصصی فرد غیردیابتی بر اساس سه‌گانه ویپل است.
+    evidence: [ADA-2026-HYPO.s1, ADA-2026-HYPO.s2, NICE-CG109.s9, ENDO-2009-HYPO.s1]
+    when: {any: [background.conditions=insulin_su, safety.hypoglycemia_suspected]}
+    branch_fa: اگر شرح حال، داروها یا یافته‌های هنگام حمله شک به افت قند ایجاد کردند، قند بررسی شود.
 
   # ---- Step 2: decision branches after the initial assessment ----
   - id: P2-CARDIO-URGENT
     step: 2
     title_fa: ارجاع فوری قلب
     text_fa: >-
-      پس از ارزیابی اولیه، اگر قطع هوشیاری با علامت خطر قلبی همراه بود، ارزیابی تخصصی قلب ظرف ۲۴ ساعت ترتیب دهید.
-      در قطع هوشیاری بدون علت روشن، پیگیری قلبی بر اساس ارزیابی اولیه انجام شود.
+      ارجاع قلبی فوری برای اولویت‌گذاری توسط متخصص ظرف ۲۴ ساعت، همراه با ارزیابی اولیه و اقدام ایمنی متناسب با وضعیت فعلی.
     rationale_fa: >-
       ازدست‌دادن هوشیاری همراه ECG غیرطبیعی، نارسایی قلب، سابقه‌ی خانوادگی مرگ
       ناگهانی زیر ۴۰ سال، تنگی نفس جدید یا سوفل، اندیکاسیون ارجاع ۲۴ ساعته است.
     evidence: [NICE-CG109.s3, ESC-2018-SYNCOPE.s1, AAFP-2023-SYNCOPE.s3]
-    when:
-      any: [tloc_reported, cardiac_risk.risk=structural, risk_unsure_tloc_plus_cardiac_flag]
+    when: {all: [cardiac_referral_24h]}
+    deadline_hours: 24
     branch_fa: >-
       اگر قطع هوشیاری با ECG غیرطبیعی، نارسایی قلب، رخداد حین ورزش، سابقه خانوادگی مرگ ناگهانی زیر ۴۰ سال، سوفل یا تنگی نفس جدید همراه بود ← ارزیابی تخصصی قلب ظرف ۲۴ ساعت.
   - id: P2-AMBULATORY-ECG
     step: 2
     title_fa: پایش سرپایی ریتم
     text_fa: >-
-      اگر پس از معاینه و ECG هنوز به علت آریتمی شک دارید، هولتر تا ۴۸ ساعت با توجه به تکرار چندبار در هفته مناسب است. اگر حملات به هر
-      ۱ تا ۲ هفته کاهش یافت، ثبات رویداد (event recorder) مناسب‌تر است.
+      پس از ارزیابی اولیه و تعیین ایمنی مسیر سرپایی، نوع پایش را با فراوانی رخداد تطبیق دهید. برای رخداد چندبار در هفته هولتر تا ۴۸ ساعت و برای رخداد هر یک تا دو هفته ثبت‌کنندهٔ رویداد قابل بررسی است.
     rationale_fa: >-
       احتمال آریتمی پس از ارزیابی اولیه باقی است (تپش مقدم، هوشیاری نامشخص یا
       سابقه‌ی خطر) و ECG کوتاه آریتمی متناوب را رد نمی‌کند؛ نوع پایش با فراوانی
       حملات تطبیق داده می‌شود.
     evidence: [NICE-CG109.s4, ESC-2018-SYNCOPE.s3]
-    when:
-      any:
-        - palpitation_first
-        - tloc_reported
-        - awareness.state=unsure
-        - cardiac_risk.risk=family_scd
-        - cardiac_risk.risk=structural
+    when: {all: [context.initial_cardiac_assessment_complete, context.rhythm_monitor_indicated, context.outpatient_monitor_safe]}
+    prerequisites: [initial_cardiac_assessment, safe_outpatient_risk_stratification, persistent_suspicion_of_arrhythmia]
     branch_fa: >-
-      اگر حملات با تپش ناگهانی شروع می‌شوند، هوشیاری واقعاً قطع شده یا ECG
-      یافته‌ی مشکوک دارد ← پایش سرپایی ریتم متناسب با فراوانی حملات (فعلاً هولتر
-      ۲۴ تا ۴۸ ساعته).
+      پس از معاینه، ECG و تعیین فوریت، اگر شک به آریتمی باقی ماند و پیگیری سرپایی ایمن بود، پایش ریتم را با فراوانی حملات تطبیق دهید.
+  - id: P2-INPATIENT-ECG
+    step: 2
+    title_fa: بررسی نیاز به پایش ریتم در بیمارستان
+    text_fa: تیم اورژانس یا قلب نیاز به پایش ریتم بیمارستانی را بر اساس خطر و یافته‌های معاینه مشخص کند.
+    rationale_fa: سنکوپ پرخطر با شک به علت آریتمی می‌تواند به پایش فوری بیمارستانی نیاز داشته باشد.
+    evidence: [ESC-2018-SYNCOPE.s4]
+    when: {any: [risk_unsure_tloc_plus_cardiac_flag, safety.tloc_supine, safety.tloc_exertion, cardiac_referral_24h]}
   - id: P2-SLEEP
     step: 2
     title_fa: ارزیابی تخصصی خواب
@@ -174,16 +257,24 @@ plan:
       متخصص خواب علت‌های هم‌زمان را بررسی کند و دربارهٔ نیاز به ویدئوپلی‌سومنوگرافی تصمیم بگیرد.
     rationale_fa: بیداری با خفگی/نفس‌نفس یا خروپف و قطع تنفس گزارش شده است.
     evidence: [AASM-2017-OSA.s1, AASM-2017-OSA.s2, CRASKE-2005.s3, TERZAGHI-2014-NFLE.s1]
-    when: {all: [awakening.trigger=choking]}
+    when: {all: [sleep_breathing_clue]}
     branch_fa: اگر خروپف بلند، قطع تنفس دیده‌شده یا بیداری با خفگی وجود دارد ← ارزیابی تخصصی خواب و PSG/تست خانگی.
+  - id: P2-SLEEP-PSG
+    step: 2
+    title_fa: پلی‌سومنوگرافی در آزمایشگاه خواب
+    text_fa: در شک به آپنه، پس از تست خانگی منفی، نامعتبر یا نامشخص، یا با همبودی مؤثر بر انتخاب آزمون، پلی‌سومنوگرافی بررسی شود.
+    rationale_fa: ارزیابی جامع خواب و محدودیت‌های تست خانگی تعیین‌کننده‌اند.
+    evidence: [AASM-2017-OSA.s3]
+    when: {all: [sleep_breathing_clue], any: [safety.hsat_negative_or_inconclusive, safety.sleep_comorbidity]}
   - id: P2-NEURO
     step: 2
     title_fa: ارجاع سریع مغز و اعصاب
     text_fa: >-
       اگر شرح رویداد و بررسی بالینی احتمال اولین تشنج را مطرح کرد، ویزیت متخصص صرع ظرف دو هفته ترتیب دهید.
-      زمان و نوع EEG یا تصویربرداری به ارزیابی تخصصی بستگی دارد.
+      اگر پس از اولین تشنج مشکوک EEG درخواست شد، ترجیحاً ظرف ۷۲ ساعت انجام شود. EEG طبیعی صرع را رد نمی‌کند.
     rationale_fa: یافته‌های پیشنهادکننده‌ی تشنج (گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی، دژاوو یا سابقه‌ی صرع) وجود دارد.
-    evidence: [NICE-CG109.s6, NICE-NG217.s1, NICE-NG217.s2, NICE-NG217.s3]
+    evidence: [NICE-CG109.s6, NICE-NG217.s1, NICE-NG217.s2, NICE-NG217.s3, NICE-NG217.s4]
+    deadline_hours: 336
     when: {any: [seizure_feature_present]}
     branch_fa: اگر گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی یا دژاوو گزارش شد ← ارجاع سریع مغز و اعصاب (ظرف ۲ هفته).
   - id: P2-NIGHTMARE
@@ -192,7 +283,7 @@ plan:
     text_fa: >-
       بررسی سابقه‌ی تروما و غربالگری PTSD؛ در اختلال کابوس، ارجاع برای درمان
       روان‌شناختی (Image Rehearsal Therapy یا CBT).
-    rationale_fa: بیداری به‌دنبال کابوسِ به‌یادمانده، تابلوی کابوس است نه پانیک شبانه.
+    rationale_fa: کابوس به‌یادمانده مسیر افتراق خواب را تقویت می‌کند. برای تشخیص اختلال کابوس یا PTSD شرح حال و معیارهای کامل لازم است.
     evidence: [CRASKE-2005.s2, AASM-2018-NIGHTMARE.s1, AASM-2018-NIGHTMARE.s2]
     when: {all: [awakening.trigger=nightmare]}
     branch_fa: اگر بیداری‌ها به‌دنبال کابوس به‌یادمانده است ← بررسی تروما/PTSD و درمان کابوس.
@@ -200,9 +291,7 @@ plan:
     step: 2
     title_fa: اصلاح عامل دارویی/مواد
     text_fa: >-
-      کاهش کافئین (به‌ویژه بعد از ظهر) و قطع محرک‌ها؛ در مصرف یا ترک اخیر الکل/
-      آرام‌بخش، ارزیابی علائم ترک و قطع تدریجی فقط زیر نظر پزشک (قطع ناگهانی
-      ممنوع)؛ بازبینی داروی تازه با پزشک تجویزکننده.
+      زمان و مقدار مصرف محرک، تغییر دارو، مسمومیت احتمالی یا ترک را جداگانه بررسی کنید. در وابستگی احتمالی به الکل یا آرام‌بخش، تصمیم دربارهٔ تغییر مصرف با پزشک انجام شود.
     rationale_fa: مواد و داروها می‌توانند علائم مشابه پانیک ایجاد کنند؛ انتساب علت باید جداگانه بررسی شود.
     evidence: [AAFP-2022-ANXIETY.s1, AAFP-2022-ANXIETY.s3, NHS-PALPITATIONS.s2]
     when:
@@ -212,6 +301,13 @@ plan:
         - background.conditions=stimulants
         - background.conditions=new_medication
     branch_fa: اگر مصرف کافئین زیاد، محرک‌ها، یا مصرف/ترک اخیر الکل یا آرام‌بخش یا داروی تازه وجود دارد ← اصلاح آن پیش از برچسب پانیک.
+  - id: P2-ALCOHOL-WITHDRAWAL
+    step: 2
+    title_fa: ارزیابی تخصصی ترک حاد الکل
+    text_fa: شدت ترک و خطر تشنج یا دلیریوم را ارزیابی کنید. انتخاب دارو و محل درمان بر عهده تیم درمان است.
+    rationale_fa: ترک حاد الکل مسیر درمان مستقل دارد و محدودیت آرام‌بخش در درمان پانیک به این مسیر تعمیم ندارد.
+    evidence: [NICE-CG100.s1, NICE-CG100.s2]
+    when: {any: [safety.acute_alcohol_withdrawal, safety.unstable_alcohol_withdrawal]}
   - id: P2-THYROID
     step: 2
     title_fa: آزمایش هدفمند تیروئید
@@ -220,8 +316,22 @@ plan:
     rationale_fa: پرکاری تیروئید از تقلیدکننده‌های شناخته‌شده‌ی پانیک است و معیار تشخیص، رد علت طبی را لازم دارد.
     evidence: [AAFP-2022-ANXIETY.s1, AAFP-2022-ANXIETY.s3, MERCK-PANIC.s1]
     when:
-      any: [background.conditions=thyroid]
+      any: [background.conditions=thyroid, context.thyroid_suspected]
     branch_fa: اگر سابقه یا علائم پرکاری تیروئید (کاهش وزن، عدم تحمل گرما، لرزش) وجود دارد ← TSH.
+  - id: P2-RENAL-REVIEW
+    step: 2
+    title_fa: بازبینی نتیجهٔ کلیه
+    text_fa: یافته را با نتیجه‌های قبلی، وضعیت بالینی، واحدها و داروها مقایسه کنید. پزشک دربارهٔ نیاز و زمان بررسی تکمیلی تصمیم بگیرد.
+    rationale_fa: یک نتیجهٔ غیرطبیعی برای تعیین مزمن بودن اختلال کلیه کافی نیست و ممکن است ارزیابی آسیب حاد لازم باشد.
+    evidence: [KDIGO-2024-CKD.s1]
+    when: {all: [lab.renal_impairment]}
+  - id: P2-HEPATIC-REVIEW
+    step: 2
+    title_fa: بازبینی یافتهٔ کبدی ثبت‌شده
+    text_fa: نوع و شدت تغییر آنزیم یا بیلی‌روبین را با محدودهٔ آزمایشگاه، داروها، علائم و نتایج قبلی مرور کنید. پزشک آزمون تکمیلی هدفمند را بر اساس این یافته‌ها انتخاب کند.
+    rationale_fa: بررسی کبد به الگوی تغییر و تأیید وجود اختلال وابسته است.
+    evidence: [ACG-2017-LIVER.s1]
+    when: {any: [lab.transaminases_raised, lab.bilirubin_raised]}
   - id: P2-ORTHOSTATIC
     step: 2
     title_fa: مدیریت علت وضعیتی/موقعیتی
@@ -231,7 +341,7 @@ plan:
     rationale_fa: علائم با برخاستن یا ادرار شبانه شروع شده‌اند که به سنکوپ موقعیتی/افت فشار وضعیتی اشاره دارد.
     evidence: [NICE-CG109.s7, ESC-2018-SYNCOPE.s2, AAFP-2023-SYNCOPE.s1]
     when:
-      all: [awakening.trigger=positional]
+      any: [awakening.trigger=standing, context.standing_trigger]
       none: [dizziness_quality.quality=spinning]
     branch_fa: اگر علائم با برخاستن از تخت یا ادرار شبانه شروع می‌شوند ← مدیریت افت فشار وضعیتی/سنکوپ موقعیتی.
   - id: P2-BPPV
@@ -242,36 +352,44 @@ plan:
       یا تست‌های دهلیزی روتین لازم نیست.
     rationale_fa: سرگیجه‌ی چرخشی با تغییر وضعیت سر (غلت زدن در تخت) گزارش شده است.
     evidence: [AAO-2017-BPPV.s1]
-    when: {all: [dizziness_quality.quality=spinning]}
+    when: {all: [positional_vertigo_pattern]}
     branch_fa: اگر سرگیجه چرخشی و با غلت زدن است ← دیکس-هالپایک و مانور Epley.
   - id: P2-PANIC
     step: 2
-    title_fa: مسیر پانیک (پس از ارزیابی طبی طبیعی)
+    title_fa: ارزیابی علت الگوی پانیک
     text_fa: >-
-      توضیح ماهیت پانیک شبانه (پس از رد علل جسمانی حاد؛ بدون اطمینان‌بخشی زودرس) و ارائه‌ی اطلاعات
-      مکتوب؛ پرهیز از تکرار آزمایش‌های غیرضروری؛ غربالگری افسردگی و سایر اختلالات
-      اضطرابی؛ در صورت حملات مکرر و اختلال عملکرد، ارزیابی برای CBT؛ اگر اختلال پانیک تأیید شد: CBT (۷ تا ۱۴ ساعت،
-      با تمرکز بر تفسیر علائم بدنی) و در صورت اندیکاسیون و تصمیم مشترک با پزشک SSRI؛ بنزودیازپین و
-      آنتی‌هیستامین آرام‌بخش تجویز نشود.
+      الگوی علائم را توضیح دهید و بررسی علت جسمانی، دارویی و روان‌پزشکی را در ارزیابی حضوری کامل کنید. آموزش و پیگیری متناسب با یافته‌ها انجام شود.
     rationale_fa: >-
-      الگوی حمله با پانیک شبانه سازگار است؛ مدیریت مبتنی بر آموزش، مراقبت در سطح
-      اول و درمان‌های اثربخش است و بنزودیازپین توصیه نمی‌شود.
-    evidence: [NICE-CG113.s1, NICE-CG113.s3, NICE-CG113.s4, NICE-CG113.s5, CRASKE-2005.s4, AAFP-2022-ANXIETY.s4]
+      سازگاری الگوی یک حمله با معیارهای علامتی، نیاز به تعیین علت و سنجش جداگانه معیارهای اختلال را باقی می‌گذارد.
+    evidence: [NICE-CG113.s1, DSM5TR-PANIC.s1, DSM5TR-PANIC.s2]
     when: {any: [panic_pathway_active]}
-    branch_fa: اگر ارزیابی طبی و ECG طبیعی بود و حملات معیار پانیک را داشتند ← آموزش، CBT و پیگیری در سطح اول.
+    branch_fa: پس از تکمیل معیارهای علامتی، علت جسمانی، دارویی و روان‌پزشکی در ارزیابی حضوری بررسی شود.
+  - id: P2-PANIC-CBT
+    step: 2
+    title_fa: بررسی گزینه‌های روان‌درمانی
+    text_fa: پزشک گزینه‌های روان‌درمانی از جمله CBT را با توجه به شدت اختلال تأییدشده و ترجیح بیمار مطرح کند.
+    rationale_fa: درمان متناسب با اختلال پانیک احراز‌شده، شدت و ترجیح بیمار انتخاب می‌شود.
+    evidence: [NICE-CG113.s3, DSM5TR-PANIC.s2]
+    when: {all: [panic_disorder_established]}
+  - id: P2-PANIC-MEDICATION
+    step: 2
+    title_fa: تصمیم مشترک دربارهٔ درمان دارویی
+    text_fa: در صورت انتخاب درمان دارویی توسط پزشک و بیمار، پزشک گزینهٔ مناسب و برنامهٔ پیگیری را مشخص کند.
+    rationale_fa: معیارهای اختلال و پیش‌نیازهای ایمنی دارودرمانی توسط پزشک ثبت شده‌اند.
+    evidence: [NICE-CG113.s4, NICE-CG113.s6, FDA-SERTRALINE.s1]
+    when: {all: [panic_pharmacotherapy_eligible]}
+    prerequisites: [confirmed_panic_disorder, clinician_medication_safety_review, followup_arranged]
+    branch_fa: پس از احراز اختلال، پزشک پیش‌نیازهای ایمنی و امکان پیگیری دارودرمانی را ارزیابی کند.
 
   # ---- Step 3: follow-up ----
   - id: P3-FOLLOWUP
     step: 3
     title_fa: پیگیری
     text_fa: >-
-      ویزیت پیگیری ظرف ۱ تا ۲ هفته با دفترچه‌ی حملات (ساعت، مدت، علائم، نبض یا
-      ثبت ساعت هوشمند، کافئین/الکل روز قبل)؛ ارزیابی مجدد معیارهای اختلال پانیک
-      پس از یک ماه؛ در صورت شروع SSRI، بازبینی ظرف ۲ هفته.
+      پس از ارزیابی اولیه، زمان و مسئول پیگیری بر اساس فوریت و یافته‌ها مشخص شود. دفترچهٔ زمان، مدت، علائم و محرک‌های هر حمله در پیگیری مرور شود.
     rationale_fa: >-
-      اختلال پانیک فقط پس از یک ماه نگرانی پایدار قابل تشخیص است و ثبت حملات به
-      تصمیم درباره‌ی پایش ریتم یا ارزیابی خواب کمک می‌کند.
-    evidence: [DSM5TR-PANIC.s2, NICE-CG113.s6, NHS-PALPITATIONS.s2]
+      پیگیری، بازبینی یافته‌های معاینه و الگوی حملات را برای انتخاب مسیر بعدی ممکن می‌کند.
+    evidence: [NICE-CG109.s1, NHS-PALPITATIONS.s2]
     when: {}
 
 advice:
@@ -311,7 +429,7 @@ advice:
 avoid:
   # Actions intentionally NOT recommended now (penalised as unnecessary).
   - id: X-BROAD-LABS
-    text_fa: پنل آزمایش گسترده (CBC و دیفرانسیل، پروفایل آهن، آزمایش کبد و کلیه) بدون اندیکاسیون از شرح حال یا معاینه
+    text_fa: درخواست پنل آزمایش جدید و گسترده بدون اندیکاسیون. نتیجهٔ موجود را براساس واحد و شرایط نمونه مرور کنید.
     rationale_fa: آزمایش‌ها باید بر اساس شرح حال و معاینه درخواست شوند؛ پانل روتین در ارزیابی غش و پانیک بازده ندارد.
     evidence: [AAFP-2023-SYNCOPE.s2, AAFP-2017-SYNCOPE.s1, NICE-CG113.s1]
     unless: {any: [lab_route_selected]}
@@ -319,7 +437,7 @@ avoid:
     text_fa: CT یا MRI مغز به‌صورت روتین
     rationale_fa: تصویربرداری عصبی در ارزیابی غش/پرسنکوپ بازده پایینی دارد و فقط با اندیکاسیون بالینی انجام می‌شود.
     evidence: [AAFP-2017-SYNCOPE.s1]
-    unless: {any: [seizure_feature_present]}
+    unless: {any: [seizure_feature_present, safety.focal_neurology, safety.head_injury]}
   - id: X-EEG
     text_fa: EEG روتین
     rationale_fa: EEG برای بررسی روتین اختلال هوشیاری توصیه نمی‌شود و در شک به تشنج به تصمیم متخصص انجام می‌شود.
@@ -329,16 +447,21 @@ avoid:
     text_fa: تست تیلت پیش از ارزیابی اولیه و پایش ریتم
     rationale_fa: NICE تست تیلت را پیش از پایش سرپایی ECG توصیه نمی‌کند.
     evidence: [NICE-CG109.s5]
-  - id: X-ECHO-CAROTID
-    text_fa: اکوکاردیوگرافی یا داپلر کاروتید روتین بدون یافته‌ی قلبی
+  - id: X-ECHO
+    text_fa: اکوکاردیوگرافی روتین بدون شک به بیماری ساختاری
     rationale_fa: تصویربرداری قلب فقط برای بیماران پرخطر یا با شک به بیماری ساختاری مفید است.
     evidence: [AAFP-2023-SYNCOPE.s3]
-    unless: {any: [cardiac_risk.risk=structural]}
+    unless: {any: [cardiac_risk.risk=structural, safety.heart_failure, safety.cardiac_murmur]}
+  - id: X-CAROTID
+    text_fa: داپلر کاروتید روتین برای بررسی غش
+    rationale_fa: در فقدان یافته‌های کانونی که اندیکاسیون مستقل ایجاد می‌کنند، بررسی روتین کاروتید برای سنکوپ اندیکاسیون ندارد.
+    evidence: [AAFP-2023-SYNCOPE.s4]
+    unless: {any: [safety.focal_neurology]}
   - id: X-SLEEP-STUDY
-    text_fa: مطالعه‌ی خواب بدون علائم اختلال تنفسی خواب
+    text_fa: مطالعهٔ خواب روتین در غیاب سرنخ یا اندیکاسیون مشخص اختلال خواب
     rationale_fa: تست خواب همراه با ارزیابی جامع خواب و بر اساس علائم انجام می‌شود.
     evidence: [AASM-2017-OSA.s1]
-    unless: {any: [awakening.trigger=choking]}
+    unless: {any: [sleep_breathing_clue, seizure_feature_present, safety.sleep_comorbidity]}
   - id: X-BENZO
     text_fa: بنزودیازپین یا آنتی‌هیستامین آرام‌بخش برای پانیک
     rationale_fa: در اختلال پانیک بنزودیازپین و آنتی‌هیستامین آرام‌بخش تجویز نمی‌شود.
@@ -347,7 +470,8 @@ avoid:
     text_fa: بستری برای حمله‌ی پانیک
     rationale_fa: فرد با حمله‌ی پانیک معمولاً بستری نمی‌شود و به سطح اول ارجاع می‌گردد.
     evidence: [NICE-CG113.s1]
-    unless: {any: [tloc_reported, awareness.state=ongoing_confusion, cardiac_risk.risk=structural, cardiac_risk.risk=current_danger, lab.potassium_critical, lab.sodium_critical]}
+    when: {all: [panic_disorder_established]}
+    unless: {any: [tloc_reported, awareness.state=ongoing_confusion, cardiac_risk.risk=structural, cardiac_risk.risk=current_danger, lab.potassium_critical, lab.sodium_critical, safety.immediate_self_harm_risk, safety.unstable_alcohol_withdrawal]}
 
 # Strategy gate: interview route (5 questions) vs. 1 question + blood panel.
 # P(any clinically relevant abnormality in CBC-diff, iron profile, LFT, RFT | h).

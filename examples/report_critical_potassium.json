@@ -1,16 +1,92 @@
 {
-  "protocol": "trace-cad-nocturnal-v7-focused",
-  "software_version": "7.0.0",
-  "knowledge_base": "kb-d2ef640a9407",
-  "generated_at": "2026-11-29T19:20:31+00:00",
+  "protocol": "trace-cad-nocturnal-v8-focused",
+  "software_version": "8.0.0",
+  "knowledge_base": "kb-c5d022a2b588",
+  "generated_at": "2026-11-30T00:00:00+00:00",
   "research_only": true,
+  "clinical_state_version": 1,
+  "clinical_assessment": {
+    "episodes": [
+      {
+        "episode_id": "index",
+        "intense_fear_or_discomfort": "unknown",
+        "abrupt_onset": "unknown",
+        "peak_within_minutes": "unknown",
+        "symptoms": {
+          "faintness": "present",
+          "palpitations": "unknown",
+          "sweating": "unknown",
+          "trembling": "unknown",
+          "dyspnea": "unknown",
+          "choking_sx": "unknown",
+          "chest_pain": "unknown",
+          "nausea": "unknown",
+          "heat_chills": "unknown",
+          "paresthesia": "unknown",
+          "derealization": "unknown",
+          "fear_control": "unknown",
+          "fear_dying": "unknown"
+        },
+        "medical_cause_excluded": "unknown",
+        "substance_cause_excluded": "unknown",
+        "criteria": "INDETERMINATE",
+        "symptoms_present": 1,
+        "etiology_exclusion": "INDETERMINATE"
+      }
+    ],
+    "disorder": "INDETERMINATE",
+    "disorder_criteria": {
+      "A": "unknown",
+      "B": "unknown",
+      "C": "unknown",
+      "D": "unknown"
+    },
+    "pharmacotherapy_eligibility": "INDETERMINATE",
+    "medication_checks": {
+      "adult_medication_review": "unknown",
+      "pregnancy_lactation_review": "unknown",
+      "bipolar_review": "unknown",
+      "self_harm_review": "unknown",
+      "interaction_contraindication_review": "unknown",
+      "severity_preference_review": "unknown",
+      "followup_arranged": "unknown"
+    },
+    "ssri_contraindication": "unknown"
+  },
+  "clinical_findings": {
+    "presyncopal_sensation": {
+      "state": "present",
+      "observations": [
+        "H1.near_loc"
+      ]
+    },
+    "subjective_confusion": {
+      "state": "present",
+      "observations": [
+        "H1.confusion"
+      ]
+    },
+    "dread": {
+      "state": "present",
+      "observations": [
+        "H1.dread"
+      ]
+    },
+    "true_tloc": {
+      "state": "absent",
+      "observations": [
+        "A:awareness"
+      ]
+    }
+  },
+  "diagnostic_resolution": "undetermined",
   "model": {
     "provider": "offline",
     "model": null
   },
   "case": {
     "vignette": "I woke up in the middle of the night 3 nights in the last week and felt like I was losing consciousness and I was confused and I was afraid of something bad happening.",
-    "history_fa": "در سه شب از هفتهٔ گذشته، بیمار نیمه‌شب با احساس نزدیک به غش، گیجی و ترس از وقوع اتفاق بد بیدار شده است. قطع واقعی هوشیاری و زمان رفع گیجی مشخص نیست.",
+    "history_fa": "در سه شب از هفتهٔ گذشته، بیمار نیمه‌شب با احساس نزدیک به غش، گیجی و ترس از وقوع اتفاق بد بیدار شده است. قطع واقعی هوشیاری، الگوی شروع، مدت رویداد و زمان بهبود نامشخص است.",
     "history_observations": [
       "H1.frequency",
       "H1.from_sleep",
@@ -137,16 +213,43 @@
       "values": {
         "sex": "unknown",
         "potassium": 2.0
-      }
+      },
+      "measurements": [
+        {
+          "test_id": "potassium",
+          "value": 2.0,
+          "unit": "mmol/L",
+          "reference_low": null,
+          "reference_high": null,
+          "collection_time": null,
+          "laboratory_flag": "unknown",
+          "sample_quality": "unknown",
+          "canonical_value": 2.0,
+          "canonical_unit": "mmol/L",
+          "interpretation_status": "requires_review"
+        }
+      ]
+    }
+  },
+  "session_inputs": {
+    "context": {
+      "observations": [],
+      "episodes": []
+    },
+    "labs": {
+      "sex": "unknown",
+      "potassium": 2.0,
+      "observations": []
     }
   },
   "disposition": "emergency",
+  "urgency": "emergency_now",
   "claims": [
     {
       "id": "DXS-IMPRESSION",
       "kind": "diagnostic_statement",
       "title": "جمع‌بندی تشخیصی",
-      "text": "علت حملات هنوز روشن نیست. پانیک شبانه یکی از احتمالات است. باید رد شود: آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW)؛ تشنج شبانه (صرع هیپرموتور مرتبط با خواب، تشنج لوب تمپورال با ترس ایکتال). سایر افتراق‌ها: اختلال تنفسی خواب (آپنه انسدادی خواب؛ کمتر شایع: ریفلاکس/لارنگواسپاسم شبانه) (وزن کم)؛ کابوس/بیداری ناشی از رؤیا (اختلال کابوس، PTSD) (وزن کم)؛ علت دارویی/مواد (کافئین یا انرژی‌زا، محرک‌ها، ترک الکل یا آرام‌بخش، داروی جدید) (وزن کم)؛ پرسنکوپ/سنکوپ رفلکسی یا وضعیتی (وازوواگال، حین ادرار، افت فشار وضعیتی) (وزن کم). بررسی و کم‌احتمال شد: افت قند شبانه (با پاسخ «هوشیاری در حمله»).",
+      "text": "علت حملات شبانه هنوز نامشخص است؛ پانیک، علت جسمانی یا علل هم‌زمان در افتراق باقی می‌مانند. باید رد شود: آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW)؛ تشنج شبانه (صرع هیپرموتور مرتبط با خواب، تشنج لوب تمپورال با ترس ایکتال). سایر افتراق‌ها: اختلال تنفسی خواب (آپنه انسدادی خواب؛ کمتر شایع: ریفلاکس/لارنگواسپاسم شبانه) (وزن کم)؛ کابوس/بیداری ناشی از رؤیا (اختلال کابوس، PTSD) (وزن کم)؛ علت دارویی/مواد (کافئین یا انرژی‌زا، محرک‌ها، ترک الکل یا آرام‌بخش، داروی جدید) (وزن کم)؛ پرسنکوپ/سنکوپ رفلکسی یا وضعیتی (وازوواگال، حین ادرار، افت فشار وضعیتی) (وزن کم). بررسی و کم‌احتمال شد: افت قند شبانه (با پاسخ «هوشیاری در حمله»).",
       "rationale": "جمع‌بندی رتبه‌بندی افتراق؛ علل خطرناک تا رد با ECG و ارزیابی بالینی در فهرست می‌مانند.",
       "evidence": [
         "CRASKE-2005.s1",
@@ -171,22 +274,296 @@
       ],
       "observations": [
         "H1",
+        "H1.frequency",
+        "H1.near_loc",
+        "H1.dread",
+        "H1.from_sleep",
         "A:awareness",
         "L:panel"
       ],
       "rule_id": "impression-from-ranking",
-      "status": "working_impression",
+      "status": "undetermined",
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "patient_summary_fa": "علت حملات شبانه هنوز نامشخص است؛ پانیک، علت جسمانی یا علل هم‌زمان در افتراق باقی می‌مانند.",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "CRASKE-2005.s1",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "CRASKE-2005.s2",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "DSM5TR-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic attack specifier)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis, comorbidity and screening",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s2",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "TINUPER-2016-SHE.s1",
+          "source_type": "consensus",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/27164717/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s6",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendation 1.2.2.1 (features suggesting epileptic seizure)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2017-OSA.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+          "source_locator": "Good practice statement; Recommendation 1",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2018-NIGHTMARE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852917/",
+          "source_locator": "Abstract (introduction)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG113.s2",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Rec 1.3.2 (diagnostic process)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "MERCK-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s7",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (situational syncope; postural hypotension)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (low-risk features)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DXS-PANIC-ATTACK",
       "kind": "diagnostic_statement",
-      "title": "حمله‌ی پانیک",
-      "text": "معیارهای علامتی حمله‌ی پانیک به‌طور کامل بررسی نشد؛ احساس غش و ترس گزارش شده و شمار علائم هم‌زمان یا زمان رسیدن به اوج هنوز روشن نیست.",
-      "rationale": "حمله‌ی پانیک (DSM-5-TR): موج ناگهانی ترس با اوج در چند دقیقه و دست‌کم ۴ علامت از ۱۳؛ علت طبی یا دارویی باید جداگانه بررسی شود.",
+      "title": "حملهٔ پانیک",
+      "text": "۱ نشانه از ۱۳ ثبت شده است. برای احراز معیارهای علامتی حملهٔ پانیک، اطلاعات تکمیلی دربارهٔ همین رویداد لازم است.",
+      "rationale": "ارزیابی موج ترس یا ناراحتی شدید، شروع ناگهانی، اوج ظرف چند دقیقه و چهار علامت هم‌زمان در یک رویداد.",
       "evidence": [
         "DSM5TR-PANIC.s1",
         "AAFP-2022-ANXIETY.s1"
@@ -201,26 +578,101 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "criteria_state": "INDETERMINATE",
+      "episode_id": "index",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "DSM5TR-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic attack specifier)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DXS-PANIC-DISORDER",
       "kind": "diagnostic_statement",
       "title": "اختلال پانیک",
-      "text": "اختلال پانیک فعلاً قابل تشخیص نیست: فقط حملات یک هفته‌ی اخیر گزارش شده و معیار یک ماه نگرانی/تغییر رفتار بررسی نشده است. «حمله‌ی پانیک» معادل «اختلال پانیک» نیست.",
-      "rationale": "اختلال پانیک: حملات مکرر غیرمنتظره + دست‌کم یک ماه نگرانی پایدار یا تغییر رفتار ناسازگار، پس از رد علل دیگر.",
+      "text": "اطلاعات فعلی برای احراز اختلال پانیک کافی نیست. وجود حملات غیرمنتظرهٔ مکرر، مدت نگرانی یا تغییر رفتار و علت‌های جایگزین جداگانه بررسی می‌شوند.",
+      "rationale": "A: حملات مکرر و غیرمنتظره. B: نگرانی یا تغییر رفتار دست‌کم یک ماه. C: ارزیابی علل جسمانی و مواد. D: بررسی توضیح روان‌پزشکی جایگزین.",
       "evidence": [
-        "DSM5TR-PANIC.s2"
+        "DSM5TR-PANIC.s2",
+        "MERCK-PANIC.s1"
       ],
       "observations": [
-        "H1.frequency"
+        "H1.frequency",
+        "H1.near_loc",
+        "H1.dread",
+        "H1.from_sleep"
       ],
       "rule_id": "dsm5tr-panic-disorder",
       "status": "not_established",
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "criteria_state": "INDETERMINATE",
+      "criteria_details": {
+        "A": "unknown",
+        "B": "unknown",
+        "C": "unknown",
+        "D": "unknown"
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "DSM5TR-PANIC.s2",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic disorder)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "MERCK-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-npa",
@@ -243,10 +695,9 @@
         "H1.dread",
         "H1.near_loc",
         "H1.frequency",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -257,7 +708,15 @@
       "tier": "high",
       "tier_fa": "وزن بالا",
       "group": "primary",
-      "score": 0.4347,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -265,7 +724,122 @@
           "ratio": 1.21
         }
       ],
-      "name_en": "Nocturnal panic attacks"
+      "name_en": "Nocturnal panic attacks",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "CRASKE-2005.s1",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "CRASKE-2005.s2",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "DSM5TR-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic attack specifier)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-sleep_breathing",
@@ -284,10 +858,9 @@
       ],
       "observations": [
         "H1.from_sleep",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -298,7 +871,15 @@
       "tier": "low",
       "tier_fa": "وزن کم",
       "group": "secondary",
-      "score": 0.1137,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -306,7 +887,108 @@
           "ratio": 1.14
         }
       ],
-      "name_en": "Sleep-related breathing disorder (OSA; less often reflux/laryngospasm)"
+      "name_en": "Sleep-related breathing disorder (OSA; less often reflux/laryngospasm)",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "CRASKE-2005.s2",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2017-OSA.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+          "source_locator": "Good practice statement; Recommendation 1",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-nightmare_ptsd",
@@ -326,10 +1008,9 @@
       "observations": [
         "H1.from_sleep",
         "H1.dread",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -340,7 +1021,15 @@
       "tier": "low",
       "tier_fa": "وزن کم",
       "group": "secondary",
-      "score": 0.0895,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -348,7 +1037,108 @@
           "ratio": 1.28
         }
       ],
-      "name_en": "Nightmares / dream-related arousal (nightmare disorder, PTSD)"
+      "name_en": "Nightmares / dream-related arousal (nightmare disorder, PTSD)",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "CRASKE-2005.s2",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2018-NIGHTMARE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852917/",
+          "source_locator": "Abstract (introduction)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-substance",
@@ -363,10 +1153,9 @@
       ],
       "observations": [
         "H1.dread",
-        "H1.frequency",
-        "L:panel"
+        "H1.frequency"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -377,9 +1166,62 @@
       "tier": "low",
       "tier_fa": "وزن کم",
       "group": "secondary",
-      "score": 0.0875,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [],
-      "name_en": "Substance or medication related"
+      "name_en": "Substance or medication related",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG113.s2",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Rec 1.3.2 (diagnostic process)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "MERCK-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-arrhythmia",
@@ -399,10 +1241,9 @@
       "observations": [
         "H1.near_loc",
         "H1.from_sleep",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -413,7 +1254,15 @@
       "tier": "low",
       "tier_fa": "وزن کم",
       "group": "must_not_miss",
-      "score": 0.0739,
+      "compatibility": "unresolved",
+      "urgency": "safety_priority",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -421,7 +1270,108 @@
           "ratio": 0.57
         }
       ],
-      "name_en": "Cardiac arrhythmia (incl. channelopathy, pre-excitation)"
+      "name_en": "Cardiac arrhythmia (incl. channelopathy, pre-excitation)",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis, comorbidity and screening",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s2",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-reflex_orthostatic",
@@ -440,10 +1390,9 @@
       ],
       "observations": [
         "H1.near_loc",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -454,7 +1403,15 @@
       "tier": "low",
       "tier_fa": "وزن کم",
       "group": "secondary",
-      "score": 0.0511,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -462,7 +1419,108 @@
           "ratio": 0.64
         }
       ],
-      "name_en": "Reflex or orthostatic (pre)syncope"
+      "name_en": "Reflex or orthostatic (pre)syncope",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s7",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (situational syncope; postural hypotension)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (low-risk features)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-vestibular",
@@ -480,10 +1538,9 @@
       ],
       "observations": [
         "H1.near_loc",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -494,7 +1551,15 @@
       "tier": "unlikely",
       "tier_fa": "وزن بسیار کم",
       "group": "conditional",
-      "score": 0.0494,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -502,7 +1567,94 @@
           "ratio": 1.24
         }
       ],
-      "name_en": "Benign paroxysmal positional vertigo"
+      "name_en": "Benign paroxysmal positional vertigo",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAO-2017-BPPV.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28248609/",
+          "source_locator": "Key action statements 1-4",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-thyrotoxicosis",
@@ -522,10 +1674,9 @@
       "observations": [
         "H1.dread",
         "H1.near_loc",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -536,7 +1687,15 @@
       "tier": "unlikely",
       "tier_fa": "وزن بسیار کم",
       "group": "conditional",
-      "score": 0.0362,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -544,7 +1703,108 @@
           "ratio": 1.21
         }
       ],
-      "name_en": "Hyperthyroidism"
+      "name_en": "Hyperthyroidism",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis, comorbidity and screening",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-anemia",
@@ -556,10 +1816,9 @@
         "AAFP-2023-SYNCOPE.s2"
       ],
       "observations": [
-        "H1.near_loc",
-        "L:panel"
+        "H1.near_loc"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -570,9 +1829,34 @@
       "tier": "unlikely",
       "tier_fa": "وزن بسیار کم",
       "group": "conditional",
-      "score": 0.0298,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [],
-      "name_en": "Anaemia as a contributor"
+      "name_en": "Anaemia as a contributor",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-SYNCOPE.s2",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Laboratory tests",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-hypoglycemia",
@@ -592,10 +1876,9 @@
       "observations": [
         "H1.from_sleep",
         "H1.near_loc",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -606,7 +1889,15 @@
       "tier": "unlikely",
       "tier_fa": "وزن بسیار کم",
       "group": "conditional",
-      "score": 0.0234,
+      "compatibility": "unresolved",
+      "urgency": "depends_on_findings",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -614,7 +1905,108 @@
           "ratio": 0.78
         }
       ],
-      "name_en": "Nocturnal hypoglycaemia (insulin / secretagogue)"
+      "name_en": "Nocturnal hypoglycaemia (insulin / secretagogue)",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "ADA-2026-HYPO.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "source_locator": "Hypoglycemia (risk and assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ADA-2026-HYPO.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "source_locator": "Hypoglycemia (symptoms)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DX-seizure",
@@ -635,10 +2027,9 @@
         "H1.confusion",
         "H1.near_loc",
         "H1.from_sleep",
-        "A:awareness",
-        "L:panel"
+        "A:awareness"
       ],
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -649,7 +2040,15 @@
       "tier": "unlikely",
       "tier_fa": "وزن بسیار کم",
       "group": "must_not_miss",
-      "score": 0.0107,
+      "compatibility": "unresolved",
+      "urgency": "safety_priority",
+      "evidence_confidence": "unvalidated",
+      "supporting_findings": [],
+      "opposing_findings": [],
+      "unresolved_findings": [
+        "etiology_not_confirmed"
+      ],
+      "triggered_actions": [],
       "movement": [
         {
           "observation": "A:awareness",
@@ -657,7 +2056,108 @@
           "ratio": 0.21
         }
       ],
-      "name_en": "Nocturnal epileptic seizure"
+      "name_en": "Nocturnal epileptic seizure",
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "TINUPER-2016-SHE.s1",
+          "source_type": "consensus",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/27164717/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s6",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendation 1.2.2.1 (features suggesting epileptic seizure)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s8",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "DISP-LAB-CRITICAL",
@@ -667,6 +2167,7 @@
       "rationale": "اختلال شدید الکترولیت همراه شرح حال نزدیک به غش نیازمند ارزیابی فوری است؛ نتیجه باید با نمونه معتبر، ECG و وضعیت بالینی تطبیق داده شود. این سطح فوریت سیاست محافظه‌کارانه اختصاصی این پرونده است.",
       "evidence": [
         "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1",
         "NHS-NA.s1",
         "YUN-HYPERNA-2023.s1"
       ],
@@ -681,6 +2182,117 @@
       },
       "conditions_met": [
         "lab.potassium_critical"
+      ],
+      "urgency": "emergency_now",
+      "max_hours": 0,
+      "local_policy": true,
+      "matched_reasons": [
+        {
+          "rule_id": "DISP-LAB-CRITICAL",
+          "label_fa": "ارزیابی فوری بیمارستانی برای اختلال شدید الکترولیت",
+          "urgency": "emergency_now",
+          "max_hours": 0,
+          "local_policy": true,
+          "evidence": [
+            "AAFP-2023-K.s1",
+            "UKKA-2026-K.s1",
+            "NHS-NA.s1",
+            "YUN-HYPERNA-2023.s1"
+          ],
+          "observations": [
+            "L:panel"
+          ]
+        },
+        {
+          "rule_id": "DISP-LAB-UNSCREENED",
+          "label_fa": "امروز برای بررسی حضوری تماس بگیرید",
+          "urgency": "prompt_in_person",
+          "max_hours": 24,
+          "local_policy": true,
+          "evidence": [
+            "NICE-CG109.s8",
+            "NICE-CG109.s1",
+            "NICE-CG113.s1"
+          ],
+          "observations": [
+            "L:panel"
+          ]
+        },
+        {
+          "rule_id": "DISP-LAB-ABNORMAL",
+          "label_fa": "بازبینی حضوری زودهنگام یافته آزمایشگاهی",
+          "urgency": "prompt_in_person",
+          "max_hours": null,
+          "local_policy": true,
+          "evidence": [
+            "AAFP-2023-K.s1",
+            "UKKA-2026-K.s1",
+            "NHS-NA.s1",
+            "YUN-HYPERNA-2023.s1"
+          ],
+          "observations": [
+            "L:panel"
+          ]
+        }
+      ],
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-K.s1",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/36689973/",
+          "source_locator": "Abstract; severe features of hypokalemia",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": true
+        },
+        {
+          "ref": "UKKA-2026-K.s1",
+          "source_type": "guideline",
+          "source_url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf",
+          "source_locator": "Guidelines 4.1 and 4.2 (Indication for assessment in hospital)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": true
+        },
+        {
+          "ref": "NHS-NA.s1",
+          "source_type": "guideline",
+          "source_url": "https://aaamedicines.org.uk/guidelines/electrolyte-disturbances/management-of-hyponatraemia/",
+          "source_locator": "Severity classification and management",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": true
+        },
+        {
+          "ref": "YUN-HYPERNA-2023.s1",
+          "source_type": "review",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10175862/",
+          "source_locator": "Table 2, classification of hypernatremia by serum sodium concentration",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": true
+        }
       ]
     },
     {
@@ -695,7 +2307,8 @@
         "AAFP-2017-SYNCOPE.s1"
       ],
       "observations": [
-        "H1"
+        "H1.near_loc",
+        "H1.confusion"
       ],
       "rule_id": "P1-ASSESS",
       "status": "recommended",
@@ -704,7 +2317,56 @@
         "model_flags": []
       },
       "step": 1,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "required_now",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2023-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Abstract; initial evaluation",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P1-ECG",
@@ -718,7 +2380,8 @@
         "NICE-CG113.s1"
       ],
       "observations": [
-        "H1"
+        "H1.near_loc",
+        "H1.confusion"
       ],
       "rule_id": "P1-ECG",
       "status": "recommended",
@@ -727,17 +2390,68 @@
         "model_flags": []
       },
       "step": 1,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "required_now",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s2",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)",
+          "target_population": "People aged 16 or over with suspected transient loss of consciousness",
+          "applicability": "indirect",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s2",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG113.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Rec 1.3.6 (panic attack presenting to A&E/other settings)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P1-GLUCOSE",
       "kind": "action",
       "title": "قند خون مویرگی",
-      "text": "اگر بیمار دیابت تحت درمان با انسولین/سولفونیل‌اوره دارد ← قند مویرگی و پایش قند شبانه.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: مصرف انسولین/سولفونیل‌اوره خطر افت قند شبانه با علائم آدرنرژیک دارد.",
+      "text": "اگر شرح حال، داروها یا یافته‌های هنگام حمله شک به افت قند ایجاد کردند، قند بررسی شود.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "ADA-2026-HYPO.s1",
-        "ADA-2026-HYPO.s2"
+        "ADA-2026-HYPO.s2",
+        "NICE-CG109.s9",
+        "ENDO-2009-HYPO.s1"
       ],
       "observations": [
         "H1"
@@ -749,14 +2463,77 @@
         "model_flags": []
       },
       "step": 1,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "ADA-2026-HYPO.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "source_locator": "Hypoglycemia (risk and assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ADA-2026-HYPO.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+          "source_locator": "Hypoglycemia (symptoms)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-CG109.s9",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendation 1.1.2.4 (targeted tests in the initial assessment)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ENDO-2009-HYPO.s1",
+          "source_type": "guideline",
+          "source_url": "https://doi.org/10.1210/jc.2008-1410",
+          "source_locator": "Recommendations 1.1 and 2.1 (Whipple's triad and testing during symptoms)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-CARDIO-URGENT",
       "kind": "action",
       "title": "ارجاع فوری قلب",
       "text": "اگر قطع هوشیاری با ECG غیرطبیعی، نارسایی قلب، رخداد حین ورزش، سابقه خانوادگی مرگ ناگهانی زیر ۴۰ سال، سوفل یا تنگی نفس جدید همراه بود ← ارزیابی تخصصی قلب ظرف ۲۴ ساعت.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: ازدست‌دادن هوشیاری همراه ECG غیرطبیعی، نارسایی قلب، سابقه‌ی خانوادگی مرگ ناگهانی زیر ۴۰ سال، تنگی نفس جدید یا سوفل، اندیکاسیون ارجاع ۲۴ ساعته است.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "NICE-CG109.s3",
         "ESC-2018-SYNCOPE.s1",
@@ -772,40 +2549,68 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
-    },
-    {
-      "id": "P2-AMBULATORY-ECG",
-      "kind": "action",
-      "title": "پایش سرپایی ریتم",
-      "text": "اگر حملات با تپش ناگهانی شروع می‌شوند، هوشیاری واقعاً قطع شده یا ECG یافته‌ی مشکوک دارد ← پایش سرپایی ریتم متناسب با فراوانی حملات (فعلاً هولتر ۲۴ تا ۴۸ ساعته).",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: احتمال آریتمی پس از ارزیابی اولیه باقی است (تپش مقدم، هوشیاری نامشخص یا سابقه‌ی خطر) و ECG کوتاه آریتمی متناوب را رد نمی‌کند؛ نوع پایش با فراوانی حملات تطبیق داده می‌شود.",
-      "evidence": [
-        "NICE-CG109.s4",
-        "ESC-2018-SYNCOPE.s3"
-      ],
-      "observations": [
-        "H1"
-      ],
-      "rule_id": "P2-AMBULATORY-ECG",
-      "status": "conditional_branch",
-      "review": {
-        "clinician": "pending",
-        "model_flags": []
-      },
-      "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s3",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Rec 1.1.4.2 (refer within 24 hours)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (high-risk features at initial evaluation)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2023-SYNCOPE.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Further testing",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-SLEEP",
       "kind": "action",
       "title": "ارزیابی تخصصی خواب",
       "text": "اگر خروپف بلند، قطع تنفس دیده‌شده یا بیداری با خفگی وجود دارد ← ارزیابی تخصصی خواب و PSG/تست خانگی.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: بیداری با خفگی/نفس‌نفس یا خروپف و قطع تنفس گزارش شده است.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "AASM-2017-OSA.s1",
         "AASM-2017-OSA.s2",
-        "CRASKE-2005.s3"
+        "CRASKE-2005.s3",
+        "TERZAGHI-2014-NFLE.s1"
       ],
       "observations": [
         "H1"
@@ -817,19 +2622,83 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AASM-2017-OSA.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+          "source_locator": "Good practice statement; Recommendation 1",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2017-OSA.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+          "source_locator": "Recommendations 2-3",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "CRASKE-2005.s3",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "TERZAGHI-2014-NFLE.s1",
+          "source_type": "case_report",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173094/",
+          "source_locator": "Video-PSG Analysis (Baseline and CPAP Treatment); Discussion",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-NEURO",
       "kind": "action",
       "title": "ارجاع سریع مغز و اعصاب",
       "text": "اگر گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی یا دژاوو گزارش شد ← ارجاع سریع مغز و اعصاب (ظرف ۲ هفته).",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: یافته‌های پیشنهادکننده‌ی تشنج (گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی، دژاوو یا سابقه‌ی صرع) وجود دارد.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "NICE-CG109.s6",
         "NICE-NG217.s1",
         "NICE-NG217.s2",
-        "NICE-NG217.s3"
+        "NICE-NG217.s3",
+        "NICE-NG217.s4"
       ],
       "observations": [
         "H1"
@@ -841,14 +2710,91 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s6",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendation 1.2.2.1 (features suggesting epileptic seizure)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-NG217.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
+          "source_locator": "Rec 1.1.1 (referral after a first seizure)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-NG217.s2",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
+          "source_locator": "Rec 1.1.6 (information after a first seizure)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-NG217.s3",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
+          "source_locator": "Rationale (EEG and imaging)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-NG217.s4",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
+          "source_locator": "Recommendations 1.2.6 to 1.2.9 (EEG)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-NIGHTMARE",
       "kind": "action",
       "title": "بررسی کابوس و تروما",
       "text": "اگر بیداری‌ها به‌دنبال کابوس به‌یادمانده است ← بررسی تروما/PTSD و درمان کابوس.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: بیداری به‌دنبال کابوسِ به‌یادمانده، تابلوی کابوس است نه پانیک شبانه.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "CRASKE-2005.s2",
         "AASM-2018-NIGHTMARE.s1",
@@ -864,14 +2810,63 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "CRASKE-2005.s2",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2018-NIGHTMARE.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852917/",
+          "source_locator": "Abstract (introduction)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AASM-2018-NIGHTMARE.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29852917/",
+          "source_locator": "Abstract (position statements)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-SUBSTANCE",
       "kind": "action",
       "title": "اصلاح عامل دارویی/مواد",
       "text": "اگر مصرف کافئین زیاد، محرک‌ها، یا مصرف/ترک اخیر الکل یا آرام‌بخش یا داروی تازه وجود دارد ← اصلاح آن پیش از برچسب پانیک.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: مواد و داروها می‌توانند علائم مشابه پانیک ایجاد کنند؛ انتساب علت باید جداگانه بررسی شود.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -887,14 +2882,63 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis, comorbidity and screening",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-PALPITATIONS.s2",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+          "source_locator": "Things you can do",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-THYROID",
       "kind": "action",
       "title": "آزمایش هدفمند تیروئید",
       "text": "اگر سابقه یا علائم پرکاری تیروئید (کاهش وزن، عدم تحمل گرما، لرزش) وجود دارد ← TSH.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: پرکاری تیروئید از تقلیدکننده‌های شناخته‌شده‌ی پانیک است و معیار تشخیص، رد علت طبی را لازم دارد.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -910,14 +2954,63 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis (DSM-5-TR criteria table)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Diagnosis, comorbidity and screening",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "MERCK-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder",
+          "source_locator": "Diagnosis",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-ORTHOSTATIC",
       "kind": "action",
       "title": "مدیریت علت وضعیتی/موقعیتی",
       "text": "اگر علائم با برخاستن از تخت یا ادرار شبانه شروع می‌شوند ← مدیریت افت فشار وضعیتی/سنکوپ موقعیتی.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: علائم با برخاستن یا ادرار شبانه شروع شده‌اند که به سنکوپ موقعیتی/افت فشار وضعیتی اشاره دارد.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "NICE-CG109.s7",
         "ESC-2018-SYNCOPE.s2",
@@ -933,14 +3026,63 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s7",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Section 1.1 (situational syncope; postural hypotension)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "ESC-2018-SYNCOPE.s2",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+          "source_locator": "Table 5 (low-risk features)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2023-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Abstract; initial evaluation",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-BPPV",
       "kind": "action",
       "title": "بررسی BPPV",
       "text": "اگر سرگیجه چرخشی و با غلت زدن است ← دیکس-هالپایک و مانور Epley.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: سرگیجه‌ی چرخشی با تغییر وضعیت سر (غلت زدن در تخت) گزارش شده است.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "AAO-2017-BPPV.s1"
       ],
@@ -954,21 +3096,39 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAO-2017-BPPV.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28248609/",
+          "source_locator": "Key action statements 1-4",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "P2-PANIC",
       "kind": "action",
-      "title": "مسیر پانیک (پس از ارزیابی طبی طبیعی)",
-      "text": "اگر ارزیابی طبی و ECG طبیعی بود و حملات معیار پانیک را داشتند ← آموزش، CBT و پیگیری در سطح اول.",
-      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: الگوی حمله با پانیک شبانه سازگار است؛ مدیریت مبتنی بر آموزش، مراقبت در سطح اول و درمان‌های اثربخش است و بنزودیازپین توصیه نمی‌شود.",
+      "title": "ارزیابی علت الگوی پانیک",
+      "text": "پس از تکمیل معیارهای علامتی، علت جسمانی، دارویی و روان‌پزشکی در ارزیابی حضوری بررسی شود.",
+      "rationale": "این اقدام به تأیید شرط ذکرشده در شرح حال، معاینه یا بررسی بعدی بستگی دارد.",
       "evidence": [
         "NICE-CG113.s1",
-        "NICE-CG113.s3",
-        "NICE-CG113.s4",
-        "NICE-CG113.s5",
-        "CRASKE-2005.s4",
-        "AAFP-2022-ANXIETY.s4"
+        "DSM5TR-PANIC.s1",
+        "DSM5TR-PANIC.s2"
       ],
       "observations": [
         "H1"
@@ -980,30 +3140,56 @@
         "model_flags": []
       },
       "step": 2,
-      "conditions_met": []
-    },
-    {
-      "id": "P3-FOLLOWUP",
-      "kind": "action",
-      "title": "پیگیری",
-      "text": "ویزیت پیگیری ظرف ۱ تا ۲ هفته با دفترچه‌ی حملات (ساعت، مدت، علائم، نبض یا ثبت ساعت هوشمند، کافئین/الکل روز قبل)؛ ارزیابی مجدد معیارهای اختلال پانیک پس از یک ماه؛ در صورت شروع SSRI، بازبینی ظرف ۲ هفته.",
-      "rationale": "اختلال پانیک فقط پس از یک ماه نگرانی پایدار قابل تشخیص است و ثبت حملات به تصمیم درباره‌ی پایش ریتم یا ارزیابی خواب کمک می‌کند.",
-      "evidence": [
-        "DSM5TR-PANIC.s2",
-        "NICE-CG113.s6",
-        "NHS-PALPITATIONS.s2"
-      ],
-      "observations": [
-        "H1"
-      ],
-      "rule_id": "P3-FOLLOWUP",
-      "status": "recommended",
-      "review": {
-        "clinician": "pending",
-        "model_flags": []
-      },
-      "step": 3,
-      "conditions_met": []
+      "conditions_met": [],
+      "action_status": "conditional",
+      "indication_clues": [],
+      "prerequisites": [],
+      "deadline_hours": null,
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG113.s1",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Rec 1.3.6 (panic attack presenting to A&E/other settings)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "DSM5TR-PANIC.s1",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic attack specifier)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "DSM5TR-PANIC.s2",
+          "source_type": "textbook",
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+          "source_locator": "Evaluation (DSM-5-TR panic disorder)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "A-EMERGENCY",
@@ -1024,7 +3210,52 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NHS-CONFUSION.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/confusion/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-FAINT.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/fainting/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-PALPITATIONS.s1",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+          "source_locator": "Immediate action required",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "A-DURING",
@@ -1044,7 +3275,38 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NHS-FAINT.s2",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/fainting/",
+          "source_locator": "How to stop fainting",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NHS-PALPITATIONS.s2",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+          "source_locator": "Things you can do",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "A-DIARY",
@@ -1063,7 +3325,24 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NHS-PALPITATIONS.s2",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+          "source_locator": "Things you can do",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "A-CAFFEINE",
@@ -1082,7 +3361,24 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NHS-PALPITATIONS.s2",
+          "source_type": "patient_information",
+          "source_url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+          "source_locator": "Things you can do",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "A-SEDATIVE",
@@ -1102,7 +3398,38 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG113.s5",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Recs 1.3.20–1.3.21 (pharmacological interventions)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s4",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Abstract; treatment",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "X-NEUROIMAGING",
@@ -1121,7 +3448,25 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+          "source_locator": "Abstract",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
       "id": "X-EEG",
@@ -1141,7 +3486,39 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s5",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "NICE-NG217.s3",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
+          "source_locator": "Rationale (EEG and imaging)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
       "id": "X-TILT",
@@ -1160,13 +3537,31 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG109.s5",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "source_locator": "Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
-      "id": "X-ECHO-CAROTID",
+      "id": "X-ECHO",
       "kind": "not_recommended",
       "title": null,
-      "text": "اکوکاردیوگرافی یا داپلر کاروتید روتین بدون یافته‌ی قلبی",
+      "text": "اکوکاردیوگرافی روتین بدون شک به بیماری ساختاری",
       "rationale": "تصویربرداری قلب فقط برای بیماران پرخطر یا با شک به بیماری ساختاری مفید است.",
       "evidence": [
         "AAFP-2023-SYNCOPE.s3"
@@ -1174,18 +3569,73 @@
       "observations": [
         "H1"
       ],
-      "rule_id": "X-ECHO-CAROTID",
+      "rule_id": "X-ECHO",
       "status": "not_recommended_now",
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-SYNCOPE.s3",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Further testing",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
+    },
+    {
+      "id": "X-CAROTID",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "داپلر کاروتید روتین برای بررسی غش",
+      "rationale": "در فقدان یافته‌های کانونی که اندیکاسیون مستقل ایجاد می‌کنند، بررسی روتین کاروتید برای سنکوپ اندیکاسیون ندارد.",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s4"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-CAROTID",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-SYNCOPE.s4",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+          "source_locator": "Clinical recommendations and Table 5 (carotid ultrasonography)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
       "id": "X-SLEEP-STUDY",
       "kind": "not_recommended",
       "title": null,
-      "text": "مطالعه‌ی خواب بدون علائم اختلال تنفسی خواب",
+      "text": "مطالعهٔ خواب روتین در غیاب سرنخ یا اندیکاسیون مشخص اختلال خواب",
       "rationale": "تست خواب همراه با ارزیابی جامع خواب و بر اساس علائم انجام می‌شود.",
       "evidence": [
         "AASM-2017-OSA.s1"
@@ -1198,7 +3648,25 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AASM-2017-OSA.s1",
+          "source_type": "guideline",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+          "source_locator": "Good practice statement; Recommendation 1",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
       "id": "X-BENZO",
@@ -1218,7 +3686,39 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "NICE-CG113.s5",
+          "source_type": "guideline",
+          "source_url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
+          "source_locator": "Recs 1.3.20–1.3.21 (pharmacological interventions)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "AAFP-2022-ANXIETY.s4",
+          "source_type": "review",
+          "source_url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+          "source_locator": "Abstract; treatment",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ],
+      "action_status": "not_routinely_indicated"
     },
     {
       "id": "LAB-potassium_abnormal",
@@ -1227,7 +3727,8 @@
       "text": "پتاسیم غیرطبیعی (خطر آریتمی/QT) (K 2.0)",
       "rationale": "آستانه‌ی عمومی بزرگسالان؛ با محدوده‌ی آزمایشگاه محلی تطبیق داده شود.",
       "evidence": [
-        "AAFP-2023-K.s1"
+        "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1"
       ],
       "observations": [
         "L:panel"
@@ -1237,7 +3738,38 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-K.s1",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/36689973/",
+          "source_locator": "Abstract; severe features of hypokalemia",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "UKKA-2026-K.s1",
+          "source_type": "guideline",
+          "source_url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf",
+          "source_locator": "Guidelines 4.1 and 4.2 (Indication for assessment in hospital)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     },
     {
       "id": "LAB-potassium_critical",
@@ -1246,7 +3778,8 @@
       "text": "اختلال شدید پتاسیم (K 2.0 mmol/L)",
       "rationale": "آستانه‌ی عمومی بزرگسالان؛ با محدوده‌ی آزمایشگاه محلی تطبیق داده شود.",
       "evidence": [
-        "AAFP-2023-K.s1"
+        "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1"
       ],
       "observations": [
         "L:panel"
@@ -1256,7 +3789,38 @@
       "review": {
         "clinician": "pending",
         "model_flags": []
-      }
+      },
+      "rule_version": "kb-c5d022a2b588",
+      "evidence_cards": [
+        {
+          "ref": "AAFP-2023-K.s1",
+          "source_type": "review",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/36689973/",
+          "source_locator": "Abstract; severe features of hypokalemia",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        },
+        {
+          "ref": "UKKA-2026-K.s1",
+          "source_type": "guideline",
+          "source_url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf",
+          "source_locator": "Guidelines 4.1 and 4.2 (Indication for assessment in hospital)",
+          "target_population": null,
+          "applicability": "pending_review",
+          "recommendation_strength": null,
+          "evidence_certainty": null,
+          "clinical_review_status": "pending",
+          "reviewed_by": null,
+          "review_date": null,
+          "local_policy": false
+        }
+      ]
     }
   ],
   "derived_facts": {},
@@ -1312,7 +3876,10 @@
           "decision_value": 0.0894,
           "utility": 0.4087,
           "lookahead_value": null,
-          "planning_horizon": 1
+          "planning_horizon": 1,
+          "independent_answer_cost": 1,
+          "simulated_safety_change": 0.0,
+          "simulated_action_change": 0.0
         }
       ],
       "selection_rule": "targeted_clinical_history",
@@ -1342,28 +3909,32 @@
       "raw_text": null,
       "interpretation": null,
       "top_after": [
-        [
-          "npa",
-          0.4347208410285551
-        ],
-        [
-          "sleep_breathing",
-          0.11365250745844581
-        ],
-        [
-          "nightmare_ptsd",
-          0.08950134962352609
-        ]
+        "npa",
+        "sleep_breathing",
+        "nightmare_ptsd"
       ]
     },
     {
       "seq": 4,
       "event": "safety_check",
       "level": "soon",
+      "urgency": "routine_followup",
       "rule": "DISP-SOON",
+      "conditions_met": [],
       "evidence": [
         "AAFP-2022-ANXIETY.s2",
         "NICE-CG113.s1"
+      ],
+      "matched_rules": [
+        {
+          "rule_id": "DISP-SOON",
+          "urgency": "routine_followup",
+          "conditions_met": [],
+          "evidence": [
+            "AAFP-2022-ANXIETY.s2",
+            "NICE-CG113.s1"
+          ]
+        }
       ]
     },
     {
@@ -1378,29 +3949,74 @@
         "potassium_critical"
       ],
       "top_after": [
-        [
-          "npa",
-          0.4347208410285551
-        ],
-        [
-          "sleep_breathing",
-          0.11365250745844581
-        ],
-        [
-          "nightmare_ptsd",
-          0.08950134962352609
-        ]
+        "npa",
+        "sleep_breathing",
+        "nightmare_ptsd"
       ]
     },
     {
       "seq": 6,
       "event": "safety_check",
       "level": "emergency",
+      "urgency": "emergency_now",
       "rule": "DISP-LAB-CRITICAL",
+      "conditions_met": [
+        "lab.potassium_critical"
+      ],
       "evidence": [
         "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1",
         "NHS-NA.s1",
         "YUN-HYPERNA-2023.s1"
+      ],
+      "matched_rules": [
+        {
+          "rule_id": "DISP-LAB-CRITICAL",
+          "urgency": "emergency_now",
+          "conditions_met": [
+            "lab.potassium_critical"
+          ],
+          "evidence": [
+            "AAFP-2023-K.s1",
+            "UKKA-2026-K.s1",
+            "NHS-NA.s1",
+            "YUN-HYPERNA-2023.s1"
+          ]
+        },
+        {
+          "rule_id": "DISP-LAB-UNSCREENED",
+          "urgency": "prompt_in_person",
+          "conditions_met": [
+            "lab_route_selected"
+          ],
+          "evidence": [
+            "NICE-CG109.s8",
+            "NICE-CG109.s1",
+            "NICE-CG113.s1"
+          ]
+        },
+        {
+          "rule_id": "DISP-LAB-ABNORMAL",
+          "urgency": "prompt_in_person",
+          "conditions_met": [
+            "lab.potassium_abnormal"
+          ],
+          "evidence": [
+            "AAFP-2023-K.s1",
+            "UKKA-2026-K.s1",
+            "NHS-NA.s1",
+            "YUN-HYPERNA-2023.s1"
+          ]
+        },
+        {
+          "rule_id": "DISP-SOON",
+          "urgency": "routine_followup",
+          "conditions_met": [],
+          "evidence": [
+            "AAFP-2022-ANXIETY.s2",
+            "NICE-CG113.s1"
+          ]
+        }
       ]
     },
     {
@@ -1555,14 +4171,15 @@
       "claim_id": "DXS-PANIC-DISORDER",
       "rule_id": "dsm5tr-panic-disorder",
       "evidence": [
-        "DSM5TR-PANIC.s2"
+        "DSM5TR-PANIC.s2",
+        "MERCK-PANIC.s1"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
     },
     {
       "claim_id": "DX-npa",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "CRASKE-2005.s1",
         "CRASKE-2005.s2",
@@ -1578,7 +4195,7 @@
     },
     {
       "claim_id": "DX-sleep_breathing",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "CRASKE-2005.s2",
         "AASM-2017-OSA.s1",
@@ -1593,7 +4210,7 @@
     },
     {
       "claim_id": "DX-nightmare_ptsd",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "CRASKE-2005.s2",
         "AASM-2018-NIGHTMARE.s1",
@@ -1608,7 +4225,7 @@
     },
     {
       "claim_id": "DX-substance",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "NICE-CG113.s2",
@@ -1619,7 +4236,7 @@
     },
     {
       "claim_id": "DX-arrhythmia",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "ESC-2018-SYNCOPE.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -1634,7 +4251,7 @@
     },
     {
       "claim_id": "DX-reflex_orthostatic",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "NICE-CG109.s7",
         "ESC-2018-SYNCOPE.s2",
@@ -1649,7 +4266,7 @@
     },
     {
       "claim_id": "DX-vestibular",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "AAO-2017-BPPV.s1",
         "NICE-CG109.s1",
@@ -1663,7 +4280,7 @@
     },
     {
       "claim_id": "DX-thyrotoxicosis",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -1678,7 +4295,7 @@
     },
     {
       "claim_id": "DX-anemia",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "AAFP-2023-SYNCOPE.s2"
       ],
@@ -1687,7 +4304,7 @@
     },
     {
       "claim_id": "DX-hypoglycemia",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "ADA-2026-HYPO.s1",
         "ADA-2026-HYPO.s2",
@@ -1702,7 +4319,7 @@
     },
     {
       "claim_id": "DX-seizure",
-      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "rule_id": "bayes-rank:kb-c5d022a2b588",
       "evidence": [
         "TINUPER-2016-SHE.s1",
         "NICE-CG109.s6",
@@ -1720,6 +4337,7 @@
       "rule_id": "DISP-LAB-CRITICAL",
       "evidence": [
         "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1",
         "NHS-NA.s1",
         "YUN-HYPERNA-2023.s1"
       ],
@@ -1753,7 +4371,9 @@
       "rule_id": "P1-GLUCOSE",
       "evidence": [
         "ADA-2026-HYPO.s1",
-        "ADA-2026-HYPO.s2"
+        "ADA-2026-HYPO.s2",
+        "NICE-CG109.s9",
+        "ENDO-2009-HYPO.s1"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1770,22 +4390,13 @@
       "clinical_appropriateness": "pending"
     },
     {
-      "claim_id": "P2-AMBULATORY-ECG",
-      "rule_id": "P2-AMBULATORY-ECG",
-      "evidence": [
-        "NICE-CG109.s4",
-        "ESC-2018-SYNCOPE.s3"
-      ],
-      "semantic_support": "pending",
-      "clinical_appropriateness": "pending"
-    },
-    {
       "claim_id": "P2-SLEEP",
       "rule_id": "P2-SLEEP",
       "evidence": [
         "AASM-2017-OSA.s1",
         "AASM-2017-OSA.s2",
-        "CRASKE-2005.s3"
+        "CRASKE-2005.s3",
+        "TERZAGHI-2014-NFLE.s1"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1797,7 +4408,8 @@
         "NICE-CG109.s6",
         "NICE-NG217.s1",
         "NICE-NG217.s2",
-        "NICE-NG217.s3"
+        "NICE-NG217.s3",
+        "NICE-NG217.s4"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1860,22 +4472,8 @@
       "rule_id": "P2-PANIC",
       "evidence": [
         "NICE-CG113.s1",
-        "NICE-CG113.s3",
-        "NICE-CG113.s4",
-        "NICE-CG113.s5",
-        "CRASKE-2005.s4",
-        "AAFP-2022-ANXIETY.s4"
-      ],
-      "semantic_support": "pending",
-      "clinical_appropriateness": "pending"
-    },
-    {
-      "claim_id": "P3-FOLLOWUP",
-      "rule_id": "P3-FOLLOWUP",
-      "evidence": [
-        "DSM5TR-PANIC.s2",
-        "NICE-CG113.s6",
-        "NHS-PALPITATIONS.s2"
+        "DSM5TR-PANIC.s1",
+        "DSM5TR-PANIC.s2"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1958,10 +4556,19 @@
       "clinical_appropriateness": "pending"
     },
     {
-      "claim_id": "X-ECHO-CAROTID",
-      "rule_id": "X-ECHO-CAROTID",
+      "claim_id": "X-ECHO",
+      "rule_id": "X-ECHO",
       "evidence": [
         "AAFP-2023-SYNCOPE.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-CAROTID",
+      "rule_id": "X-CAROTID",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s4"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1989,7 +4596,8 @@
       "claim_id": "LAB-potassium_abnormal",
       "rule_id": "lab-thresholds",
       "evidence": [
-        "AAFP-2023-K.s1"
+        "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -1998,7 +4606,8 @@
       "claim_id": "LAB-potassium_critical",
       "rule_id": "lab-thresholds",
       "evidence": [
-        "AAFP-2023-K.s1"
+        "AAFP-2023-K.s1",
+        "UKKA-2026-K.s1"
       ],
       "semantic_support": "pending",
       "clinical_appropriateness": "pending"
@@ -2068,8 +4677,8 @@
       "statements": {
         "s1": {
           "ref": "AAFP-2023-K.s1",
-          "locator": "Abstract; urgent treatment criteria; hyperkalemia threshold also supported by AAFP 2026 Potassium Disorders (PMID 42606516)",
-          "text": "Severe hypokalemia at or below 2.5 mmol/L requires urgent treatment; severe hyperkalemia at or above 6.5 mmol/L warrants urgent inpatient evaluation.",
+          "locator": "Abstract; severe features of hypokalemia",
+          "text": "Hypokalemia at or below 2.5 mmol/L, ECG abnormalities or neuromuscular symptoms call for urgent treatment.",
           "verification": "abstract"
         }
       }
@@ -2099,6 +4708,12 @@
           "ref": "AAFP-2023-SYNCOPE.s3",
           "locator": "Further testing",
           "text": "Prolonged ECG monitoring, stress testing and echocardiography are for patients at higher risk of cardiac syncope; testing otherwise has limited utility.",
+          "verification": "page"
+        },
+        "s4": {
+          "ref": "AAFP-2023-SYNCOPE.s4",
+          "locator": "Clinical recommendations and Table 5 (carotid ultrasonography)",
+          "text": "Carotid ultrasonography is not part of routine syncope evaluation in the absence of focal neurologic findings.",
           "verification": "page"
         }
       }
@@ -2215,12 +4830,6 @@
           "locator": "Abstract",
           "text": "Assessment focuses on ruling out other explanations, using interview and, where needed, polysomnography or ambulatory sleep recording.",
           "verification": "abstract"
-        },
-        "s4": {
-          "ref": "CRASKE-2005.s4",
-          "locator": "Abstract",
-          "text": "CBT targeting misappraisal of bodily sensations, hyperventilation and conditioned responses to internal cues is supported for nocturnal panic; controlled drug trials specific to nocturnal panic are lacking.",
-          "verification": "abstract"
         }
       }
     },
@@ -2247,6 +4856,23 @@
         }
       }
     },
+    "ENDO-2009-HYPO": {
+      "title": "Evaluation and Management of Adult Hypoglycemic Disorders",
+      "publisher": "Endocrine Society",
+      "year": 2009,
+      "kind": "guideline",
+      "url": "https://doi.org/10.1210/jc.2008-1410",
+      "pmid": null,
+      "doi": "10.1210/jc.2008-1410",
+      "statements": {
+        "s1": {
+          "ref": "ENDO-2009-HYPO.s1",
+          "locator": "Recommendations 1.1 and 2.1 (Whipple's triad and testing during symptoms)",
+          "text": "Establish Whipple's triad before the specific workup for a hypoglycemic disorder. Glucose measured during a suspected episode can help document whether the triad is present.",
+          "verification": "page"
+        }
+      }
+    },
     "ESC-2018-SYNCOPE": {
       "title": "2018 ESC Guidelines for the diagnosis and management of syncope",
       "publisher": "European Society of Cardiology (Eur Heart J 2018;39:1883-1948)",
@@ -2266,12 +4892,6 @@
           "ref": "ESC-2018-SYNCOPE.s2",
           "locator": "Table 5 (low-risk features)",
           "text": "Low-risk features include a typical reflex prodrome (light-headedness, warmth, sweating, nausea), triggers such as micturition, and symptoms on standing from lying or sitting.",
-          "verification": "secondary"
-        },
-        "s3": {
-          "ref": "ESC-2018-SYNCOPE.s3",
-          "locator": "Section 4 (ECG and ECG monitoring)",
-          "text": "Prolonged ECG monitoring (external or implantable) is indicated for recurrent unexplained events with clinical or ECG features suggesting arrhythmic syncope.",
           "verification": "secondary"
         }
       }
@@ -2322,8 +4942,8 @@
         "s1": {
           "ref": "NHS-FAINT.s1",
           "locator": "Immediate action required",
-          "text": "Call emergency services if someone faints and does not wake within a couple of minutes, or has chest pain, palpitations, breathlessness, a seizure, injury, or problems speaking, seeing or moving.",
-          "verification": "secondary"
+          "text": "Seek emergency help if someone who has fainted cannot be woken within one minute, has not recovered fully, has difficulty speaking or moving, has chest pain or palpitations, is not breathing, is seriously injured, has seizure-like jerking, or fainted during exercise or while lying down.",
+          "verification": "page"
         },
         "s2": {
           "ref": "NHS-FAINT.s2",
@@ -2390,7 +5010,7 @@
         },
         "s2": {
           "ref": "NICE-CG109.s2",
-          "locator": "Section 1.1.2 (12-lead ECG)",
+          "locator": "Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)",
           "text": "Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.",
           "verification": "page"
         },
@@ -2400,21 +5020,15 @@
           "text": "Refer for specialist cardiovascular assessment within 24 hours anyone with TLoC plus an ECG abnormality, heart failure, TLoC during exertion, family history of sudden cardiac death under 40 or an inherited cardiac condition, new or unexplained breathlessness, or a heart murmur.",
           "verification": "page"
         },
-        "s4": {
-          "ref": "NICE-CG109.s4",
-          "locator": "Section 1.3.2 (ambulatory ECG)",
-          "text": "Match ambulatory ECG to event frequency: Holter (up to 48 h) if several times a week, external event recorder if every 1-2 weeks, implantable recorder if less than once every 2 weeks.",
-          "verification": "page"
-        },
         "s5": {
           "ref": "NICE-CG109.s5",
-          "locator": "Section 1.3 (do-not recommendations)",
+          "locator": "Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)",
           "text": "Do not routinely use EEG to investigate TLoC; do not offer a tilt test before ambulatory ECG.",
           "verification": "page"
         },
         "s6": {
           "ref": "NICE-CG109.s6",
-          "locator": "Section 1.1 (features suggesting epileptic seizure)",
+          "locator": "Recommendation 1.2.2.1 (features suggesting epileptic seizure)",
           "text": "Bitten tongue, head-turning to one side, unusual posturing, prolonged limb jerking, confusion after the event, prodromal deja vu/jamais vu, or unremembered witnessed abnormal behaviour suggest an epileptic seizure and warrant referral to an epilepsy specialist.",
           "verification": "page"
         },
@@ -2429,6 +5043,12 @@
           "locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
           "text": "Document recovery and confusion after the event. Incomplete recovery requires assessment of urgency. When loss of consciousness remains uncertain, manage it as suspected transient loss of consciousness.",
           "verification": "page"
+        },
+        "s9": {
+          "ref": "NICE-CG109.s9",
+          "locator": "Recommendation 1.1.2.4 (targeted tests in the initial assessment)",
+          "text": "Investigate suspected contributors to transient loss of consciousness with targeted tests, including blood glucose for suspected diabetic hypoglycemia and hemoglobin for suspected anemia or bleeding.",
+          "verification": "page"
         }
       }
     },
@@ -2437,44 +5057,26 @@
       "publisher": "NICE (UK) clinical guideline CG113",
       "year": 2011,
       "kind": "guideline",
-      "url": "https://www.nice.org.uk/guidance/cg113",
+      "url": "https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder",
       "pmid": null,
       "doi": null,
       "statements": {
         "s1": {
           "ref": "NICE-CG113.s1",
-          "locator": "Rec 1.4.6 (panic attack presenting to A&E/other settings)",
+          "locator": "Rec 1.3.6 (panic attack presenting to A&E/other settings)",
           "text": "A person presenting with a panic attack should be asked about current treatment, undergo only the minimum investigations needed to exclude acute physical problems, not usually be admitted, be referred to primary care and be given written information about panic attacks.",
           "verification": "page"
         },
         "s2": {
           "ref": "NICE-CG113.s2",
-          "locator": "Rec 1.4.2 (diagnostic process)",
+          "locator": "Rec 1.3.2 (diagnostic process)",
           "text": "The diagnostic process should elicit relevant information such as personal history and any self-medication.",
-          "verification": "page"
-        },
-        "s3": {
-          "ref": "NICE-CG113.s3",
-          "locator": "Rec 1.4.16",
-          "text": "CBT in the optimal range (7-14 hours in total) should be offered for panic disorder.",
-          "verification": "page"
-        },
-        "s4": {
-          "ref": "NICE-CG113.s4",
-          "locator": "Rec 1.4.26",
-          "text": "Unless otherwise indicated, an SSRI licensed for panic disorder should be offered when medication is chosen.",
           "verification": "page"
         },
         "s5": {
           "ref": "NICE-CG113.s5",
-          "locator": "Rec 1.4.21; general principles",
+          "locator": "Recs 1.3.20–1.3.21 (pharmacological interventions)",
           "text": "Benzodiazepines should not be prescribed for panic disorder; sedating antihistamines or antipsychotics should not be prescribed either.",
-          "verification": "page"
-        },
-        "s6": {
-          "ref": "NICE-CG113.s6",
-          "locator": "Rec 1.4.42",
-          "text": "After starting medication, review efficacy and side effects within 2 weeks and again at 4, 6 and 12 weeks.",
           "verification": "page"
         }
       }
@@ -2484,7 +5086,7 @@
       "publisher": "NICE (UK) guideline NG217",
       "year": 2022,
       "kind": "guideline",
-      "url": "https://www.nice.org.uk/guidance/ng217/chapter/diagnosis-and-assessment-of-epilepsy",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy",
       "pmid": null,
       "doi": null,
       "statements": {
@@ -2505,6 +5107,29 @@
           "locator": "Rationale (EEG and imaging)",
           "text": "Routine interictal EEG has low sensitivity; witness reports and video footage increase the accuracy of an expert diagnosis.",
           "verification": "page"
+        },
+        "s4": {
+          "ref": "NICE-NG217.s4",
+          "locator": "Recommendations 1.2.6 to 1.2.9 (EEG)",
+          "text": "Do not use normal EEG to exclude epilepsy. If EEG is requested after a first seizure, aim for testing ideally within 72 hours.",
+          "verification": "page"
+        }
+      }
+    },
+    "TERZAGHI-2014-NFLE": {
+      "title": "Choking in the Night Due to NFLE Seizures in a Patient with Comorbid OSA",
+      "publisher": "Journal of Clinical Sleep Medicine",
+      "year": 2014,
+      "kind": "case_report",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173094/",
+      "pmid": "25317097",
+      "doi": "10.5664/jcsm.4122",
+      "statements": {
+        "s1": {
+          "ref": "TERZAGHI-2014-NFLE.s1",
+          "locator": "Video-PSG Analysis (Baseline and CPAP Treatment); Discussion",
+          "text": "In this case, stereotyped choking arousals persisted despite control of respiratory events on CPAP. Video-polysomnography helped distinguish sleep-related seizures from coexisting obstructive sleep apnea.",
+          "verification": "page"
         }
       }
     },
@@ -2522,6 +5147,23 @@
           "locator": "Abstract",
           "text": "Sleep-related hypermotor (nocturnal frontal lobe) epilepsy is uncommon and difficult to distinguish from parasomnias and psychogenic events; misdiagnosis has substantial consequences.",
           "verification": "abstract"
+        }
+      }
+    },
+    "UKKA-2026-K": {
+      "title": "Management of Hyperkalaemia in Adults",
+      "publisher": "UK Kidney Association",
+      "year": 2026,
+      "kind": "guideline",
+      "url": "https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "UKKA-2026-K.s1",
+          "locator": "Guidelines 4.1 and 4.2 (Indication for assessment in hospital)",
+          "text": "Severe hyperkalemia detected in the community (serum potassium at least 6.5 mmol/L) calls for urgent hospital assessment. Acute illness may warrant hospital assessment at lower levels, particularly with acute kidney injury.",
+          "verification": "page"
         }
       }
     },
@@ -2623,10 +5265,6 @@
         "verdict": "unverified"
       },
       {
-        "claim_id": "P2-AMBULATORY-ECG",
-        "verdict": "unverified"
-      },
-      {
         "claim_id": "P2-SLEEP",
         "verdict": "unverified"
       },
@@ -2656,10 +5294,6 @@
       },
       {
         "claim_id": "P2-PANIC",
-        "verdict": "unverified"
-      },
-      {
-        "claim_id": "P3-FOLLOWUP",
         "verdict": "unverified"
       },
       {
@@ -2695,7 +5329,11 @@
         "verdict": "unverified"
       },
       {
-        "claim_id": "X-ECHO-CAROTID",
+        "claim_id": "X-ECHO",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-CAROTID",
         "verdict": "unverified"
       },
       {
@@ -2716,7 +5354,7 @@
       }
     ],
     "counts": {
-      "unverified": 42
+      "unverified": 41
     },
     "original_sources_verified": false
   },
@@ -2729,8 +5367,13 @@
     "calls": [],
     "status": "not_run"
   },
+  "clinical_release": {
+    "status": "pending_independent_review",
+    "approved": false
+  },
+  "clinical_fingerprint": "98d7cf4a5bcec555e52f440d9c5c46bd2a3648a8f3a3f595d665e75bc9cde8a4",
   "integrity": {
-    "sha256": "7940ebb46f79ba55600eb600b7548391a06ad16b02c88a650f0fbdbe7ff153cb",
+    "sha256": "8148dc4de44d8934c478d82e349c3553b7eb3c6e8088974cf61dfda0a8dd16a6",
     "references_verified": true,
     "semantic_support_verified": false,
     "clinical_validation": false

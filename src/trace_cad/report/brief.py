@@ -7,7 +7,7 @@ from ..engine.kb import KnowledgeBase
 
 HISTORY_EN = (
     "On three nights in the past week, the patient woke from sleep feeling close to passing out, "
-    "confused and afraid something bad would happen. Actual loss of consciousness and time to recovery are unknown."
+    "confused and afraid something bad would happen. Actual loss of consciousness, episode onset, duration and recovery remain unclear."
 )
 
 # Each paragraph is a case-specific application of the listed source statements.
@@ -26,8 +26,8 @@ BRIEF = (
     ),
     (
         "What the symptoms could mean",
-        "Waking with intense fear can happen during a nocturnal panic attack. The history does not yet establish an attack "
-        "or panic disorder. Whether you stayed responsive and whether confusion persisted after the episode "
+        "The history leaves panic, sleep-related and medical causes possible. Faintness is one of the 13 listed panic-attack symptoms. "
+        "The episode pattern and the duration of worry warrant further assessment. Whether you stayed responsive and whether confusion persisted after the episode "
         "help distinguish panic from a blackout or seizure.",
         ("CRASKE-2005.s1", "DSM5TR-PANIC.s1", "DSM5TR-PANIC.s2", "NICE-CG109.s6"),
     ),

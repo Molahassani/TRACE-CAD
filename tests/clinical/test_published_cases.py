@@ -42,7 +42,7 @@ CASES = [
             "cardiac_risk": {"risk": ["structural"]},
             "panic_features": {"onset": "unknown", "symptoms": ["paresthesia"]},
         },
-        "P2-CARDIO-URGENT",
+        "P1-ECG",
     ),
     # https://pmc.ncbi.nlm.nih.gov/articles/PMC2603537/  Reassessment after later witnessed convulsive spells.
     (
@@ -77,9 +77,11 @@ def test_published_history(case, source_answers, action):
     if case == "rem_osa":
         assert claims["DXS-PANIC-ATTACK"]["status"] == "insufficient_information"
         assert claims["P2-SLEEP"]["status"] == "conditional_branch"
-    if action == "P2-CARDIO-URGENT":
-        assert "A:cardiac_risk" in claims[action]["observations"]
-        assert "NICE-CG109.s3" in claims[action]["evidence"]
+    if case == "suspected_nocturnal_panic":
+        disposition = next(c for c in claims.values() if c["kind"] == "disposition")
+        assert report["urgency"] == "prompt_in_person"
+        assert "A:cardiac_risk" in disposition["observations"]
+        assert claims["P2-CARDIO-URGENT"]["action_status"] == "conditional"
     if action == "P2-SLEEP":
         assert "A:awakening" in claims[action]["observations"]
         assert "AASM-2017-OSA.s1" in claims[action]["evidence"]

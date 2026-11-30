@@ -2,13 +2,13 @@ import math
 
 import pytest
 
+from trace_cad.crawler.fulltext import retrieve
+from trace_cad.crawler.http import HttpClient
 from trace_cad.engine.answers import AnswerError, interpret
 from trace_cad.engine.bayes import answer_factors, prior
 from trace_cad.engine.labs import LabResults
 from trace_cad.engine.session import Session
 from trace_cad.report.builder import build_report, checksum
-from trace_cad.crawler.fulltext import retrieve
-from trace_cad.crawler.http import HttpClient
 
 
 def test_no_nightmare_not_positive(kb):
@@ -84,6 +84,7 @@ def test_partial_checklist_status_and_sensitivity():
     s.next_question()
     s.submit("cardiac_risk", {"risk": ["family_scd"]})
     from trace_cad.engine.answers import unknown_answer
+
     while (q := s.next_question()) is not None:
         s.submit(q, unknown_answer(s.kb.question(q)))
     r = build_report(s)

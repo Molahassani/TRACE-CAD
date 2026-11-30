@@ -3,6 +3,7 @@
 Store pointers and short excerpts for human review, not entire articles in
 exports. The HTTP cache is local; respect the article's individual licence.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -27,7 +28,9 @@ def retrieve(http: HttpClient, pmcid: str) -> dict:
     if body is None:
         raise FetchError("No article body")
     license_node = root.find(".//license")
-    license_text = " ".join(" ".join(license_node.itertext()).split())[:600] if license_node is not None else "not reported"
+    license_text = (
+        " ".join(" ".join(license_node.itertext()).split())[:600] if license_node is not None else "not reported"
+    )
     paragraphs = []
     for sec in body.iter("sec"):
         title = sec.find("title")
@@ -37,7 +40,16 @@ def retrieve(http: HttpClient, pmcid: str) -> dict:
             if value:
                 paragraphs.append({"section": section, "paragraph": index, "text": value})
     if not paragraphs:
-        paragraphs = [{"section": "Body", "paragraph": i, "text": " ".join(" ".join(node.itertext()).split())} for i, node in enumerate(body.findall("p"), 1)]
-    return {"pmcid": pmcid, "url": url, "sha256": hashlib.sha256(raw).hexdigest(),
-            "retrieved_at": datetime.now(UTC).isoformat(), "license": license_text,
-            "paragraphs": paragraphs[:1000], "status": "pending_human_review"}
+        paragraphs = [
+            {"section": "Body", "paragraph": i, "text": " ".join(" ".join(node.itertext()).split())}
+            for i, node in enumerate(body.findall("p"), 1)
+        ]
+    return {
+        "pmcid": pmcid,
+        "url": url,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "retrieved_at": datetime.now(UTC).isoformat(),
+        "license": license_text,
+        "paragraphs": paragraphs[:1000],
+        "status": "pending_human_review",
+    }

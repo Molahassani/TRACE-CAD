@@ -2,6 +2,7 @@
 
 CSS = """
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
 <style>
 :root {
   --tc-ink: #14273c;
@@ -19,6 +20,7 @@ CSS = """
 code, pre, [data-testid="stJson"], .ltr { direction: ltr; text-align: left; unicode-bidi: isolate; }
 .tc-brand { color: var(--tc-ink); font: 800 1.05rem system-ui, sans-serif; letter-spacing: .12em; text-align: right; }
 .tc-brand span { color: var(--tc-accent); }
+.tc-brand, .tc-vignette[lang="en"], .tc-source-note { font-family: Inter, system-ui, sans-serif; }
 
 .tc-hero {
   position: relative;

@@ -5,6 +5,22 @@ from __future__ import annotations
 import html
 
 LEVEL_FA = {"emergency": "اورژانسی", "prompt": "زودهنگام", "soon": "غیر اورژانسی"}
+URGENCY_FA = {
+    "emergency_now": "اورژانس فوری",
+    "emergency_same_day": "ارزیابی اورژانسی امروز",
+    "urgent_specialist": "ارجاع تخصصی فوری",
+    "prompt_in_person": "ارزیابی حضوری زودهنگام",
+    "routine_followup": "پیگیری برنامه‌ریزی‌شده",
+}
+ACTION_FA = {
+    "required_now": "لازم در این مرحله",
+    "conditional": "مشروط",
+    "pending_assessment": "در انتظار ارزیابی",
+    "not_routinely_indicated": "بدون اندیکاسیون روتین",
+    "contraindicated": "دارای منع مصرف",
+    "completed": "انجام‌شده",
+}
+CRITERIA_FA = {"MET": "احراز شده", "NOT_MET": "برقرار نیست", "INDETERMINATE": "نامشخص", "CONFLICTING": "متناقض"}
 STEP_FA = {1: "گام ۱ — ارزیابی اولیه", 2: "گام ۲ — شاخه‌های تصمیم", 3: "گام ۳ — پیگیری"}
 _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
@@ -22,7 +38,13 @@ def _observation_text(row: dict) -> str:
         labels = [label for values in row["answer_labels_fa"].values() for label in values]
         return row["question_fa"] + " — " + "، ".join(labels)
     if row["type"] == "labs":
+        if "measurements" in row:
+            return ", ".join(f"{m['test_id']} = {m['value']} {m['unit'] or ''}" for m in row["measurements"])
         return ", ".join(f"{key} = {value}" for key, value in row["values"].items())
+    if row["type"] == "episode":
+        return f"رویداد {row['episode_id']} · نشانه‌های ثبت‌شده " + ", ".join(
+            f"{k}={v}" for k, v in row["symptoms"].items()
+        )
     return row.get("quote") or row["text"]
 
 
@@ -35,6 +57,19 @@ def _refs(report: dict, claim: dict) -> list[tuple[str, str, str]]:
             st = next(s for s in source["statements"].values() if s["ref"] == ref)
             out.append((ref, f"{source['title']} — {st['locator']}", source["url"]))
     return out
+
+
+def _action_label(claim: dict) -> str:
+    label = ACTION_FA.get(
+        claim.get("action_status"), "مشروط" if claim["status"] == "conditional_branch" else "لازم در این مرحله"
+    )
+    if hours := claim.get("deadline_hours"):
+        label += (
+            f" · ظرف {fa_digits(hours // 24)} روز"
+            if hours > 48 and hours % 24 == 0
+            else f" · ظرف {fa_digits(hours)} ساعت"
+        )
+    return label
 
 
 def to_markdown(report: dict) -> str:
@@ -50,16 +85,16 @@ def to_markdown(report: dict) -> str:
         f"- وضعیت پاسخ مدل: `{report.get('model_execution', {}).get('status', 'unknown')}`",
         f"- سؤال‌های پرسیده‌شده: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))} · پنل آزمایش: "
         f"{'بله' if report['lab_panel_requested'] else 'خیر'}",
-        f"- فوریت: **{LEVEL_FA[report['disposition']]}**",
+        f"- فوریت: **{URGENCY_FA.get(report.get('urgency'), LEVEL_FA[report['disposition']])}**",
         "",
         "## جمع‌بندی تشخیصی",
     ]
     for claim in _by_kind(report, "diagnostic_statement"):
         lines.append(f"- **{claim['title']}:** {claim['text']}  `[{', '.join(claim['evidence'])}]`")
-    lines += ["", "## تشخیص‌های افتراقی", "", "| رتبه | تشخیص | وزن تخمینی | وضعیت |", "|---|---|---|---|"]
+    lines += ["", "## تشخیص‌های افتراقی", "", "| ترتیب بررسی | تشخیص | وضعیت |", "|---|---|---|"]
     for claim in _by_kind(report, "differential"):
-        state = "در فهرست" if claim["status"] == "listed" else "وزن بسیار کم"
-        lines.append(f"| {fa_digits(claim['rank'])} | {claim['text']} | {claim['tier_fa']} | {state} |")
+        state = "سرنخ ثبت شده" if claim.get("compatibility") == "supporting_clues" else "در دست بررسی"
+        lines.append(f"| {fa_digits(claim['rank'])} | {claim['text']} | {state} |")
     lines += ["", "## فوریت"]
     for claim in _by_kind(report, "disposition"):
         lines.append(f"**{claim['text']}** — {claim['rationale']}  `[{', '.join(claim['evidence'])}]`")
@@ -73,8 +108,9 @@ def to_markdown(report: dict) -> str:
             continue
         lines += ["", f"### {STEP_FA[step]}"]
         for claim in rows:
-            mark = "✅" if claim["status"] == "recommended" else "↳"
-            lines.append(f"- {mark} **{claim['title']}:** {claim['text']}  `[{', '.join(claim['evidence'])}]`")
+            lines.append(
+                f"- **{claim['title']}** · {_action_label(claim)}. {claim['text']}  `[{', '.join(claim['evidence'])}]`"
+            )
     lines += ["", "## توصیه به بیمار"]
     lines += [f"- {c['text']}  `[{', '.join(c['evidence'])}]`" for c in _by_kind(report, "patient_advice")]
     lines += ["", "## عمداً توصیه نشد (اقدام غیرضروری در این مرحله)"]
@@ -140,7 +176,7 @@ def to_html(report: dict) -> str:
         "<h1>TRACE-CAD — گزارش قابل ردیابی</h1>",
         f"<small>{e(report['model'].get('model') or 'offline')} · {e(report.get('model_execution', {}).get('status', 'unknown'))}</small>",
         f"<p>{e(report['case'].get('history_fa', ''))}</p><blockquote dir='auto'>{e(report['case']['vignette'])}</blockquote>",
-        f"<p><span class='badge {level}'>فوریت: {LEVEL_FA[level]}</span> "
+        f"<p><span class='badge {level}'>فوریت: {URGENCY_FA.get(report.get('urgency'), LEVEL_FA[level])}</span> "
         f"<span class='badge'>سؤال: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))}</span></p>",
         "<h2>جمع‌بندی تشخیصی</h2>",
     ]
@@ -148,9 +184,10 @@ def to_html(report: dict) -> str:
         out.insert(-1, f"<div class='card {level}'><b>{e(c['text'])}</b><br>{e(c['rationale'])}<br>{refs(c)}</div>")
     for c in _by_kind(report, "diagnostic_statement"):
         out.append(f"<div class='card'><b>{e(c['title'])}:</b> {e(c['text'])}<br><small>{refs(c)}</small></div>")
-    out.append("<h2>تشخیص‌های افتراقی</h2><table><tr><th>رتبه</th><th>تشخیص</th><th>وزن تخمینی</th></tr>")
+    out.append("<h2>تشخیص‌های افتراقی</h2><table><tr><th>ترتیب بررسی</th><th>تشخیص</th><th>وضعیت</th></tr>")
     for c in _by_kind(report, "differential"):
-        out.append(f"<tr><td>{fa_digits(c['rank'])}</td><td>{e(c['text'])}</td><td>{e(c['tier_fa'])}</td></tr>")
+        status = "سرنخ ثبت شده" if c.get("compatibility") == "supporting_clues" else "در دست بررسی"
+        out.append(f"<tr><td>{fa_digits(c['rank'])}</td><td>{e(c['text'])}</td><td>{status}</td></tr>")
     out.append("</table><h2>قدم‌های بعدی</h2>")
     for step in (1, 2, 3):
         rows = sorted(
@@ -162,7 +199,7 @@ def to_html(report: dict) -> str:
         for c in rows:
             cls = "rec" if c["status"] == "recommended" else "cond"
             out.append(
-                f"<div class='card {cls}'><b>{e(c['title'])}</b><br>{e(c['text'])}<br><small>{refs(c)}</small></div>"
+                f"<div class='card {cls}'><b>{e(c['title'])}</b> · {e(_action_label(c))}<br>{e(c['text'])}<br><small>{refs(c)}</small></div>"
             )
     out.append("<h2>توصیه به بیمار</h2><ul>")
     out += [f"<li>{e(c['text'])} <small>{refs(c)}</small></li>" for c in _by_kind(report, "patient_advice")]

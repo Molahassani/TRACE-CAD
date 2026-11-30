@@ -54,7 +54,8 @@ def test_ui_full_interview_and_report():
             break
         qid = state.pending
         question = state.kb.question(qid)
-        for part in question.parts:
+        offset = len(at.session_state[f"draft:{qid}"]) if f"draft:{qid}" in at.session_state else 0
+        for part in question.parts[offset : offset + 1]:
             if part.age_field:
                 at.number_input(key=f"age:{qid}").set_value(30)
             elif part.kind == "single":

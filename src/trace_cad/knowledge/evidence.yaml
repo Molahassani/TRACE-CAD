@@ -40,8 +40,9 @@
         vital signs, cardiovascular and neurological examination and a 12-lead
         ECG.
     - id: s2
-      locator: "Section 1.1.2 (12-lead ECG)"
+      locator: "Recommendations 1.1.2.2 and 1.1.2.3 (12-lead ECG and red flags)"
       verification: page
+      target_population: People aged 16 or over with suspected transient loss of consciousness
       text: >-
         Treat these ECG findings as red flags: conduction abnormality (bundle
         branch block, any heart block), long or short QT, ST/T abnormalities,
@@ -56,20 +57,20 @@
         family history of sudden cardiac death under 40 or an inherited cardiac
         condition, new or unexplained breathlessness, or a heart murmur.
     - id: s4
-      locator: "Section 1.3.2 (ambulatory ECG)"
+      locator: "Recommendation 1.3.2.4 (ambulatory ECG and episode frequency)"
       verification: page
       text: >-
         Match ambulatory ECG to event frequency: Holter (up to 48 h) if
         several times a week, external event recorder if every 1-2 weeks,
         implantable recorder if less than once every 2 weeks.
     - id: s5
-      locator: "Section 1.3 (do-not recommendations)"
+      locator: "Recommendations 1.2.2.1 and 1.3.2.5 (EEG and tilt testing)"
       verification: page
       text: >-
         Do not routinely use EEG to investigate TLoC; do not offer a tilt test
         before ambulatory ECG.
     - id: s6
-      locator: "Section 1.1 (features suggesting epileptic seizure)"
+      locator: "Recommendation 1.2.2.1 (features suggesting epileptic seizure)"
       verification: page
       text: >-
         Bitten tongue, head-turning to one side, unusual posturing, prolonged
@@ -92,6 +93,11 @@
         Document recovery and confusion after the event. Incomplete recovery
         requires assessment of urgency. When loss of consciousness remains
         uncertain, manage it as suspected transient loss of consciousness.
+
+    - id: s9
+      locator: Recommendation 1.1.2.4 (targeted tests in the initial assessment)
+      verification: page
+      text: Investigate suspected contributors to transient loss of consciousness with targeted tests, including blood glucose for suspected diabetic hypoglycemia and hemoglobin for suspected anemia or bleeding.
 
 - id: ESC-2018-SYNCOPE
   title: "2018 ESC Guidelines for the diagnosis and management of syncope"
@@ -126,6 +132,11 @@
         recurrent unexplained events with clinical or ECG features suggesting
         arrhythmic syncope.
 
+    - id: s4
+      locator: Section 4.2.4.1 (in-hospital ECG monitoring)
+      verification: secondary
+      text: High-risk patients whose presentation suggests arrhythmic syncope may need immediate in-hospital rhythm monitoring.
+
 - id: AAFP-2023-SYNCOPE
   title: "Syncope: Evaluation and Differential Diagnosis"
   publisher: American Family Physician 2023;108(5):454-463
@@ -155,6 +166,11 @@
         Prolonged ECG monitoring, stress testing and echocardiography are for
         patients at higher risk of cardiac syncope; testing otherwise has
         limited utility.
+
+    - id: s4
+      locator: Clinical recommendations and Table 5 (carotid ultrasonography)
+      verification: page
+      text: Carotid ultrasonography is not part of routine syncope evaluation in the absence of focal neurologic findings.
 
 - id: AAFP-2017-SYNCOPE
   title: "Syncope: Evaluation and Differential Diagnosis"
@@ -353,6 +369,13 @@
         uncomplicated adults with signs of moderate-severe OSA, is used to
         diagnose OSA.
 
+    - id: s3
+      locator: Recommendations 3 and 4 (negative HSAT and populations requiring PSG)
+      verification: page
+      target_population: Adults with suspected obstructive sleep apnea after clinical sleep evaluation
+      recommendation_strength: strong
+      text: Use polysomnography after a negative, inconclusive or inadequate home study when OSA is suspected. Prefer polysomnography initially in affected comorbid populations such as significant cardiorespiratory disease.
+
 - id: TERZAGHI-2014-NFLE
   title: Choking in the Night Due to NFLE Seizures in a Patient with Comorbid OSA
   publisher: Journal of Clinical Sleep Medicine
@@ -419,6 +442,23 @@
         Routine interictal EEG has low sensitivity; witness reports and video
         footage increase the accuracy of an expert diagnosis.
 
+    - id: s4
+      locator: Recommendations 1.2.6 to 1.2.9 (EEG)
+      verification: page
+      text: Do not use normal EEG to exclude epilepsy. If EEG is requested after a first seizure, aim for testing ideally within 72 hours.
+
+- id: NICE-NG217-EMERGENCY
+  title: Treating status epilepticus, repeated or cluster seizures, and prolonged seizures
+  publisher: NICE
+  year: 2022
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures
+  statements:
+    - id: s1
+      locator: Recommendations 7.1.1 and 7.3.1 (emergency treatment and prolonged seizures)
+      verification: page
+      text: Provide emergency treatment for prolonged convulsive seizures, including convulsive status epilepticus lasting at least five minutes.
+
 - id: TINUPER-2016-SHE
   title: "Definition and diagnostic criteria of sleep-related hypermotor epilepsy"
   publisher: "Tinuper P et al. Neurology 2016;86(19):1834-1842"
@@ -459,6 +499,59 @@
         Hypoglycaemia causes adrenergic symptoms such as shakiness, sweating,
         palpitations and anxiety, and neuroglycopenic symptoms up to loss of
         consciousness.
+
+- id: ENDO-2009-HYPO
+  title: Evaluation and Management of Adult Hypoglycemic Disorders
+  publisher: Endocrine Society
+  year: 2009
+  kind: guideline
+  doi: 10.1210/jc.2008-1410
+  url: https://doi.org/10.1210/jc.2008-1410
+  statements:
+    - id: s1
+      locator: Recommendations 1.1 and 2.1 (Whipple's triad and testing during symptoms)
+      verification: page
+      text: Establish Whipple's triad before the specific workup for a hypoglycemic disorder. Glucose measured during a suspected episode can help document whether the triad is present.
+
+- id: NICE-NG225
+  title: Self-harm, assessment, management and preventing recurrence
+  publisher: NICE
+  year: 2022
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/ng225/chapter/Recommendations
+  statements:
+    - id: s1
+      locator: Recommendations 1.7.2 and 1.7.12 to 1.7.13 (immediate safety and assessment)
+      verification: page
+      text: Assess immediate physical and psychological safety and urgent healthcare needs at presentation following self-harm. Arrange timely psychosocial assessment alongside medical care.
+
+- id: NICE-CG100
+  title: Alcohol-use disorders, physical complications
+  publisher: NICE
+  year: 2010
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/cg100/chapter/Recommendations
+  statements:
+    - id: s1
+      locator: Recommendation 1.1.1.1 (hospital admission)
+      verification: page
+      text: Offer hospital admission for medically assisted withdrawal to people with acute alcohol withdrawal and current or high risk of withdrawal seizures or delirium tremens.
+    - id: s2
+      locator: Recommendation 1.1.3 (pharmacotherapy for acute withdrawal)
+      verification: page
+      text: Benzodiazepines are a clinician-directed option for acute alcohol withdrawal based on monitoring and the clinical setting.
+
+- id: FDA-SERTRALINE
+  title: Sertraline hydrochloride prescribing information
+  publisher: DailyMed
+  year: 2026
+  kind: product_label
+  url: https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=61835f25-bfe4-49ac-9dbf-3d6387866e78
+  statements:
+    - id: s1
+      locator: Sections 2.3, 4, 5, 7 and 8 (prescribing safety)
+      verification: page
+      text: Assess history of bipolar disorder, mania or hypomania before starting treatment. Review contraindications, interactions, suicide risk, special populations and monitoring needs.
 
 - id: AAO-2017-BPPV
   title: "Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update)"
@@ -557,6 +650,33 @@
       locator: Severity classification and management
       verification: page
       text: Sodium below 125 mmol/L requires urgent investigation according to symptoms; severe neurological symptoms constitute an emergency.
+
+- id: KDIGO-2024-CKD
+  title: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease
+  publisher: KDIGO
+  year: 2024
+  kind: guideline
+  url: https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf
+  statements:
+    - id: s1
+      locator: Practice Points 1.1.1.2 and 1.1.3.1 to 1.1.3.2
+      verification: page
+      text: Confirm incident abnormalities in eGFR in clinical context. One result does not establish chronicity and may reflect acute kidney injury or disease.
+
+- id: ACG-2017-LIVER
+  title: Evaluation of Abnormal Liver Chemistries
+  publisher: American College of Gastroenterology
+  year: 2017
+  kind: guideline
+  doi: 10.1038/ajg.2016.517
+  url: https://gi.org/guideline/evaluation-of-abnormal-liver-chemistries/
+  statements:
+    - id: s1
+      locator: Recommendation 1 (confirmation of abnormal liver chemistries)
+      verification: page
+      recommendation_strength: strong
+      evidence_certainty: very low
+      text: Confirm abnormal liver chemistry before pursuing its cause, using a repeat measurement or a clarifying test when appropriate.
 
 - id: WHO-HB-2024
   title: Guideline on haemoglobin cutoffs to define anaemia

@@ -36,7 +36,11 @@ def _inline(node, defs):
         if "$ref" in node:
             name = node["$ref"].rsplit("/", 1)[-1]
             return _inline(copy.deepcopy(defs[name]), defs)
-        return {k: _inline(v, defs) for k, v in node.items() if k not in UNSUPPORTED}
+        return {
+            k: {name: _inline(schema, defs) for name, schema in v.items()} if k == "properties" else _inline(v, defs)
+            for k, v in node.items()
+            if k not in UNSUPPORTED
+        }
     if isinstance(node, list):
         return [_inline(v, defs) for v in node]
     return node

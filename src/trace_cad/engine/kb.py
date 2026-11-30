@@ -28,6 +28,9 @@ class Statement(Frozen):
     id: str
     locator: str
     verification: Literal["page", "abstract", "secondary"]
+    target_population: str | None = None
+    recommendation_strength: str | None = None
+    evidence_certainty: str | None = None
     text: str
 
 
@@ -37,7 +40,7 @@ class Source(Frozen):
     publisher: str
     year: int
     updated: int | None = None
-    kind: Literal["guideline", "review", "consensus", "textbook", "patient_information", "case_report"]
+    kind: Literal["guideline", "review", "consensus", "textbook", "patient_information", "case_report", "product_label"]
     url: str
     pmid: str | None = None
     doi: str | None = None
@@ -146,6 +149,9 @@ class Disposition(Frozen):
     when: Condition
     rationale_fa: str
     evidence: tuple[str, ...]
+    urgency: Literal["emergency_now", "emergency_same_day", "urgent_specialist", "prompt_in_person", "routine_followup"]
+    max_hours: int | None = Field(default=None, ge=0)
+    local_policy: bool = False
 
 
 class PlanRule(Frozen):
@@ -157,6 +163,8 @@ class PlanRule(Frozen):
     evidence: tuple[str, ...]
     when: Condition
     branch_fa: str | None = None
+    prerequisites: tuple[str, ...] = ()
+    deadline_hours: int | None = Field(default=None, gt=0)
 
 
 class AdviceRule(Frozen):
@@ -172,6 +180,7 @@ class AvoidRule(Frozen):
     rationale_fa: str
     evidence: tuple[str, ...]
     unless: Condition = Condition()
+    when: Condition = Condition()
 
 
 class LabPanel(Frozen):

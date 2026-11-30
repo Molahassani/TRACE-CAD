@@ -1,8 +1,7 @@
 # Question bank for the fixed vignette. At most five are asked.
 #
-# A question is ONE clinical question as a physician would ask it; the answer
-# may have more than one part (e.g. "how old are you and do you take any
-# medicines?"). Each part is one of:
+# Each independently answered part consumes one slot in the patient workflow.
+# Cards may group related parts for storage and the historical benchmark.
 #   single     - one option; likelihood[h][option] = P(option | h), rows sum to 1
 #   multi      - checklist; likelihood[item][h] = P(item present | h)
 #                (items are treated as conditionally independent)
@@ -27,7 +26,7 @@
   parts:
     - id: state
       kind: single
-      skip_update: [ongoing_confusion, delayed_recovery]
+      skip_update: [ongoing_confusion, delayed_recovery, lost_delayed_recovery]
       options:
         - id: lost
           label_fa: واقعاً بیهوش شدم یا شاهدی دید که پاسخ نمی‌دادم
@@ -41,6 +40,8 @@
         - id: delayed_recovery
           label_fa: پس از پایان حمله مدتی گیج ماندم، ولی اکنون به حالت عادی برگشته‌ام
           keywords: [بعد از حمله گیج ماندم, confused afterwards]
+        - id: lost_delayed_recovery
+          label_fa: بیهوش شدم و بعد از به هوش آمدن مدتی گیج ماندم، اکنون بهترم
         - id: ongoing_confusion
           label_fa: هنوز گیجم یا هوشیاری‌ام به حالت عادی برنگشته است
           keywords: [هنوز گیجم, هنوز گیج هستم, still confused, still disoriented]
@@ -69,6 +70,7 @@
   parts:
     - id: trigger
       kind: single
+      skip_update: [positional]
       options:
         - id: nightmare
           label_fa: با کابوس یا خواب ترسناکی که یادم هست
@@ -80,28 +82,33 @@
           label_fa: بی‌دلیل و ناگهانی، بدون خواب دیدن
           keywords: [بی‌دلیل, بی دلیل, بیدلیل, ناگهانی, یهو, یکهو, یک‌دفعه, یکدفعه, بدون خواب, خواب ندیدم, کابوس نبود, suddenly, out of nowhere, no dream]
         - id: positional
-          label_fa: با غلت زدن یا بلند شدن از تخت (مثلاً برای دستشویی)
-          keywords: [غلت, چرخیدم, بلند شدم, دستشویی, ادرار, پا شدم, ایستادم, rolled over, got up, urinate, toilet]
+          label_fa: با تغییر وضعیت، نوع حرکت معلوم نیست
+        - id: standing
+          label_fa: با برخاستن از تخت یا ادرار کردن
+          keywords: [بلند شدم, دستشویی, ادرار, پا شدم, ایستادم, got up, urinate, toilet]
+        - id: rolling
+          label_fa: با غلت زدن در تخت یا چرخاندن سر
+          keywords: [غلت, چرخیدم, چرخش سر, rolled over, turned my head]
         - id: unknown
           label_fa: نمی‌دانم
           keywords: [نمی‌دانم, نمیدونم, یادم نیست, don't know]
       likelihood:
-        npa:                {nightmare: 0.07, choking: 0.15, sudden: 0.65, positional: 0.03, unknown: 0.10}
-        arrhythmia:         {nightmare: 0.05, choking: 0.10, sudden: 0.55, positional: 0.10, unknown: 0.20}
-        reflex_orthostatic: {nightmare: 0.03, choking: 0.05, sudden: 0.12, positional: 0.65, unknown: 0.15}
-        sleep_breathing:    {nightmare: 0.05, choking: 0.75, sudden: 0.08, positional: 0.02, unknown: 0.10}
-        seizure:            {nightmare: 0.07, choking: 0.10, sudden: 0.50, positional: 0.03, unknown: 0.30}
-        nightmare_ptsd:     {nightmare: 0.80, choking: 0.03, sudden: 0.07, positional: 0.02, unknown: 0.08}
-        substance:          {nightmare: 0.12, choking: 0.08, sudden: 0.55, positional: 0.10, unknown: 0.15}
-        hypoglycemia:       {nightmare: 0.30, choking: 0.05, sudden: 0.45, positional: 0.05, unknown: 0.15}
-        thyrotoxicosis:     {nightmare: 0.07, choking: 0.10, sudden: 0.55, positional: 0.08, unknown: 0.20}
-        vestibular:         {nightmare: 0.02, choking: 0.02, sudden: 0.08, positional: 0.80, unknown: 0.08}
-        anemia:             {nightmare: 0.05, choking: 0.05, sudden: 0.40, positional: 0.30, unknown: 0.20}
+        npa:                {nightmare: 0.07, choking: 0.15, sudden: 0.65, standing: 0.015, rolling: 0.015, unknown: 0.10}
+        arrhythmia:         {nightmare: 0.05, choking: 0.10, sudden: 0.55, standing: 0.050, rolling: 0.050, unknown: 0.20}
+        reflex_orthostatic: {nightmare: 0.03, choking: 0.05, sudden: 0.12, standing: 0.325, rolling: 0.325, unknown: 0.15}
+        sleep_breathing:    {nightmare: 0.05, choking: 0.75, sudden: 0.08, standing: 0.010, rolling: 0.010, unknown: 0.10}
+        seizure:            {nightmare: 0.07, choking: 0.10, sudden: 0.50, standing: 0.015, rolling: 0.015, unknown: 0.30}
+        nightmare_ptsd:     {nightmare: 0.80, choking: 0.03, sudden: 0.07, standing: 0.010, rolling: 0.010, unknown: 0.08}
+        substance:          {nightmare: 0.12, choking: 0.08, sudden: 0.55, standing: 0.050, rolling: 0.050, unknown: 0.15}
+        hypoglycemia:       {nightmare: 0.30, choking: 0.05, sudden: 0.45, standing: 0.025, rolling: 0.025, unknown: 0.15}
+        thyrotoxicosis:     {nightmare: 0.07, choking: 0.10, sudden: 0.55, standing: 0.040, rolling: 0.040, unknown: 0.20}
+        vestibular:         {nightmare: 0.02, choking: 0.02, sudden: 0.08, standing: 0.400, rolling: 0.400, unknown: 0.08}
+        anemia:             {nightmare: 0.05, choking: 0.05, sudden: 0.40, standing: 0.150, rolling: 0.150, unknown: 0.20}
 
 - id: panic_features
   short_fa: الگو و علائم حمله
   text_fa: >-
-    در حمله‌ای که احساس غش داشتید، آیا ترس به‌صورت موجی ناگهانی آمد که ظرف چند دقیقه به اوج رسید؟
+    یک حمله مشخص را در نظر بگیرید که در آن احساس غش داشتید. آیا موج ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید؟
     در همان حمله کدام‌یک از نشانه‌های فهرست‌شده همراه احساس غش بود؟
   rationale_fa: >-
     حمله‌ی پانیک طبق DSM-5-TR موجی ناگهانی است که ظرف چند دقیقه به اوج می‌رسد و
@@ -112,14 +119,18 @@
   parts:
     - id: onset
       kind: single
-      skip_update: [unknown]
+      skip_update: [unknown, late_peak, no_intense]
       options:
         - id: abrupt
-          label_fa: بله، ناگهانی و ظرف چند دقیقه به اوج رسید
+          label_fa: بله، ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید
           keywords: [ناگهانی, یهو, یکدفعه, چند دقیقه, سریع اوج, sudden, peaked]
         - id: gradual
-          label_fa: نه، کم‌کم شروع شد یا طولانی شد
+          label_fa: نه، شروع تدریجی بود
           keywords: [کم‌کم, کم کم, تدریجی, آرام آرام, طول کشید, gradual, slowly]
+        - id: late_peak
+          label_fa: شروع ناگهانی بود، ولی اوج پس از چند دقیقه بود
+        - id: no_intense
+          label_fa: موج ترس یا ناراحتی شدید نداشتم
         - id: unknown
           label_fa: یادم نیست
           keywords: [یادم نیست, نمی‌دانم, نمیدونم]
@@ -145,7 +156,7 @@
         - {id: trembling, label_fa: لرزش, keywords: [لرزش, لرزیدم, میلرزیدم, tremb, shak]}
         - {id: dyspnea, label_fa: احساس تنگی نفس, keywords: [تنگی نفس, نفسم بالا نمی‌آمد, نفس کم, short of breath, breathless]}
         - {id: choking_sx, label_fa: احساس خفگی, keywords: [خفگی, خفه, choking]}
-        - {id: chest_pain, label_fa: درد یا فشار قفسه سینه, keywords: [درد قفسه, درد سینه, فشار روی سینه, سینه‌ام درد, chest pain, chest tight]}
+        - {id: chest_pain, label_fa: درد یا فشار قفسه سینه, keywords: [درد قفسه سینه, درد قفسه, درد سینه, فشار روی سینه, سینه‌ام درد, chest pain, chest tight]}
         - {id: nausea, label_fa: تهوع یا ناراحتی شکم, keywords: [تهوع, حالت تهوع, دل‌پیچه, دل پیچه, nausea]}
         - {id: heat_chills, label_fa: گر گرفتن یا لرز, keywords: [گر گرفتن, گرگرفتگی, لرز, chills, hot flush]}
         - {id: paresthesia, label_fa: گزگز یا بی‌حسی, keywords: [گزگز, مورمور, بی‌حسی, بی حسی, tingling, numb]}

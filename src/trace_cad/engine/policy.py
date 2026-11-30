@@ -9,7 +9,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 from .bayes import binary_test_gain, outcomes, weighted_entropy, weights
+from .clinical import ClinicalContext
 from .kb import KnowledgeBase
+from .rules_eval import URGENCY_RANK, evaluate
 
 QUESTION_LIMIT = 5
 MANDATORY_FIRST = "awareness"
@@ -26,6 +28,9 @@ class Candidate:
     utility: float
     lookahead_value: float | None = None
     horizon: int = 1
+    cost: int = 1
+    safety_value: float = 0.0
+    action_value: float = 0.0
 
     def as_dict(self) -> dict:
         return {
@@ -35,6 +40,9 @@ class Candidate:
             "utility": self.utility,
             "lookahead_value": self.lookahead_value,
             "planning_horizon": self.horizon,
+            "independent_answer_cost": self.cost,
+            "simulated_safety_change": self.safety_value,
+            "simulated_action_change": self.action_value,
         }
 
 
@@ -70,7 +78,7 @@ def evaluate_question(
     value = max(0.0, baseline - value)
     gain = round(max(before - after, 0.0), 4)
     value = round(value, 4)
-    return Candidate(question_id, gain, value, round(gain + DECISION_WEIGHT * value, 4))
+    return Candidate(question_id, gain, value, round(gain + DECISION_WEIGHT * value, 4), cost=len(question.parts))
 
 
 def score(
@@ -121,18 +129,19 @@ def legal_candidates(
     return ranked[:top_k], "bounded_adaptive_lookahead"
 
 
-def focused_candidates(kb, dist, answers, remaining):
+def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | None = None):
     """Patient workflow. Each separately answered part consumes one question."""
     state = answers.get("awareness", {}).get("state", ())
     trigger = answers.get("awakening", {}).get("trigger", ())
     required = [
         ("awareness", True),
         ("cardiac_risk", True),
-        ("seizure_signs", state in (("unsure",), ("delayed_recovery",))),
+        ("seizure_signs", state in (("unsure",), ("delayed_recovery",), ("conflicting",))),
         ("awakening", True),
         ("panic_features", trigger == ("sudden",)),
-        ("background", trigger == ("choking",)),
-        ("dizziness_quality", trigger == ("positional",)),
+        ("duration", trigger == ("choking",)),
+        ("seizure_signs", trigger == ("choking",) and answers.get("duration", {}).get("length") == ("seconds",)),
+        ("dizziness_quality", trigger in (("positional",), ("standing",), ("rolling",))),
     ]
     for qid, relevant in required:
         if relevant and qid not in answers and len(kb.question(qid).parts) <= remaining:
@@ -142,7 +151,43 @@ def focused_candidates(kb, dist, answers, remaining):
         for c in score(kb, dist, set(answers), answers)
         if len(kb.question(c.question_id).parts) <= remaining and c.utility >= MIN_UTILITY
     ]
-    return feasible[:3], "remaining_question_budget"
+    if not feasible:
+        return [], "remaining_question_budget"
+    from .lookahead import plan
+
+    values = plan(kb, dict(dist), [c.question_id for c in feasible], remaining, atomic=True)
+    baseline = evaluate(kb, answers, dist, context=context)
+    scored = []
+    for candidate in feasible:
+        question = kb.question(candidate.question_id)
+        safety_value = action_value = 0.0
+        # Count-band predictions do not identify specific symptoms. Only exact
+        # single-part categorical outcomes contribute to the rule-change term.
+        if len(question.parts) == 1 and question.parts[0].kind == "single":
+            for answer, mass, after in outcomes(question, dist):
+                predicted = evaluate(kb, dict(answers) | {question.id: answer}, after, context=context)
+                safety_value += mass * abs(
+                    URGENCY_RANK[predicted.disposition.urgency] - URGENCY_RANK[baseline.disposition.urgency]
+                )
+                action_value += mass * len(predicted.active_plan ^ baseline.active_plan)
+        scored.append(
+            replace(
+                candidate,
+                lookahead_value=values[candidate.question_id],
+                horizon=min(remaining, 3),
+                safety_value=round(safety_value, 4),
+                action_value=round(action_value, 4),
+            )
+        )
+    ranked = sorted(
+        scored,
+        key=lambda c: (
+            -(c.lookahead_value + 0.5 * c.safety_value + 0.25 * c.action_value),
+            -c.utility / c.cost,
+            c.question_id,
+        ),
+    )
+    return ranked[:3], "budgeted_adaptive_lookahead"
 
 
 # ------------------------------------------------------------- strategy gate

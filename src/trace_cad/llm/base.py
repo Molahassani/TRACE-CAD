@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import time
@@ -24,9 +25,21 @@ class LLMError(RuntimeError):
     """The model could not produce a valid structured answer."""
 
 
+class ModelRefusal(LLMError):
+    pass
+
+
+class ModelTruncation(LLMError):
+    pass
+
+
+class ModelTimeout(LLMError):
+    pass
+
+
 class HTTPStatusError(LLMError):
     def __init__(self, status: int, body: str):
-        super().__init__(f"HTTP {status}: {body[:300]}")
+        super().__init__(f"HTTP {status}")
         self.status = status
         self.body = body
 
@@ -54,6 +67,11 @@ class CallRecord:
     latency_ms: int
     usage: dict = field(default_factory=dict)
     error: str | None = None
+    model_id: str = ""
+    schema_version: str = ""
+    output_mode: str | None = None
+    network_attempts: int = 0
+    retries: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -66,6 +84,9 @@ class Provider:
     max_network_retries: int = 3
     transport: Transport = http_post
     log: list[CallRecord] = field(default_factory=list)
+    _request_count: int = field(default=0, init=False, repr=False)
+    _retry_log: list[str] = field(default_factory=list, init=False, repr=False)
+    _output_mode: str | None = field(default=None, init=False, repr=False)
 
     def _complete(self, system: str, user: str, schema: dict, schema_name: str) -> tuple[dict, dict]:
         raise NotImplementedError
@@ -77,14 +98,20 @@ class Provider:
     def _post(self, url: str, payload: dict, headers: dict) -> dict:
         delay = 1.0
         for attempt in range(self.max_network_retries + 1):
+            self._request_count += 1
             try:
                 return self.transport(url, payload, headers, self.timeout)
             except HTTPStatusError as exc:
                 if exc.status not in RETRY_STATUS or attempt == self.max_network_retries:
                     raise
+                self._retry_log.append(f"http_{exc.status}")
             except (URLError, TimeoutError, ConnectionError) as exc:
+                timed_out = isinstance(getattr(exc, "reason", exc), TimeoutError)
                 if attempt == self.max_network_retries:
-                    raise LLMError(f"network error: {exc}") from None
+                    if timed_out:
+                        raise ModelTimeout("Model transport timed out") from None
+                    raise LLMError("Model transport unavailable") from None
+                self._retry_log.append("timeout" if timed_out else "network_error")
             time.sleep(delay + random.random() * 0.25)
             delay *= 2
         raise LLMError("unreachable")
@@ -96,28 +123,49 @@ class Provider:
         sent back and the model is asked to correct it.
         """
         schema = strict_schema(model_cls)
+        version = hashlib.sha256(json.dumps(schema, sort_keys=True).encode()).hexdigest()[:16]
         user = json.dumps(payload, ensure_ascii=False)
         started = time.perf_counter()
         usage: dict = {}
-        error = None
+        self._request_count = 0
+        self._retry_log = []
+        self._output_mode = None
+
+        def record(attempt, ok, error=None):
+            self.log.append(
+                CallRecord(
+                    role,
+                    attempt,
+                    ok,
+                    _ms(started),
+                    usage,
+                    error,
+                    self.model,
+                    version,
+                    self._output_mode,
+                    self._request_count,
+                    list(self._retry_log),
+                )
+            )
+
         for attempt in (1, 2):
             try:
                 raw, usage = self._complete(system, user, schema, model_cls.__name__)
-                result = model_cls.model_validate(raw)
-                self.log.append(CallRecord(role, attempt, True, _ms(started), usage))
+                result = model_cls.model_validate(raw, strict=True)
+                record(attempt, True)
                 return result
             except LLMError as exc:
-                self.log.append(CallRecord(role, attempt, False, _ms(started), error=type(exc).__name__))
+                record(attempt, False, f"http_{exc.status}" if isinstance(exc, HTTPStatusError) else type(exc).__name__)
                 raise
             except (ValidationError, ValueError, KeyError, TypeError) as exc:
-                error = f"{type(exc).__name__}: {str(exc)[:400]}"
+                error = type(exc).__name__
                 user = (
                     json.dumps(payload, ensure_ascii=False)
                     + "\n\nYour previous output was invalid: "
                     + error
                     + "\nReturn a corrected object that matches the schema exactly."
                 )
-        self.log.append(CallRecord(role, 2, False, _ms(started), usage, error))
+        record(2, False, error)
         raise LLMError(f"{role}: invalid structured output after repair ({error})")
 
 

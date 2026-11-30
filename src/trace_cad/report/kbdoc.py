@@ -25,6 +25,7 @@ PREFACE = """# منطق بالینی TRACE-CAD
 ## مسیرهای نمونه (همه‌ی پاسخ‌ها «نمی‌دانم» به‌جز سؤال اول)
 """
 
+
 def _cond(c: Condition) -> str:
     if c == Condition():
         return "همیشه"
@@ -69,12 +70,22 @@ def generate(kb: KnowledgeBase) -> str:
             out.append(f"- بخش `{part.id}` ({part.kind}): {opts}")
         out.append("")
     rules = kb.rules
-    out.append("## فوریت (اولین قاعده‌ی برقرار)\n\n| قاعده | سطح | شرط | منابع |\n|---|---|---|---|")
+    out.append(
+        "## فوریت\n\nهمهٔ قواعد مرتبط ثبت می‌شوند. بالاترین فوریت و کوتاه‌ترین مهلت اولویت دارند.\n\n| قاعده | سطح | مهلت به ساعت | مبنا | شرط | منابع |\n|---|---|---|---|---|---|"
+    )
     for d in rules.disposition:
-        out.append(f"| `{d.id}` | {d.label_fa} | {_cond(d.when)} | {_refs(d.evidence)} |")
-    out.append("\n## برنامه\n\n| قاعده | گام | عنوان | شرط فعال شدن | منابع |\n|---|---|---|---|---|")
+        deadline = d.max_hours if d.max_hours is not None else "—"
+        policy_type = "سیاست پرونده" if d.local_policy else "راهنما"
+        out.append(
+            f"| `{d.id}` | `{d.urgency}` · {d.label_fa} | {deadline} | {policy_type} | {_cond(d.when)} | {_refs(d.evidence)} |"
+        )
+    out.append(
+        "\n## برنامه\n\n| قاعده | گام | عنوان | مهلت مستقل به ساعت | شرط فعال شدن | منابع |\n|---|---|---|---|---|---|"
+    )
     for r in rules.plan:
-        out.append(f"| `{r.id}` | {r.step} | {r.title_fa} | {_cond(r.when)} | {_refs(r.evidence)} |")
+        out.append(
+            f"| `{r.id}` | {r.step} | {r.title_fa} | {r.deadline_hours or '—'} | {_cond(r.when)} | {_refs(r.evidence)} |"
+        )
     out.append("\n## اقدامات عمداً توصیه‌نشده\n\n| قاعده | اقدام | مگر | منابع |\n|---|---|---|---|")
     for r in rules.avoid:
         out.append(

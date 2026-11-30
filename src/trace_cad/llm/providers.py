@@ -20,11 +20,21 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
+from ipaddress import ip_address
+from urllib.parse import urlsplit
 
-from .base import HTTPStatusError, LLMError, Provider, extract_json
+from .base import HTTPStatusError, LLMError, ModelRefusal, ModelTruncation, Provider, extract_json
 
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 HAIKU_DEFAULT = "claude-haiku-4-5"
+
+
+def _budget(name: str) -> int:
+    raw = os.environ.get(name, "2048")
+    if not raw.isdecimal() or int(raw) < 1:
+        raise LLMError(f"{name} must be a positive integer")
+    return int(raw)
+
 
 GEMMA_PRESETS = {
     # served model names must match what the server reports at /v1/models
@@ -41,7 +51,7 @@ class Haiku(Provider):
     name: str = "anthropic"
     model: str = field(default_factory=lambda: os.environ.get("TRACE_HAIKU_MODEL", HAIKU_DEFAULT))
     api_key: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY", ""), repr=False)
-    max_tokens: int = 2048
+    max_tokens: int = field(default_factory=lambda: _budget("TRACE_HAIKU_MAX_TOKENS"))
 
     def __post_init__(self) -> None:
         if not self.api_key:
@@ -53,7 +63,6 @@ class Haiku(Provider):
         payload = {
             "model": self.model,
             "max_tokens": self.max_tokens,
-            "temperature": 0,
             "system": system,
             "messages": [{"role": "user", "content": user}],
             "tools": [
@@ -66,12 +75,19 @@ class Haiku(Provider):
             ],
             "tool_choice": {"type": "tool", "name": "submit"},
         }
+        if self.model in {"claude-haiku-4-5", "claude-haiku-4-5-latest"} or self.model.startswith("claude-haiku-4-5-"):
+            payload["temperature"] = 0
+        self._output_mode = "strict_tool"
         headers = {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"}
         result = self._post(ANTHROPIC_URL, payload, headers)
+        if result.get("stop_reason") == "refusal":
+            raise ModelRefusal("Claude refused the structured request")
+        if result.get("stop_reason") in {"max_tokens", "model_context_window_exceeded", "pause_turn"}:
+            raise ModelTruncation("Claude did not finish its structured reply")
         usage = result.get("usage", {})
-        for block in result.get("content", []):
-            if block.get("type") == "tool_use" and block.get("name") == "submit":
-                return block["input"], usage
+        blocks = [block for block in result.get("content", []) if block.get("type") == "tool_use"]
+        if len(blocks) == 1 and blocks[0].get("name") == "submit":
+            return blocks[0]["input"], usage
         raise ValueError(f"no tool_use block (stop_reason={result.get('stop_reason')})")
 
 
@@ -82,18 +98,37 @@ class Gemma(Provider):
     base_url: str = ""
     model: str = ""
     api_key: str = field(default_factory=lambda: os.environ.get("TRACE_GEMMA_API_KEY", ""), repr=False)
-    max_tokens: int = 2048
+    max_tokens: int = field(default_factory=lambda: _budget("TRACE_GEMMA_MAX_TOKENS"))
     # strategies tried in order until one works; the working one is remembered
-    modes: list[str] = field(default_factory=lambda: ["json_schema", "json_object", "prompt"])
+    modes: list[str] = field(default_factory=lambda: ["json_schema"])
 
     def __post_init__(self) -> None:
         if self.preset not in GEMMA_PRESETS:
             raise LLMError(f"unknown TRACE_GEMMA_PRESET {self.preset!r}")
         url, model = GEMMA_PRESETS[self.preset]
         self.base_url = (self.base_url or os.environ.get("TRACE_GEMMA_BASE_URL") or url).rstrip("/")
+        parsed = urlsplit(self.base_url)
+        if (
+            parsed.scheme not in {"http", "https"}
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise LLMError("TRACE_GEMMA_BASE_URL must be a server URL without credentials or query parameters")
+        if parsed.scheme == "http" and parsed.hostname != "localhost":
+            try:
+                loopback = ip_address(parsed.hostname).is_loopback
+            except ValueError:
+                loopback = False
+            if not loopback:
+                raise LLMError("Gemma servers outside loopback require HTTPS")
         self.model = self.model or os.environ.get("TRACE_GEMMA_MODEL") or model
         if not re.search(r"gemma[-_]?4[-_:]31b(?:$|[-_:])", self.model, re.IGNORECASE):
             raise LLMError(f"model {self.model!r} does not look like Gemma 4 31B")
+        if os.environ.get("TRACE_GEMMA_ALLOW_DEGRADED") == "1" and self.modes == ["json_schema"]:
+            self.modes = ["json_schema", "json_object", "prompt"]
 
     def describe(self) -> dict:
         return {"provider": self.name, "model": self.model, "preset": self.preset, "base_url": self.base_url}
@@ -102,6 +137,7 @@ class Gemma(Provider):
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
         last: Exception | None = None
         for mode in list(self.modes):
+            self._output_mode = mode
             payload = {
                 "model": self.model,
                 "temperature": 0,
@@ -121,13 +157,25 @@ class Gemma(Provider):
             try:
                 result = self._post(f"{self.base_url}/chat/completions", payload, headers)
             except HTTPStatusError as exc:
-                if exc.status in (400, 422) and mode != "prompt":
+                details = exc.body.casefold()
+                unsupported = any(
+                    key in details for key in ("response_format", "json_schema", "structured output")
+                ) and any(key in details for key in ("unsupported", "not support", "not available", "unknown field"))
+                if exc.status in (400, 422) and mode != "prompt" and unsupported and len(self.modes) > 1:
                     last = exc  # server does not support this response_format
+                    self._retry_log.append(f"unsupported_{mode}")
                     self.modes.remove(mode)
                     continue
                 raise
-            content = result["choices"][0]["message"].get("content") or ""
-            return extract_json(content), result.get("usage", {})
+            choice = result["choices"][0]
+            message = choice["message"]
+            if message.get("refusal") or choice.get("finish_reason") in {"content_filter", "refusal"}:
+                raise ModelRefusal("Gemma refused the structured request")
+            if choice.get("finish_reason") in {"length", "max_tokens"}:
+                raise ModelTruncation("Gemma did not finish its structured reply")
+            content = message.get("content") or ""
+            parsed = json.loads(content) if mode == "json_schema" else extract_json(content)
+            return parsed, result.get("usage", {})
         raise LLMError(f"no structured-output mode accepted by server: {last}")
 
 

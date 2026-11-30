@@ -1,3 +1,18 @@
+TRACE-CAD 8.0.0 research release
+
+159 tests passed on Windows with Python 3.12, including Streamlit AppTest.
+Live Streamlit smoke: independently counted questions, emergency stop, patient view and exports passed.
+Browser checks: RTL and no horizontal overflow at 1440 px and 390 px.
+Ruff lint and format checks passed across src, tests and the app entry point.
+Knowledge base: kb-c5d022a2b588, 32 sources, 68 statements and 21 plan rules.
+All three regenerated example reports passed the technical audit and clinical replay.
+Wheel built with the installed setuptools backend and passed an unpacked package smoke test.
+Synthetic pilot: focused 0/60 under-triage, fixed 1/60 under-triage, zero budget violations in both.
+Historical 10-fixture benchmark: 10/10 in each of the three planning modes.
+Live provider comparisons and independent clinician validation remain pending.
+
+Historical results
+
 .......................................sss.............................. [ 69%]
 ...............................                                          [100%]
 100 passed, 3 skipped in 14.52s

@@ -50,9 +50,11 @@ def weighted_entropy(dist: Mapping[str, float], w: Mapping[str, float]) -> float
 def part_factor(part: Part, selected: tuple[str, ...], hypothesis: str) -> float | None:
     """P(observed answer to this part | hypothesis), or None if uninformative."""
     chosen = tuple(selected)
-    if not chosen:
+    if not chosen or "conflicting" in chosen:
         return None
     if part.kind == "single":
+        if chosen == ("lost_delayed_recovery",) and "lost_delayed_recovery" in part.option_ids:
+            return part.row(hypothesis)["lost"]
         if chosen[0] in part.skip_update or chosen[0] in ("unknown", "unsure"):
             return None
         return part.row(hypothesis)[chosen[0]]
@@ -62,8 +64,11 @@ def part_factor(part: Part, selected: tuple[str, ...], hypothesis: str) -> float
     if part.kind == "count":
         if present:
             # A positive checklist is a lower bound, not an exhaustive denial.
-            return sum(prob for band, prob in part.row(hypothesis).items()
-                       if any(part.band_for(n) == band for n in range(len(present), len(part.items) + 1)))
+            return sum(
+                prob
+                for band, prob in part.row(hypothesis).items()
+                if any(part.band_for(n) == band for n in range(len(present), len(part.items) + 1))
+            )
         return part.row(hypothesis)[part.band_for(0)]
     factor = 1.0
     for item in part.items:
@@ -112,7 +117,7 @@ def _part_outcomes(part: Part) -> Iterator[tuple[tuple[str, ...], dict]]:
         # For entropy and Bayes risk, all subsets in a band have identical
         # likelihood by construction. No symptom-specific action is simulated.
         for band in part.bands:
-            yield tuple(part.items[:band.min]) or (part.none_option or "",), {"__band__": band.id}
+            yield tuple(part.items[: band.min]) or (part.none_option or "",), {"__band__": band.id}
         return
     items = part.items
     for mask in itertools.product((False, True), repeat=len(items)):
@@ -190,10 +195,18 @@ def sensitivity(session) -> dict:
             for record in session.records:
                 factors = answer_factors(kb.question(record.question_id), record.answer, dist)
                 if factors:
-                    dist = update(dist, {h: f ** power for h, f in factors.items()})
+                    dist = update(dist, {h: f**power for h, f in factors.items()})
             results.append(dist)
-    return {"method": "one-at-a-time prior doubling; likelihood powers 0.5/1/1.5",
-            "calibrated": False, "scenarios": len(results),
-            "top_candidates": sorted({ranked(d)[0][0] for d in results}),
-            "rank_ranges": {h: [min(r for d in results for r, (k, _) in enumerate(ranked(d), 1) if k == h),
-                                max(r for d in results for r, (k, _) in enumerate(ranked(d), 1) if k == h)] for h in original}}
+    return {
+        "method": "one-at-a-time prior doubling; likelihood powers 0.5/1/1.5",
+        "calibrated": False,
+        "scenarios": len(results),
+        "top_candidates": sorted({ranked(d)[0][0] for d in results}),
+        "rank_ranges": {
+            h: [
+                min(r for d in results for r, (k, _) in enumerate(ranked(d), 1) if k == h),
+                max(r for d in results for r, (k, _) in enumerate(ranked(d), 1) if k == h),
+            ]
+            for h in original
+        },
+    }

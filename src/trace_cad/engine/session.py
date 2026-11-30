@@ -8,11 +8,13 @@ valid for the pending question, and every decision is appended to the trace.
 from __future__ import annotations
 
 import time
+from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from . import bayes, facts, policy, rules_eval
 from .answers import Answer, AnswerError, Interpretation, validate
+from .clinical import ClinicalContext, ClinicalObservation
 from .kb import KnowledgeBase, default_kb
 from .labs import LabResults
 
@@ -48,9 +50,10 @@ class Session:
     posterior: dict[str, float] = field(default_factory=dict)
     gate: dict | None = None
     planning_mode: str = "focused"
+    context: ClinicalContext = field(default_factory=ClinicalContext)
 
     def __post_init__(self) -> None:
-        if self.planning_mode not in ("focused", "adaptive", "greedy"):
+        if self.planning_mode not in ("focused", "adaptive", "greedy", "fixed"):
             raise ValueError("Invalid planning mode")
         if not self.posterior:
             self.posterior = bayes.prior(self.kb)
@@ -61,6 +64,18 @@ class Session:
         self.gate["applied"] = self.strategy
         self.gate["override"] = self.strategy != decision.chosen
         self._log("strategy_gate", **self.gate)
+
+    def record_existing_observation(self, observation: ClinicalObservation) -> None:
+        if self.finished:
+            raise AnswerError("The interview has already ended")
+        candidate = ClinicalContext(
+            observations=(*self.context.observations, observation), episodes=self.context.episodes
+        )
+        outcome = rules_eval.evaluate(self.kb, self.answers, self.posterior, context=candidate)
+        self.context = candidate
+        self._log("clinical_observation_recorded", observation_id=f"C:{len(candidate.observations)}")
+        if self._check_safety(outcome) == "emergency":
+            self._finish("safety_stop_on_existing_observation")
 
     # ------------------------------------------------------------ properties
     @property
@@ -73,7 +88,7 @@ class Session:
 
     @property
     def question_count(self) -> int:
-        if self.planning_mode == "focused":
+        if self.planning_mode in {"focused", "fixed"}:
             return sum(len(self.kb.question(r.question_id).parts) for r in self.records)
         return len(self.records)
 
@@ -83,17 +98,27 @@ class Session:
 
     def evaluate(self) -> rules_eval.Outcome:
         extra = self.labs.facts() | {"lab_route_selected"} if self.labs is not None else set()
-        return rules_eval.evaluate(self.kb, self.answers, self.posterior, extra)
+        return rules_eval.evaluate(self.kb, self.answers, self.posterior, extra, self.context)
 
-    def _check_safety(self) -> str:
-        outcome = self.evaluate()
+    def _check_safety(self, outcome: rules_eval.Outcome | None = None) -> str:
+        outcome = outcome or self.evaluate()
         rule = outcome.disposition
         self._log(
             "safety_check",
             level=rule.level,
+            urgency=rule.urgency,
             rule=rule.id,
             conditions_met=facts.supporting(rule.when, outcome.facts),
             evidence=list(rule.evidence),
+            matched_rules=[
+                {
+                    "rule_id": match.id,
+                    "urgency": match.urgency,
+                    "conditions_met": facts.supporting(match.when, outcome.facts),
+                    "evidence": list(match.evidence),
+                }
+                for match in outcome.matched_dispositions
+            ],
         )
         return rule.level
 
@@ -107,13 +132,25 @@ class Session:
             return None
         if self.pending:
             return self.pending
+        if not self.records and self.context.observations and self.evaluate().disposition.level == "emergency":
+            self._check_safety()
+            self._finish("safety_stop_on_existing_observation")
+            return None
         if self.question_count >= self.limit:
             if not self.awaiting_labs:
                 self._finish("question_limit_reached")
             return None
-        if self.planning_mode == "focused":
+        if self.planning_mode == "fixed":
+            remaining = self.limit - self.question_count
+            candidates = [
+                policy.evaluate_question(self.kb, qid, self.posterior, self.answers)
+                for qid in ("awareness", "cardiac_risk", "awakening", "panic_features", "duration", "seizure_signs")
+                if qid not in self.answers and len(self.kb.question(qid).parts) <= remaining
+            ][:1]
+            reason = "fixed_atomic_baseline"
+        elif self.planning_mode == "focused":
             candidates, reason = policy.focused_candidates(
-                self.kb, self.posterior, self.answers, self.limit - self.question_count
+                self.kb, self.posterior, self.answers, self.limit - self.question_count, self.context
             )
         else:
             candidates, reason = policy.legal_candidates(
@@ -165,9 +202,13 @@ class Session:
         clean = validate(question, answer)
         before = dict(self.posterior)
         factors = bayes.answer_factors(question, clean, before)
-        self.posterior = bayes.update(before, factors)
+        after = bayes.update(before, factors)
         if isinstance(interpretation, Interpretation):
             interpretation = interpretation.as_dict()
+        if interpretation:
+            interpretation = deepcopy({k: v for k, v in interpretation.items() if k != "input_text"})
+        # Compute from the proposed answer before committing any clinical state.
+        outcome = rules_eval.evaluate(self.kb, self.answers | {question_id: clean}, after, context=self.context)
         self.records.append(
             AnswerRecord(
                 question_id,
@@ -176,10 +217,11 @@ class Session:
                 interpretation,
                 "free_text" if raw_text else "structured",
                 before,
-                dict(self.posterior),
+                dict(after),
                 factors,
             )
         )
+        self.posterior = after
         self.pending = None
         self._log(
             "answer_recorded",
@@ -188,9 +230,9 @@ class Session:
             source="free_text" if raw_text else "structured",
             raw_text=raw_text,
             interpretation=interpretation,
-            top_after=bayes.ranked(self.posterior)[:3],
+            top_after=[hid for hid, _ in bayes.ranked(self.posterior)[:3]],
         )
-        if self._check_safety() == "emergency":
+        if self._check_safety(outcome) == "emergency":
             self._finish("safety_stop")
         elif self.strategy == "interview" and self.question_count >= self.limit:
             self._finish("question_limit_reached")
@@ -198,17 +240,15 @@ class Session:
     def submit_labs(self, labs: LabResults) -> None:
         if self.finished or self.strategy != "lab" or not self.records or self.labs is not None:
             raise AnswerError("Lab results are only accepted once, after the first question")
-        before = dict(self.posterior)
+        outcome = rules_eval.evaluate(self.kb, self.answers, self.posterior, labs.facts(), self.context)
         self.labs = labs
-        factors = labs.factors(self.kb, before)
-        self.posterior = bayes.update(before, factors)
         self._log(
             "labs_recorded",
             values=labs.values(),
             findings=[f.id for f in labs.findings()],
-            top_after=bayes.ranked(self.posterior)[:3],
+            top_after=[hid for hid, _ in bayes.ranked(self.posterior)[:3]],
         )
-        self._finish("safety_stop" if self._check_safety() == "emergency" else "lab_route_complete")
+        self._finish("safety_stop" if self._check_safety(outcome) == "emergency" else "lab_route_complete")
 
     def _finish(self, reason: str) -> None:
         if not self.finished:

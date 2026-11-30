@@ -92,20 +92,35 @@ class PartReading(_Record):
     quote: str = Field(
         description="Exact words copied from patient_answer that support the selection; empty if unknown."
     )
+    start: int | None = None
+    end: int | None = None
+
+
+class FindingReading(_Record):
+    finding: str
+    assertion: Literal["present", "absent", "unknown", "conflicting"]
+    temporality: Literal["current", "during_episode", "historical", "unknown"]
+    experiencer: Literal["patient", "other", "unknown"]
+    episode_id: str | None
+    quote: str
+    start: int
+    end: int
 
 
 class Reading(_Record):
     parts: list[PartReading]
     age_years: int | None
+    observations: list[FindingReading] = Field(default_factory=list)
 
 
 INTERPRETER_SYSTEM = f"""You convert a patient's free-text answer (usually Persian) into
 structured option IDs for the given question. For every part return the option IDs that
 the answer supports, and copy into `quote` the exact words of the patient that support
-them. If the answer does not address a part, select that part's unknown/none-applicable
-option as instructed and leave quote empty. Never infer findings that were not said;
-negations ("نداشتم", "نه") mean the item is absent. For the age part also return
-age_years if a number was given. {UNTRUSTED}"""
+them with character offsets in the original text. If the answer does not address a part,
+use its unknown option. Return separate observations with assertion, temporality,
+experiencer and episode ID when stated. Keep past and current negation distinct. For the
+panic card select symptoms only when they belong to the same index episode. Leave
+multi-episode ambiguities unknown. Return age_years only if stated. {UNTRUSTED}"""
 
 
 def interpret_with_model(provider: Provider | None, question: Question, raw_text: str) -> Interpretation:
@@ -134,13 +149,30 @@ def interpret_with_model(provider: Provider | None, question: Question, raw_text
         return offline
     answer = dict(offline.answer)
     accepted, rejected = [], []
+    seen_parts = [item.part_id for item in reading.parts]
+    option_ids = {option.id for part in question.parts for option in part.options}
+    observations = [
+        item.model_dump() | {"verification_status": "pending"}
+        for item in reading.observations
+        if item.finding in option_ids and _exact_span(raw_text, item.quote, item.start, item.end)
+    ]
+    patient_findings = {
+        observation["finding"]
+        for observation in observations
+        if observation["assertion"] == "present"
+        and observation["experiencer"] == "patient"
+        and (
+            question.id != "panic_features"
+            or (observation["episode_id"] == "index" and observation["temporality"] == "during_episode")
+        )
+    }
     for item in reading.parts:
         try:
             part = question.part(item.part_id)
         except KeyError:
             rejected.append(item.part_id)
             continue
-        quote_ok = bool(item.quote and item.quote in raw_text)
+        quote_ok = _exact_span(raw_text, item.quote, item.start, item.end)
         unknown_ids = {part.unknown_option, "unknown", "unsure"} - {None}
         informative = bool(set(item.selected) - unknown_ids - {part.none_option})
         try:
@@ -150,10 +182,19 @@ def interpret_with_model(provider: Provider | None, question: Question, raw_text
             continue
         if part.age_field:
             continue  # age comes from the number, checked below
-        if (informative or part.none_option in item.selected) and not quote_ok:
+        if seen_parts.count(part.id) != 1 or ((informative or part.none_option in item.selected) and not quote_ok):
             rejected.append(part.id)  # unsupported by the patient's words
             continue
-        if part.id in offline.answer and part.id not in offline.unresolved and tuple(item.selected) != offline.answer[part.id]:
+        if offline.answer.get(part.id) == ("conflicting",) or (
+            part.id in offline.answer
+            and tuple(item.selected) != offline.answer[part.id]
+            and (part.id not in offline.unresolved or question.id == "panic_features")
+        ):
+            rejected.append(part.id)
+            continue
+        if tuple(item.selected) != offline.answer.get(part.id) and (
+            part.none_option in item.selected or (informative and not set(item.selected) <= patient_findings)
+        ):
             rejected.append(part.id)
             continue
         answer[part.id] = tuple(item.selected)
@@ -165,9 +206,19 @@ def interpret_with_model(provider: Provider | None, question: Question, raw_text
                 answer[part.id] = (age_band(age),)
                 accepted.append(part.id)
     unresolved = [p.id for p in question.parts if p.id not in accepted and p.id in offline.unresolved]
-    result = Interpretation(answer=answer, matches=offline.matches, unresolved=unresolved, age=offline.age)
+    result = Interpretation(
+        answer=answer, matches=offline.matches, unresolved=unresolved, age=offline.age, model_observations=observations
+    )
     result.method = f"model:{provider.name} (accepted {accepted}, rejected {rejected})"
     return result
+
+
+def _exact_span(text: str, quote: str, start: int | None, end: int | None) -> bool:
+    if not quote:
+        return False
+    if start is None and end is None:
+        return text.count(quote) == 1
+    return start is not None and end is not None and 0 <= start < end <= len(text) and text[start:end] == quote
 
 
 def _single_part(question: Question, part_id: str) -> Question:

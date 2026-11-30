@@ -3,4 +3,4 @@
 Research prototype. Not a medical device and not clinically validated.
 """
 
-__version__ = "7.0.0"
+__version__ = "8.0.0"

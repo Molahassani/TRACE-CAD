@@ -10,17 +10,17 @@ from tempfile import mkdtemp
 import streamlit as st
 
 from ..agents.agents import Critic, Planner, interpret_with_model
-from ..engine import bayes
-from ..engine.answers import AnswerError, age_band
+from ..engine.answers import AnswerError, age_band, validate
 from ..engine.case import FINDINGS, HISTORY_FA, VIGNETTE
+from ..engine.clinical import ClinicalContext, ClinicalObservation
 from ..engine.kb import Part, Question, default_kb
 from ..engine.labs import LabResults
 from ..engine.session import Session
 from ..llm import providers
 from ..llm.base import LLMError
 from ..report.brief import patient_handout
-from ..report.builder import build_report
-from ..report.render import LEVEL_FA, STEP_FA, fa_digits, to_html, to_markdown
+from ..report.builder import build_report, differential_preview
+from ..report.render import ACTION_FA, CRITERIA_FA, LEVEL_FA, STEP_FA, URGENCY_FA, fa_digits, to_html, to_markdown
 from .style import CSS
 
 MODELS = {
@@ -64,7 +64,7 @@ def vignette_html() -> str:
 
 
 def stepper(session: Session) -> None:
-    count = session.question_count
+    count = session.question_count + len(st.session_state.get(f"draft:{session.pending}", {}))
     st.progress(count / session.limit, text=f"پاسخ‌های ثبت‌شده · {fa_digits(count)} از {fa_digits(session.limit)}")
 
 
@@ -75,16 +75,16 @@ def short_name(name: str) -> str:
 
 def mini_differential(session: Session, n: int = 5) -> None:
     rows = []
-    for rank, (hid, p) in enumerate(bayes.ranked(session.posterior)[:n], start=1):
-        h = session.kb.hypothesis(hid)
-        t = bayes.tier(p)
+    for claim in differential_preview(session)[:n]:
+        has_clue = claim["compatibility"] == "supporting_clues"
+        label = "سرنخ ثبت شده" if has_clue else "در دست بررسی"
         rows.append(
-            f'<div class="tc-dx"><div class="rank">{fa_digits(rank)}</div>'
-            f'<div class="name">{e(short_name(h.name_fa))}</div>'
-            f'<span class="tc-tier {t}">{bayes.TIER_FA[t]}</span></div>'
+            f'<div class="tc-dx"><div class="rank">{fa_digits(claim["rank"])}</div>'
+            f'<div class="name">{e(short_name(claim["text"]))}</div>'
+            f'<span class="tc-tier {"high" if has_clue else ""}">{label}</span></div>'
         )
     st.markdown("".join(rows), unsafe_allow_html=True)
-    st.caption("سطح‌ها از رتبه‌بندی تخمینی مدل به دست می‌آیند. احتمال واقعی بیماری نیازمند ارزیابی بالینی است.")
+    st.caption("ترتیب پیشنهادی بررسی براساس پاسخ‌ها و سرنخ‌های ثبت‌شده است.")
 
 
 # ------------------------------------------------------------------ sidebar
@@ -97,7 +97,7 @@ def sidebar() -> None:
         choice = st.radio(
             "مدل زبانی",
             list(MODELS),
-            index=list(MODELS).index("haiku") if status["haiku"]["configured"] else 0,
+            index=0,
             format_func=MODELS.get,
             key="model_choice",
             disabled=tc["session"] is not None,
@@ -115,7 +115,19 @@ def sidebar() -> None:
             key="strategy_choice",
             disabled=tc["session"] is not None,
         )
-        if tc["session"] is None:
+        session = tc["session"]
+        count = session.question_count + len(st.session_state.get(f"draft:{session.pending}", {})) if session else 0
+        limit = session.limit if session else 1 if st.session_state.get("strategy_choice") == "lab" else 5
+        st.progress(count / limit, text=f"بودجهٔ سؤال · {fa_digits(count)} از {fa_digits(limit)}")
+        if session is None:
+            st.file_uploader("یافته‌های قبلی پرونده (JSON)", type=["json"], key="clinical_context")
+        st.selectbox(
+            "نمایش گزارش برای",
+            ["physician", "patient", "judge"],
+            format_func={"physician": "پزشک", "patient": "بیمار", "judge": "داور"}.get,
+            key="report_audience",
+        )
+        if session is None:
             st.button("شروع ارزیابی", icon=":material/play_arrow:", type="primary", width="stretch", on_click=start)
         else:
             st.button("شروع مجدد", icon=":material/restart_alt:", width="stretch", on_click=reset)
@@ -131,18 +143,28 @@ def start() -> None:
     choice = st.session_state.get("model_choice", "offline")
     try:
         provider = providers.build(choice)
+        uploaded = st.session_state.get("clinical_context")
+        context = ClinicalContext.model_validate_json(uploaded.getvalue()) if uploaded else ClinicalContext()
     except LLMError as exc:
         tc["error"] = f"مدل قابل استفاده نیست: {exc}"
         return
+    except ValueError:
+        tc["error"] = "ساختار فایل یافته‌ها معتبر نیست. قالب JSON را با مستندات پروژه تطبیق دهید."
+        return
     tc["provider"] = provider
     tc["model"] = provider.describe() if provider else {"provider": "offline", "model": None}
-    tc["session"] = Session(strategy=st.session_state.get("strategy_choice", "interview"), planning_mode="focused")
+    tc["session"] = Session(
+        strategy=st.session_state.get("strategy_choice", "interview"), planning_mode="focused", context=context
+    )
     tc["report"] = None
 
 
 def reset() -> None:
     for key in list(st.session_state):
-        if key.startswith(("w:", "free:", "reading:", "age:", "lab:", "grade:")) or key in {"tc", "trace_claim"}:
+        if key.startswith(("w:", "free:", "reading:", "age:", "lab:", "grade:", "draft:")) or key in {
+            "tc",
+            "trace_claim",
+        }:
             del st.session_state[key]
 
 
@@ -160,8 +182,11 @@ def interpret_free_text(qid: str) -> None:
     reading = interpret_with_model(tc["provider"], question, text)
     for part in question.parts:
         values = reading.answer.get(part.id)
+        if not values and st.session_state.get(_widget_key(qid, part)):
+            continue
         if part.age_field:
-            st.session_state[f"age:{qid}"] = reading.age
+            if reading.age is not None:
+                st.session_state[f"age:{qid}"] = reading.age
             continue
         if part.kind == "single":
             st.session_state[_widget_key(qid, part)] = values[0] if values else None
@@ -170,22 +195,34 @@ def interpret_free_text(qid: str) -> None:
     st.session_state[f"reading:{qid}"] = {**reading.as_dict(), "input_text": text}
 
 
-def collect(question: Question) -> dict:
-    answer = {}
-    for part in question.parts:
-        if part.age_field:
-            age = st.session_state.get(f"age:{question.id}")
-            answer[part.id] = [age_band(int(age))] if age else ["unknown"]
-            continue
-        value = st.session_state.get(_widget_key(question.id, part))
-        answer[part.id] = [value] if isinstance(value, str) else list(value or [])
-    return answer
+def record_volunteered_danger(qid: str) -> None:
+    text = st.session_state.get(f"free:{qid}", "").strip()
+    if text:
+        state()["session"].record_existing_observation(
+            ClinicalObservation(
+                finding="immediate_self_harm_risk",
+                assertion="present",
+                source="patient",
+                note=text[:800],
+            )
+        )
+
+
+def collect_part(question: Question, part: Part) -> dict:
+    if part.age_field:
+        age = st.session_state.get(f"age:{question.id}")
+        return {part.id: [age_band(int(age))] if age else ["unknown"]}
+    value = st.session_state.get(_widget_key(question.id, part))
+    return {part.id: [value] if isinstance(value, str) else list(value or [])}
 
 
 def submit_answer(qid: str) -> None:
     tc = state()
     session: Session = tc["session"]
     question = session.kb.question(qid)
+    draft_key = f"draft:{qid}"
+    draft = st.session_state.get(draft_key, {})
+    part = question.parts[len(draft)]
     raw = st.session_state.get(f"free:{qid}", "").strip() or None
     reading = st.session_state.get(f"reading:{qid}")
     if reading and raw != reading["input_text"]:
@@ -198,7 +235,13 @@ def submit_answer(qid: str) -> None:
             tc["error"] = "متن پاک شد. پاسخ ساختاریافته را دوباره انتخاب کنید."
         return
     try:
-        session.submit(qid, collect(question), raw_text=raw, interpretation=reading)
+        current = validate(question.model_copy(update={"parts": (part,)}), collect_part(question, part))
+        answer = draft | current
+        if len(answer) == len(question.parts):
+            session.submit(qid, answer, raw_text=raw, interpretation=reading)
+            st.session_state.pop(draft_key, None)
+        else:
+            st.session_state[draft_key] = answer
         tc["error"] = None
     except AnswerError as exc:
         tc["error"] = f"پاسخ کامل نیست: {exc}"
@@ -207,6 +250,7 @@ def submit_answer(qid: str) -> None:
 def render_part(qid: str, part: Part) -> None:
     key = _widget_key(qid, part)
     labels = {o.id: o.label_fa for o in part.options}
+    labels["conflicting"] = "اطلاعات متناقض است"
     if part.age_field:
         st.number_input(
             "سن (سال)",
@@ -218,12 +262,19 @@ def render_part(qid: str, part: Part) -> None:
             placeholder="اگر نگفت خالی بماند",
         )
     elif part.kind == "single":
-        st.radio(part.id, part.option_ids, format_func=labels.get, index=None, key=key, label_visibility="collapsed")
+        st.radio(
+            part.id,
+            [*part.option_ids, "conflicting"],
+            format_func=labels.get,
+            index=None,
+            key=key,
+            label_visibility="collapsed",
+        )
     else:
         st.caption("فقط یافته‌های تأییدشده را انتخاب کنید؛ سایر موارد نامعلوم‌اند، مگر انتخاب صریح هیچ‌کدام.")
         st.pills(
             part.id,
-            part.option_ids,
+            [*part.option_ids, "conflicting"],
             format_func=labels.get,
             selection_mode="multi",
             key=key,
@@ -238,6 +289,7 @@ def interview_tab() -> None:
         kb = default_kb()
         with st.container(border=True, key="initial-assessment"):
             st.subheader("ارزیابی اولیه")
+            st.caption("۱ نشانه از ۱۳ نشانهٔ DSM-5-TR ثبت شده است. زمان اوج و سابقهٔ یک‌ماهه هنوز روشن نیست.")
             st.write(
                 "پانیک شبانه ممکن است. از شرح حال فعلی نمی‌توان حمله یا اختلال پانیک را تأیید کرد. مشخص شدن هوشیاری و ترتیب گیجی و بهبود، مسیر بررسی را تعیین می‌کند."
             )
@@ -269,16 +321,24 @@ def interview_tab() -> None:
             question = session.kb.question(qid)
             event = next(ev for ev in reversed(session.trace) if ev["event"] == "question_selected")
             with st.container(border=True, key="question-card"):
-                first = session.question_count + 1
-                numbers = (
-                    fa_digits(first) if len(question.parts) == 1 else f"{fa_digits(first)} و {fa_digits(first + 1)}"
-                )
+                offset = len(st.session_state.get(f"draft:{qid}", {}))
+                part = question.parts[offset]
+                number = fa_digits(session.question_count + offset + 1)
                 st.markdown(
-                    f"<div class='tc-question-label'>سؤال {numbers} از {fa_digits(session.limit)}"
+                    f"<div class='tc-question-label'>سؤال {number} از {fa_digits(session.limit)}"
                     f" <span>{e(question.short_fa)}</span></div>",
                     unsafe_allow_html=True,
                 )
-                st.markdown(f"<div class='tc-q'>{e(question.text_fa)}</div>", unsafe_allow_html=True)
+                prompts = {
+                    "onset": "در همان حملهٔ مشخصی که احساس غش داشتید، آیا موج ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید؟",
+                    "symptoms": "در همان حمله، کدام نشانه‌ها هم‌زمان با احساس غش وجود داشت؟",
+                    "age": "سن بیمار چند سال است؟",
+                    "conditions": "کدام سابقه یا دارو دربارهٔ بیمار صدق می‌کند؟",
+                    "prior_attacks": "پیش از این هفته چه سابقه‌ای از چنین حمله‌هایی داشتید؟",
+                    "worry": "نگرانی مداوم یا تغییر رفتار به علت این حمله‌ها چه مدت ادامه داشته است؟",
+                }
+                prompt = prompts.get(part.id, question.text_fa) if len(question.parts) > 1 else question.text_fa
+                st.markdown(f"<div class='tc-q'>{e(prompt)}</div>", unsafe_allow_html=True)
                 st.text_area(
                     "پاسخ بیمار به زبان خودش (اختیاری)",
                     key=f"free:{qid}",
@@ -288,6 +348,13 @@ def interview_tab() -> None:
                 st.button(
                     "تفسیر پاسخ و پر کردن گزینه‌ها", key=f"interp-btn:{qid}", on_click=interpret_free_text, args=(qid,)
                 )
+                if st.session_state.get(f"free:{qid}", "").strip():
+                    st.button(
+                        "ثبت خطر فوری خودآسیبی که بیمار گزارش کرده",
+                        key=f"urgent:{qid}",
+                        on_click=record_volunteered_danger,
+                        args=(qid,),
+                    )
                 reading = st.session_state.get(f"reading:{qid}")
                 if reading:
                     note = (
@@ -296,18 +363,13 @@ def interview_tab() -> None:
                         else "گزینه‌ها پر شد؛ بررسی و تأیید کنید."
                     )
                     st.caption(f"روش تفسیر: {reading['method']} — {note}")
-                for offset, part in enumerate(question.parts):
-                    if len(question.parts) > 1:
-                        labels = {
-                            "onset": "زمان اوج ترس",
-                            "symptoms": "نشانه‌های همان حمله",
-                            "age": "سن",
-                            "conditions": "سابقه و داروها",
-                            "prior_attacks": "حمله‌های پیشین",
-                            "worry": "مدت نگرانی",
-                        }
-                        st.caption(f"سؤال {fa_digits(first + offset)} · {labels[part.id]}")
-                    render_part(qid, part)
+                    if part.age_field and reading["age"] is not None:
+                        st.session_state.setdefault(f"age:{qid}", reading["age"])
+                    elif values := reading["answer"].get(part.id):
+                        st.session_state.setdefault(
+                            _widget_key(qid, part), values[0] if part.kind == "single" else values
+                        )
+                render_part(qid, part)
                 st.button(
                     "ثبت پاسخ",
                     icon=":material/check:",
@@ -331,6 +393,8 @@ def interview_tab() -> None:
                             "مطلوبیت یک‌گام": c["utility"],
                             "ارزش چندگامی": c.get("lookahead_value"),
                             "افق برنامه‌ریزی": c.get("planning_horizon", 1),
+                            "ارزش تغییر فوریت": c.get("simulated_safety_change", 0),
+                            "ارزش تغییر اقدام": c.get("simulated_action_change", 0),
                         }
                         for c in event["candidates"]
                     ],
@@ -352,7 +416,8 @@ def interview_tab() -> None:
                 for i, r in enumerate(session.records, start=1):
                     q = session.kb.question(r.question_id)
                     labels = "؛ ".join(
-                        "، ".join(q.part(pid).option(o).label_fa for o in vals) for pid, vals in r.answer.items()
+                        "، ".join("پاسخ متناقض" if o == "conflicting" else q.part(pid).option(o).label_fa for o in vals)
+                        for pid, vals in r.answer.items()
                     )
                     st.markdown(
                         f"**{fa_digits(i)}. {q.short_fa}:** {labels}"
@@ -393,6 +458,7 @@ def lab_form() -> None:
         ("potassium", "K (mmol/L)"),
     ]
     with st.form("labs"):
+        uploaded = st.file_uploader("نتایج ساختاریافتهٔ یک نمونه (JSON)", type=["json"], key="lab:structured")
         sex = st.radio(
             "جنس ثبت‌شده در برگه آزمایش (در صورت درج)",
             ["unknown", "female", "male"],
@@ -405,9 +471,16 @@ def lab_form() -> None:
             values[name] = cols[i % 4].number_input(label, value=None, key=f"lab:{name}", format="%.2f")
         if st.form_submit_button("ثبت آزمایش و ساخت گزارش", type="primary"):
             try:
-                state()["session"].submit_labs(LabResults(sex=sex, **values))
-            except ValueError as exc:
-                st.error(str(exc))
+                if uploaded:
+                    loaded = json.loads(uploaded.getvalue())
+                    if not isinstance(loaded, dict):
+                        raise ValueError("Expected a structured lab object")
+                    labs = LabResults(**loaded)
+                else:
+                    labs = LabResults(sex=sex, **values)
+                state()["session"].submit_labs(labs)
+            except (TypeError, ValueError):
+                st.error("ساختار یا مقدار آزمایش معتبر نیست. واحد، نوع داده و تکراری نبودن هر مورد را بررسی کنید.")
             else:
                 st.rerun()
 
@@ -433,8 +506,15 @@ def claim_card(kb, claim: dict, css: str) -> None:
         f"<span class='tc-chip red'>⚑ {e(f['category'])}: {e(f['comment'])}</span>" for f in flags
     )
     title = f"<div class='title'>{e(claim['title'])}</div>" if claim.get("title") else ""
+    action = claim.get("action_status")
+    status = f"<span class='tc-chip'>{ACTION_FA[action]}</span> " if action else ""
+    timing = (
+        f"<span class='tc-chip'>مهلت {fa_digits(claim['deadline_hours'])} ساعت</span> "
+        if claim.get("deadline_hours")
+        else ""
+    )
     st.markdown(
-        f"<div class='tc-card {css}'>{title}{e(claim['text'])}{flag_html}"
+        f"<div class='tc-card {css}'>{title}{status}{timing}{e(claim['text'])}{flag_html}"
         f"<div class='meta'>{e(claim['rationale'])}{refs_html(kb, claim['evidence'])}"
         f"<bdi class='tc-id' dir='ltr'>{e(claim['rule_id'])} ← {e(', '.join(claim['observations']))}</bdi></div></div>",
         unsafe_allow_html=True,
@@ -449,17 +529,36 @@ def report_tab() -> None:
         return
     kb = tc["session"].kb
     claims = report["claims"]
-    if report["model"].get("model") and report["model_execution"]["status"] != "validated_reply_received":
+    execution = report["model_execution"]["status"]
+    if execution == "validated_without_provider_schema":
+        st.info("پاسخ مدل در نرم‌افزار اعتبارسنجی شد. محدودیت طرح JSON در سمت سرور اعمال نشد.")
+    elif report["model"].get("model") and execution != "validated_reply_received":
         st.info("گزارش با قواعد بالینی ساخته شد. برای این جلسه پاسخ معتبر مدل ثبت نشده است.")
     level = report["disposition"]
     disp = next(c for c in claims if c["kind"] == "disposition")
     impression = next(c for c in claims if c["id"] == "DXS-IMPRESSION")
     st.subheader("نتیجهٔ ارزیابی")
     st.markdown(
-        f"<div class='tc-banner {level}'><span>{LEVEL_FA[level]}</span><strong>{e(disp['text'])}</strong></div>",
+        f"<div class='tc-banner {level}'><span>{URGENCY_FA.get(report.get('urgency'), LEVEL_FA[level])}</span><strong>{e(disp['text'])}</strong></div>",
         unsafe_allow_html=True,
     )
+    audience = st.session_state.get("report_audience", "physician")
+    if audience == "patient":
+        st.write(impression["patient_summary_fa"])
+        st.subheader("اقدام بعدی شما")
+        for claim in claims:
+            if claim["kind"] == "patient_advice":
+                st.write(claim["text"])
+        return
     claim_card(kb, impression, "rec")
+    clinical = report["clinical_assessment"]
+    episode = clinical["episodes"][0]
+    st.caption(
+        f"معیارهای حمله · {CRITERIA_FA[episode['criteria']]} · {fa_digits(episode['symptoms_present'])} از ۱۳ نشانهٔ ثبت‌شده"
+    )
+    st.caption(
+        f"اختلال پانیک · {CRITERIA_FA[clinical['disorder']]} | صلاحیت دارودرمانی · {CRITERIA_FA[clinical['pharmacotherapy_eligibility']]}"
+    )
     st.caption(
         f"{fa_digits(report['question_count'])} سؤال از {fa_digits(report['question_limit'])} · {fa_digits(len(claims))} گزاره با ارجاع قابل پیگیری"
     )
@@ -471,7 +570,7 @@ def report_tab() -> None:
             continue
         st.markdown(f"#### {STEP_FA[step]}")
         for c in rows:
-            if c["status"] == "recommended":
+            if c["status"] in {"recommended", "completed"}:
                 claim_card(kb, c, "rec")
         conditional = [c for c in rows if c["status"] == "conditional_branch"]
         if conditional:
@@ -488,11 +587,16 @@ def report_tab() -> None:
         claim_card(kb, c, "")
     if report["lab_panel_requested"]:
         with st.expander("مقادیر واردشده از برگهٔ آزمایش"):
-            st.json(report["observations"]["L:panel"]["values"])
+            st.json(report["observations"]["L:panel"]["measurements"])
             st.caption("مقادیر را با واحد، محدودهٔ مرجع و هشدار آزمایشگاه تطبیق دهید.")
     with st.expander("معیارهای حمله و اختلال پانیک"):
         for c in (c for c in claims if c["kind"] == "diagnostic_statement" and c is not impression):
             claim_card(kb, c, "")
+        st.json(clinical, expanded=False)
+    with st.expander("داده‌های نامشخص و متناقض"):
+        st.json({**report["finding_status"], **report["clinical_findings"]}, expanded=False)
+    with st.expander("وضعیت واقعی اجرای مدل"):
+        st.json(report["model_execution"], expanded=False)
     with st.expander("تشخیص‌های افتراقی و دلیل رتبه‌بندی"):
         for c in (c for c in claims if c["kind"] == "differential" and c["status"] == "listed"):
             differential_row(kb, c)
@@ -525,31 +629,32 @@ def report_tab() -> None:
             ],
             hide_index=True,
         )
-    with st.expander("امتیازدهی پزشک"):
-        st.caption("امتیازها را داور تعیین می‌کند. کسر امتیاز برای اقدام اضافه بر اساس نظر مستند داور است.")
-        diagnosis = st.number_input("تشخیص (۲− تا ۲+)", -2, 2, value=None, step=1, key="grade:dx")
-        steps = st.number_input("اقدامات مناسب (از ۱۰)", 0, 10, value=None, step=1, key="grade:steps")
-        penalty = st.number_input("کسر امتیاز برای اقدام اضافه", min_value=0, value=0, step=1, key="grade:penalty")
-        selected = st.multiselect("گزاره‌های مورد داوری", [c["id"] for c in claims], key="grade:claims")
-        note = st.text_area("دلیل بالینی امتیاز و کسر احتمالی", key="grade:note")
-        if diagnosis is not None and steps is not None and selected and note.strip():
-            marks = {
-                "report_sha256": report["integrity"]["sha256"],
-                "diagnosis": diagnosis,
-                "actions_before_penalty": steps,
-                "unnecessary_action_penalty": penalty,
-                "actions_net": steps - penalty,
-                "total": diagnosis + steps - penalty,
-                "claims": {c["id"]: c["evidence"] for c in claims if c["id"] in selected},
-                "clinician_reason": note.strip(),
-            }
-            st.metric("امتیاز داور از ۱۲", fa_digits(marks["total"]))
-            st.download_button(
-                "دریافت برگه داوری",
-                json.dumps(marks, ensure_ascii=False, indent=2),
-                "clinical-review.json",
-                "application/json",
-            )
+    if audience == "judge":
+        with st.expander("امتیازدهی پزشک"):
+            st.caption("این فرم امتیاز توسعه را ثبت می‌کند. کسر امتیاز برای اقدام اضافه باید مستند شود.")
+            diagnosis = st.number_input("تشخیص (۲− تا ۲+)", -2, 2, value=None, step=1, key="grade:dx")
+            steps = st.number_input("اقدامات مناسب (از ۱۰)", 0, 10, value=None, step=1, key="grade:steps")
+            penalty = st.number_input("کسر امتیاز برای اقدام اضافه", min_value=0, value=0, step=1, key="grade:penalty")
+            selected = st.multiselect("گزاره‌های مورد داوری", [c["id"] for c in claims], key="grade:claims")
+            note = st.text_area("دلیل بالینی امتیاز و کسر احتمالی", key="grade:note")
+            if diagnosis is not None and steps is not None and selected and note.strip():
+                marks = {
+                    "report_sha256": report["integrity"]["sha256"],
+                    "diagnosis": diagnosis,
+                    "actions_before_penalty": steps,
+                    "unnecessary_action_penalty": penalty,
+                    "actions_net": steps - penalty,
+                    "total": diagnosis + steps - penalty,
+                    "claims": {c["id"]: c["evidence"] for c in claims if c["id"] in selected},
+                    "clinician_reason": note.strip(),
+                }
+                st.metric("امتیاز توسعه از ۱۲", fa_digits(marks["total"]))
+                st.download_button(
+                    "دریافت برگه داوری",
+                    json.dumps(marks, ensure_ascii=False, indent=2),
+                    "clinical-review.json",
+                    "application/json",
+                )
     with st.expander("محدودیت‌ها"):
         for item in report["limitations_fa"]:
             st.markdown(f"- {item}")
@@ -570,12 +675,13 @@ def differential_row(kb, c: dict) -> None:
     moves = []
     for m in c["movement"]:
         q = kb.question(m["observation"][2:])
-        moves.append(f"{'▲' if m['direction'] == 'up' else '▼'} {q.short_fa} (×{m['ratio']})")
+        moves.append(f"{'▲' if m['direction'] == 'up' else '▼'} {q.short_fa}")
+    label = "سرنخ ثبت شده" if c.get("compatibility") == "supporting_clues" else "در دست بررسی"
     st.markdown(
         f"<div class='tc-dx'><div class='rank'>{fa_digits(c['rank'])}</div>"
         f"<div class='name'>{e(c['text'])} {chip}<div class='tc-muted'>{e(c['rationale'])}"
         f"{'<br>' + e(' · '.join(moves)) if moves else ''}</div><div>{refs_html(kb, c['evidence'][:4])}</div></div>"
-        f"<span class='tc-tier {c['tier']}'>{c['tier_fa']}</span></div>",
+        f"<span class='tc-tier'>{label}</span></div>",
         unsafe_allow_html=True,
     )
 
@@ -641,8 +747,8 @@ def trace_tab() -> None:
                 if item["type"] == "answer":
                     st.write(item["question_fa"])
                     st.write("، ".join(label for labels in item["answer_labels_fa"].values() for label in labels))
-                elif item["type"] == "labs":
-                    st.json(item["values"], expanded=False)
+                elif item["type"] in {"labs", "episode"}:
+                    st.json(item, expanded=False)
                 else:
                     st.markdown(
                         f'<div class="ltr">{e(item.get("quote") or item["text"])}</div>', unsafe_allow_html=True
@@ -654,6 +760,8 @@ def trace_tab() -> None:
             st.markdown(f"`{claim['rule_id']}`")
             for condition in claim.get("conditions_met", []):
                 st.markdown(f"- `{condition}`")
+            if claim.get("matched_reasons"):
+                st.json(claim["matched_reasons"], expanded=False)
             for ref in claim["evidence"]:
                 source, statement = session.kb.statement(ref)
                 st.markdown(f"[{ref} · {source.title}]({source.url})")
@@ -662,6 +770,8 @@ def trace_tab() -> None:
                     unsafe_allow_html=True,
                 )
             st.caption("متن هر گزاره، بازگویی ثبت‌شده در پایگاه شواهد است. پشتیبانی بالینی نیازمند بازبینی پزشک است.")
+            with st.expander("کاربرد و وضعیت بازبینی استنادها"):
+                st.json(claim.get("evidence_cards", []), expanded=False)
         with st.expander("نمودار پیوند یافته، قاعده و استناد"):
             st.graphviz_chart(provenance_dot(claim), width="stretch")
     st.subheader("رویدادهای تصمیم")
@@ -781,22 +891,18 @@ def main() -> None:
         + "</div>",
         unsafe_allow_html=True,
     )
-    tabs = st.tabs(
-        [
-            ":material/forum: مصاحبه",
-            ":material/description: گزارش",
-            ":material/account_tree: ردپای استدلال",
-            ":material/library_books: منابع",
-            ":material/search: کاوش شواهد",
-        ]
-    )
-    with tabs[0]:
-        interview_tab()
-    with tabs[1]:
-        report_tab()
-    with tabs[2]:
-        trace_tab()
-    with tabs[3]:
-        sources_tab()
-    with tabs[4]:
-        crawler_tab()
+    views = {
+        ":material/forum: مصاحبه": interview_tab,
+        ":material/description: گزارش": report_tab,
+    }
+    if st.session_state.get("report_audience") != "patient":
+        views.update(
+            {
+                ":material/account_tree: ردپای استدلال": trace_tab,
+                ":material/library_books: منابع": sources_tab,
+                ":material/search: کاوش شواهد": crawler_tab,
+            }
+        )
+    for tab, render in zip(st.tabs(list(views)), views.values(), strict=True):
+        with tab:
+            render()
