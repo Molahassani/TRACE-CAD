@@ -1,0 +1,144 @@
+# Candidate explanations for the episodes in the fixed vignette.
+#
+# The engine treats these as competing "leading explanations" (they can
+# coexist in reality, e.g. panic with sleep apnoea; the report says so).
+#
+# prior    - heuristic starting weight for an adult presenting with THIS
+#            vignette (topic: approach to panic attack). Not derived from data.
+#            Shown to users only as qualitative tiers, never as a probability.
+# severity - harm weight of missing it (0-1); drives weighted information gain
+#            so that dangerous causes are resolved first.
+# evidence - statement IDs that justify keeping it in the differential.
+# search   - terms the evidence crawler uses for this hypothesis.
+
+- id: npa
+  name_fa: "حملات پانیک شبانه (Nocturnal panic attacks)"
+  name_en: Nocturnal panic attacks
+  group: primary
+  prior: 0.36
+  severity: 0.35
+  basis_fa: "بیداری از خواب با ترس و احساس نزدیک به غش می‌تواند در پانیک شبانه رخ دهد. زمان اوج و علائم همراه باید مشخص شود."
+  evidence: [CRASKE-2005.s1, CRASKE-2005.s2, DSM5TR-PANIC.s1]
+  search:
+    mesh: [Panic Disorder, Sleep]
+    terms: [nocturnal panic, panic attack sleep awakening]
+
+- id: arrhythmia
+  name_fa: "آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW)"
+  name_en: Cardiac arrhythmia (incl. channelopathy, pre-excitation)
+  group: must_not_miss
+  prior: 0.13
+  severity: 1.0
+  basis_fa: "احساس ازدست‌دادن هوشیاری در حالت خوابیده می‌تواند تظاهر آریتمی باشد؛ هر حمله‌ی پانیک‌مانندی ممکن است آریتمی را تقلید کند."
+  evidence: [ESC-2018-SYNCOPE.s1, AAFP-2022-ANXIETY.s3, AAFP-2022-ANXIETY.s2]
+  search:
+    mesh: [Arrhythmias, Cardiac, Syncope]
+    terms: [arrhythmia mimicking panic attack, nocturnal syncope arrhythmia]
+
+- id: reflex_orthostatic
+  name_fa: "پرسنکوپ/سنکوپ رفلکسی یا وضعیتی (وازوواگال، حین ادرار، افت فشار وضعیتی)"
+  name_en: Reflex or orthostatic (pre)syncope
+  group: secondary
+  prior: 0.08
+  severity: 0.45
+  basis_fa: "احساس نزدیک به غش؛ اگر هنگام برخاستن یا ادرار شبانه رخ دهد، علت رفلکسی/وضعیتی مطرح است."
+  evidence: [NICE-CG109.s7, ESC-2018-SYNCOPE.s2, AAFP-2017-SYNCOPE.s1]
+  search:
+    mesh: [Syncope, Vasovagal, Hypotension, Orthostatic]
+    terms: [micturition syncope, nocturnal orthostatic hypotension]
+
+- id: sleep_breathing
+  name_fa: "اختلال تنفسی خواب (آپنه انسدادی خواب؛ کمتر شایع: ریفلاکس/لارنگواسپاسم شبانه)"
+  name_en: Sleep-related breathing disorder (OSA; less often reflux/laryngospasm)
+  group: secondary
+  prior: 0.10
+  severity: 0.45
+  basis_fa: "بیداری ناگهانی شبانه با دلهره ممکن است ناشی از وقفه یا انسداد تنفسی باشد."
+  evidence: [CRASKE-2005.s2, AASM-2017-OSA.s1]
+  search:
+    mesh: [Sleep Apnea, Obstructive]
+    terms: [obstructive sleep apnea nocturnal panic, choking awakening]
+
+- id: seizure
+  name_fa: "تشنج شبانه (صرع هیپرموتور مرتبط با خواب، تشنج لوب تمپورال با ترس ایکتال)"
+  name_en: Nocturnal epileptic seizure
+  group: must_not_miss
+  prior: 0.05
+  severity: 0.8
+  basis_fa: "رویداد شبانه با احساس اختلال هوشیاری و ترس می‌تواند تظاهر تشنج باشد (ترس ایکتال)."
+  evidence: [TINUPER-2016-SHE.s1, NICE-CG109.s6]
+  search:
+    mesh: [Epilepsy, Frontal Lobe, Seizures]
+    terms: [ictal fear panic attack differential, sleep-related hypermotor epilepsy parasomnia]
+
+- id: nightmare_ptsd
+  name_fa: "کابوس/بیداری ناشی از رؤیا (اختلال کابوس، PTSD)"
+  name_en: Nightmares / dream-related arousal (nightmare disorder, PTSD)
+  group: secondary
+  prior: 0.07
+  severity: 0.3
+  basis_fa: "بیداری با ترس ممکن است به‌دنبال کابوس باشد؛ این حالت از پانیک شبانه متمایز است."
+  evidence: [CRASKE-2005.s2, AASM-2018-NIGHTMARE.s1]
+  search:
+    mesh: [Dreams, Stress Disorders, Post-Traumatic]
+    terms: [nightmare disorder adults, PTSD nightmares awakenings]
+
+- id: substance
+  name_fa: "علت دارویی/مواد (کافئین یا انرژی‌زا، محرک‌ها، ترک الکل یا آرام‌بخش، داروی جدید)"
+  name_en: Substance or medication related
+  group: secondary
+  prior: 0.08
+  severity: 0.45
+  basis_fa: "معیار پانیک مستلزم رد علت دارویی/مواد است؛ ترک الکل یا بنزودیازپین و مصرف محرک‌ها حملات شبانه‌ی شبه‌پانیک ایجاد می‌کنند."
+  evidence: [AAFP-2022-ANXIETY.s1, NICE-CG113.s2, MERCK-PANIC.s1]
+  search:
+    mesh: [Substance Withdrawal Syndrome, Caffeine]
+    terms: [substance induced panic attacks, alcohol withdrawal nocturnal anxiety]
+
+- id: hypoglycemia
+  name_fa: "افت قند شبانه (در مصرف انسولین یا سولفونیل‌اوره)"
+  name_en: Nocturnal hypoglycaemia (insulin / secretagogue)
+  group: conditional
+  prior: 0.03
+  severity: 0.7
+  basis_fa: "افت قند علائم آدرنرژیک (تپش، تعریق، اضطراب) و در موارد شدید اختلال هوشیاری می‌دهد."
+  evidence: [ADA-2026-HYPO.s1, ADA-2026-HYPO.s2]
+  search:
+    mesh: [Hypoglycemia]
+    terms: [nocturnal hypoglycemia symptoms]
+
+- id: thyrotoxicosis
+  name_fa: "پرکاری تیروئید"
+  name_en: Hyperthyroidism
+  group: conditional
+  prior: 0.03
+  severity: 0.4
+  basis_fa: "پرکاری تیروئید از علل طبی شناخته‌شده‌ی علائم شبه‌پانیک است."
+  evidence: [AAFP-2022-ANXIETY.s1, AAFP-2022-ANXIETY.s3]
+  search:
+    mesh: [Hyperthyroidism, Anxiety]
+    terms: [hyperthyroidism panic attacks]
+
+- id: vestibular
+  name_fa: "سرگیجه‌ی وضعیتی خوش‌خیم (BPPV) با واکنش اضطرابی"
+  name_en: Benign paroxysmal positional vertigo
+  group: conditional
+  prior: 0.04
+  severity: 0.15
+  basis_fa: "فقط در صورت گزارش چرخش محیط هنگام حرکت سر، علت دهلیزی مطرح‌تر می‌شود. گیجیِ گزارش‌شده به‌تنهایی شاهد چرخش محیط نیست."
+  evidence: [AAO-2017-BPPV.s1]
+  search:
+    mesh: [Benign Paroxysmal Positional Vertigo]
+    terms: [BPPV rolling over in bed vertigo]
+
+- id: anemia
+  name_fa: "کم‌خونی (به‌عنوان عامل تشدیدکننده‌ی سرگیجه/تپش)"
+  name_en: Anaemia as a contributor
+  group: conditional
+  prior: 0.03
+  severity: 0.3
+  basis_fa: "کم‌خونی می‌تواند سرگیجه و تپش را تشدید کند ولی بیداری شبانه‌ی ناگهانی را توضیح نمی‌دهد."
+  evidence: [AAFP-2023-SYNCOPE.s2]
+  search:
+    mesh: [Anemia, Iron Deficiencies]
+    terms: [anemia presyncope evaluation]

@@ -1,0 +1,180 @@
+"""Heuristic information gain and expected reduction in weighted ranking loss.
+Mandatory safety screens override model selection. No calibrated clinical EVSI
+or patient-outcome utility is claimed.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+
+from .bayes import binary_test_gain, outcomes, weighted_entropy, weights
+from .kb import KnowledgeBase
+
+QUESTION_LIMIT = 5
+MANDATORY_FIRST = "awareness"
+MANDATORY_EVIDENCE = ("ESC-2018-SYNCOPE.s1", "NICE-CG109.s1")
+MIN_UTILITY = 0.01  # below this a question would not change anything
+DECISION_WEIGHT = 1.0  # design weight, not clinically elicited
+
+
+@dataclass(frozen=True)
+class Candidate:
+    question_id: str
+    information_gain: float  # expected severity-weighted entropy reduction (bits)
+    decision_value: float  # expected reduction in weighted ranking loss
+    utility: float
+    lookahead_value: float | None = None
+    horizon: int = 1
+
+    def as_dict(self) -> dict:
+        return {
+            "question_id": self.question_id,
+            "information_gain_bits": self.information_gain,
+            "decision_value": self.decision_value,
+            "utility": self.utility,
+            "lookahead_value": self.lookahead_value,
+            "planning_horizon": self.horizon,
+        }
+
+
+def evaluate_question(
+    kb: KnowledgeBase,
+    question_id: str,
+    dist: Mapping[str, float],
+    answers: Mapping[str, Mapping[str, tuple]],
+) -> Candidate:
+    """Score expected information and reduction in surrogate Bayes risk."""
+    question = kb.question(question_id)
+    w = weights(kb)
+
+    # Explicit surrogate loss: missing a high-severity hypothesis costs more.
+    # This is a model-based ranking loss, NOT calibrated patient outcome utility.
+    def risk(d):
+        losses = {h: d[h] * w[h] for h in d}
+        return sum(losses.values()) - max(losses.values())
+
+    baseline = risk(dist)
+    before = weighted_entropy(dist, w)
+    after = 0.0
+    value = 0.0
+    mass = 0.0
+    for _, marginal, posterior in outcomes(question, dist):
+        mass += marginal
+        after += marginal * weighted_entropy(posterior, w)
+        value += marginal * risk(posterior)
+    # The tables describe informative outcomes conditional on an answer;
+    # omitted mass is conservatively treated as no information.
+    after += max(0.0, 1 - mass) * before
+    value += max(0.0, 1 - mass) * baseline
+    value = max(0.0, baseline - value)
+    gain = round(max(before - after, 0.0), 4)
+    value = round(value, 4)
+    return Candidate(question_id, gain, value, round(gain + DECISION_WEIGHT * value, 4))
+
+
+def score(
+    kb: KnowledgeBase,
+    dist: Mapping[str, float],
+    asked: set[str],
+    answers: Mapping[str, Mapping[str, tuple]] | None = None,
+) -> list[Candidate]:
+    answers = answers or {}
+    candidates = [evaluate_question(kb, q.id, dist, answers) for q in kb.questions if q.id not in asked]
+    return sorted(candidates, key=lambda c: (-c.utility, c.question_id))
+
+
+def legal_candidates(
+    kb: KnowledgeBase,
+    dist: Mapping[str, float],
+    answers: Mapping[str, Mapping[str, tuple]],
+    top_k: int = 3,
+    *,
+    adaptive: bool = True,
+) -> tuple[list[Candidate], str]:
+    """Candidates the planner may choose from, and the reason for the set."""
+    asked = set(answers)
+    if len(asked) >= QUESTION_LIMIT:
+        return [], "question_budget_exhausted"
+    if MANDATORY_FIRST not in asked:
+        return [evaluate_question(kb, MANDATORY_FIRST, dist, answers)], "mandatory_safety_question"
+    if "cardiac_risk" not in asked:
+        return [evaluate_question(kb, "cardiac_risk", dist, answers)], "mandatory_cardiac_screen"
+    if answers.get("awareness", {}).get("state") == ("unsure",) and "seizure_signs" not in asked:
+        return [evaluate_question(kb, "seizure_signs", dist, answers)], "mandatory_uncertain_awareness_screen"
+    ranked = [c for c in score(kb, dist, asked, answers) if c.utility >= MIN_UTILITY]
+    if not ranked:
+        return [], "no_question_changes_the_differential"
+    if not adaptive:
+        return ranked[:top_k], "value_of_information"
+    # A choking awakening has a competing sleep/medical pathway. The available
+    # background card screens age, medications and medical alternatives; don't
+    # spend this slot on panic history alone.
+    if answers.get("awakening", {}).get("trigger") == ("choking",) and "background" not in asked:
+        return [evaluate_question(kb, "background", dist, answers)], "targeted_sleep_medical_screen"
+    from .lookahead import plan
+
+    remaining = QUESTION_LIMIT - len(asked)
+    values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining)
+    ranked = [replace(c, lookahead_value=values[c.question_id], horizon=remaining) for c in ranked]
+    ranked.sort(key=lambda c: (-c.lookahead_value, -c.utility, c.question_id))
+    return ranked[:top_k], "bounded_adaptive_lookahead"
+
+
+def focused_candidates(kb, dist, answers, remaining):
+    """Patient workflow. Each separately answered part consumes one question."""
+    state = answers.get("awareness", {}).get("state", ())
+    trigger = answers.get("awakening", {}).get("trigger", ())
+    required = [
+        ("awareness", True),
+        ("cardiac_risk", True),
+        ("seizure_signs", state in (("unsure",), ("delayed_recovery",))),
+        ("awakening", True),
+        ("panic_features", trigger == ("sudden",)),
+        ("background", trigger == ("choking",)),
+        ("dizziness_quality", trigger == ("positional",)),
+    ]
+    for qid, relevant in required:
+        if relevant and qid not in answers and len(kb.question(qid).parts) <= remaining:
+            return [evaluate_question(kb, qid, dist, answers)], "targeted_clinical_history"
+    feasible = [
+        c
+        for c in score(kb, dist, set(answers), answers)
+        if len(kb.question(c.question_id).parts) <= remaining and c.utility >= MIN_UTILITY
+    ]
+    return feasible[:3], "remaining_question_budget"
+
+
+# ------------------------------------------------------------- strategy gate
+@dataclass(frozen=True)
+class StrategyDecision:
+    chosen: str  # "interview" | "lab"
+    lab_gain: float
+    replaced_question_gains: tuple[tuple[str, float], ...]
+    rationale_fa: str
+    evidence: tuple[str, ...]
+
+    def as_dict(self) -> dict:
+        return {
+            "chosen": self.chosen,
+            "lab_panel_expected_gain_bits": round(self.lab_gain, 4),
+            "questions_the_lab_route_would_replace": [
+                {"question_id": q, "expected_gain_bits": round(g, 4)} for q, g in self.replaced_question_gains
+            ],
+            "rationale_fa": self.rationale_fa,
+            "evidence": list(self.evidence),
+        }
+
+
+def strategy_gate(kb: KnowledgeBase, dist: Mapping[str, float]) -> StrategyDecision:
+    """Prefer interview clinically; expose exploratory panel gain separately."""
+    panel = kb.rules.lab_panel
+    lab_gain = binary_test_gain(kb, {h: panel.p_abnormal(h) for h in dist}, dist)
+    ranked = [c for c in score(kb, dist, {MANDATORY_FIRST})][: QUESTION_LIMIT - 1]
+    replaced = tuple((c.question_id, c.information_gain) for c in ranked)
+    chosen = "interview"
+    why = (
+        "برای این شرح حال، مصاحبه مسیر پیش‌فرض است؛ پنل عمومی علل اصلی افتراق را رد نمی‌کند. "
+        "امتیازهای زیر صرفاً تخمینی‌اند و مقایسه عددی آنها برتری بالینی مسیر را اثبات نمی‌کند."
+    )
+    return StrategyDecision(chosen, lab_gain, replaced, why, panel.evidence)

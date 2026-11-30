@@ -1,0 +1,4 @@
+# Runtime + UI (pinned ranges; install with: pip install -r requirements.txt)
+pydantic>=2.7,<3
+PyYAML>=6,<7
+streamlit>=1.50,<2

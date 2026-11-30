@@ -1,0 +1,17 @@
+.......................................sss.............................. [ 69%]
+...............................                                          [100%]
+100 passed, 3 skipped in 14.52s
+
+{
+  "version": "kb-33b2e204dbb4",
+  "sources": 22,
+  "statements": 51,
+  "hypotheses": 11,
+  "questions": 10,
+  "plan_rules": 14
+}
+compileall: PASS
+kb-doc synchronization: PASS
+wheel build (pip wheel --no-deps --no-build-isolation): PASS
+wheel smoke (unpacked wheel, kb-check): PASS
+Streamlit, Ruff, mypy not installed; UI AppTest skipped, lint/format/type checks not executed. No live model or crawler run.

@@ -1,0 +1,186 @@
+"""Command line: run the interview, a scripted demo, or the evidence crawler.
+
+trace-cad interview --provider haiku|gemma|offline
+trace-cad demo [--answers answers.json] [--out report.json]
+trace-cad crawl --out runs/ [--sources pubmed,europepmc,...] [--snowball]
+trace-cad kb-check
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .agents.agents import Critic, Planner, interpret_with_model
+from .engine.answers import AnswerError, unknown_answer
+from .engine.case import VIGNETTE
+from .engine.kb import load
+from .engine.session import Session
+from .llm import providers
+from .report.builder import build_report
+from .report.render import to_html, to_markdown
+
+
+def _agents(name: str):
+    provider = providers.build(name)
+    if provider is None:
+        return None, None, None, {"provider": "offline", "model": None}
+    return provider, Planner(provider), Critic(provider), provider.describe()
+
+
+def _write(report: dict, out: str | None) -> None:
+    text = json.dumps(report, ensure_ascii=False, indent=2)
+    if not out:
+        print(text)
+        return
+    path = Path(out)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    path.with_suffix(".md").write_text(to_markdown(report), encoding="utf-8")
+    path.with_suffix(".html").write_text(to_html(report), encoding="utf-8")
+    print(f"wrote {path}, {path.with_suffix('.md')}, {path.with_suffix('.html')}", file=sys.stderr)
+
+
+def interview(args) -> None:
+    provider, planner, critic, model = _agents(args.provider)
+    session = Session(planning_mode="focused")
+    print(VIGNETTE, "\n")
+    print(
+        "اگر اکنون درد قفسه سینه، تنگی نفس شدید، غش یا کاهش هوشیاری دارید، منتظر مصاحبه نمانید و با اورژانس محلی تماس بگیرید."
+    )
+    while (qid := session.next_question(planner)) is not None:
+        question = session.kb.question(qid)
+        print(f"\n[{session.question_count + 1}/5] {question.text_fa}")
+        while True:
+            raw = input("پاسخ بیمار > ").strip()
+            reading = interpret_with_model(provider, question, raw)
+            print(
+                "تفسیر:",
+                {k: list(v) for k, v in reading.answer.items()},
+                "(نیاز به تأیید)" if reading.unresolved else "",
+            )
+            if input("تأیید؟ [Enter=بله / n] ").strip().lower() in ("n", "no", "نه"):
+                continue
+            try:
+                session.submit(qid, reading.answer, raw_text=raw, interpretation=reading)
+                break
+            except AnswerError as exc:
+                print("پاسخ نامعتبر:", exc)
+    if any(event.get("level") == "emergency" for event in session.trace):
+        print(
+            "ارزیابی فوری پزشکی لازم است. اگر هنوز گیج هستید یا علامت خطر فعلی دارید، اکنون با اورژانس محلی تماس بگیرید.",
+            flush=True,
+        )
+        critic = None
+    _write(build_report(session, model=model, critic=critic, provider=provider), args.out)
+
+
+def demo(args) -> None:
+    provider, planner, critic, model = _agents(args.provider)
+    scripted = json.loads(Path(args.answers).read_text(encoding="utf-8")) if args.answers else {}
+    session = Session(strategy="lab" if args.lab else "interview", planning_mode="focused")
+    while (qid := session.next_question(planner)) is not None:
+        answer = scripted.get(qid) or unknown_answer(session.kb.question(qid))
+        session.submit(qid, answer)
+    if session.awaiting_labs:
+        from .engine.labs import LabResults
+
+        session.submit_labs(LabResults(**scripted.get("labs", {})))
+    report = build_report(session, model=model, critic=critic, provider=provider)
+    _write(report, args.out)
+    if provider and report["model_execution"]["status"] != "validated_reply_received":
+        raise SystemExit("The selected model returned no validated reply. The report contains the rules-based result.")
+
+
+def crawl(args) -> None:
+    from .crawler.pipeline import CrawlConfig, run
+
+    config = CrawlConfig(
+        sources=tuple(args.sources.split(",")) if args.sources else CrawlConfig().sources,
+        per_query=args.per_query,
+        snowball=args.snowball,
+        fulltext_limit=args.fulltext_limit,
+        max_records=args.max_records,
+        since_year=args.since,
+        cache_dir=Path(args.cache) if args.cache else None,
+    )
+    manifest = run(config, Path(args.out))
+    print(json.dumps(manifest["summary"], ensure_ascii=False, indent=2))
+
+
+def benchmark(args) -> None:
+    from .benchmark import run_benchmark
+
+    _, planner, critic, model = _agents(args.provider)
+    result = run_benchmark(planner, critic)
+    result["model"] = model
+    text = json.dumps(result, ensure_ascii=False, indent=2)
+    if args.out:
+        path = Path(args.out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    print(json.dumps(result["summary"], indent=2))
+
+
+def kb_check(_args) -> None:
+    kb = load()
+    print(
+        json.dumps(
+            {
+                "version": kb.version,
+                "sources": len(kb.sources),
+                "statements": len(kb.statement_refs()),
+                "hypotheses": len(kb.hypotheses),
+                "questions": len(kb.questions),
+                "plan_rules": len(kb.rules.plan),
+            },
+            indent=2,
+        )
+    )
+
+
+def kb_doc(_args) -> None:
+    from .report.kbdoc import generate
+
+    print(generate(load()))
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        prog="trace-cad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("interview", help="interactive five-question interview")
+    p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
+    p.add_argument("--out")
+    p.set_defaults(func=interview)
+    p = sub.add_parser("demo", help="scripted answers (unknown for anything missing)")
+    p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
+    p.add_argument("--answers", help="JSON file {question_id: {part_id: [option ids]}}")
+    p.add_argument("--lab", action="store_true", help="force the 1 question + lab panel route")
+    p.add_argument("--out")
+    p.set_defaults(func=demo)
+    p = sub.add_parser("crawl", help="evidence discovery (needs internet)")
+    p.add_argument("--out", required=True)
+    p.add_argument("--sources", help="comma list; default all keyless sources")
+    p.add_argument("--per-query", type=int, default=20)
+    p.add_argument("--since", type=int, default=2005)
+    p.add_argument("--snowball", action="store_true")
+    p.add_argument("--fulltext-limit", type=int, default=0, help="maximum open-access PMC texts (0–100)")
+    p.add_argument("--max-records", type=int, default=3000)
+    p.add_argument("--cache")
+    p.set_defaults(func=crawl)
+    p = sub.add_parser("benchmark", help="synthetic greedy/adaptive comparison")
+    p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
+    p.add_argument("--out")
+    p.set_defaults(func=benchmark)
+    sub.add_parser("kb-check", help="validate the knowledge base").set_defaults(func=kb_check)
+    sub.add_parser("kb-doc", help="print docs/CLINICAL_LOGIC.md").set_defaults(func=kb_doc)
+    args = parser.parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

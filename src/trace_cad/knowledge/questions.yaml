@@ -1,0 +1,423 @@
+# Question bank for the fixed vignette. At most five are asked.
+#
+# A question is ONE clinical question as a physician would ask it; the answer
+# may have more than one part (e.g. "how old are you and do you take any
+# medicines?"). Each part is one of:
+#   single     - one option; likelihood[h][option] = P(option | h), rows sum to 1
+#   multi      - checklist; likelihood[item][h] = P(item present | h)
+#                (items are treated as conditionally independent)
+#   count      - checklist scored by how many items were chosen; bands map the
+#                count to a category, likelihood[h][band] = P(band | h)
+# skip_update: options that carry no diagnostic information (e.g. "not sure"
+# about age). `default` supplies the row/value for hypotheses not listed.
+#
+# All likelihoods are uncalibrated design assumptions for discrimination between the
+# listed hypotheses. They are not measured likelihood ratios, are shown in the
+# trace, and must be calibrated by clinicians before any real-world use.
+
+- id: awareness
+  short_fa: هوشیاری در حمله
+  text_fa: >-
+    کدام گزینه وضعیت هوشیاری شما را از شروع حمله تا بهبود بهتر توصیف می‌کند؟
+  rationale_fa: >-
+    مهم‌ترین گره‌ی تصمیم: ازدست‌رفتن واقعی هوشیاری با وضعیت بدنی نامشخص (سنکوپ/تشنج)
+    یک یافته‌ی پرخطر است و مسیر را اورژانسی می‌کند؛ در پانیک، هوشیاری حفظ می‌شود
+    و فقط «احساس» غش وجود دارد.
+  evidence: [NICE-CG109.s1, NICE-CG109.s8, NHS-CONFUSION.s1, ESC-2018-SYNCOPE.s1, AAFP-2017-SYNCOPE.s1]
+  parts:
+    - id: state
+      kind: single
+      skip_update: [ongoing_confusion, delayed_recovery]
+      options:
+        - id: lost
+          label_fa: واقعاً بیهوش شدم یا شاهدی دید که پاسخ نمی‌دادم
+          keywords: [از هوش رفتم, بیهوش شدم, هوشیاریم قطع شد, هوشیاری‌ام قطع شد, غش کردم, passed out, blacked out, lost consciousness]
+        - id: aware
+          label_fa: هوشیار ماندم و بعد از حمله به حالت عادی برگشتم
+          keywords: [هوشیار بودم, از هوش نرفتم, بیهوش نشدم, غش نکردم, فقط حس, فقط احساس, حواسم بود, همه چیز یادمه, همه چیز یادم هست, آگاه بودم, did not pass out, didn't pass out, stayed aware, aware]
+        - id: unsure
+          label_fa: مطمئن نیستم / تنها بودم و کسی ندید
+          keywords: [مطمئن نیستم, نمیدونم, نمی‌دانم, تنها بودم, کسی ندید, not sure, unsure]
+        - id: delayed_recovery
+          label_fa: پس از پایان حمله مدتی گیج ماندم، ولی اکنون به حالت عادی برگشته‌ام
+          keywords: [بعد از حمله گیج ماندم, confused afterwards]
+        - id: ongoing_confusion
+          label_fa: هنوز گیجم یا هوشیاری‌ام به حالت عادی برنگشته است
+          keywords: [هنوز گیجم, هنوز گیج هستم, still confused, still disoriented]
+      likelihood:
+        npa:                {lost: 0.03, aware: 0.85, unsure: 0.12}
+        arrhythmia:         {lost: 0.40, aware: 0.40, unsure: 0.20}
+        reflex_orthostatic: {lost: 0.40, aware: 0.45, unsure: 0.15}
+        sleep_breathing:    {lost: 0.05, aware: 0.80, unsure: 0.15}
+        seizure:            {lost: 0.55, aware: 0.15, unsure: 0.30}
+        nightmare_ptsd:     {lost: 0.02, aware: 0.90, unsure: 0.08}
+        substance:          {lost: 0.08, aware: 0.77, unsure: 0.15}
+        hypoglycemia:       {lost: 0.25, aware: 0.55, unsure: 0.20}
+        thyrotoxicosis:     {lost: 0.03, aware: 0.85, unsure: 0.12}
+        vestibular:         {lost: 0.03, aware: 0.87, unsure: 0.10}
+        anemia:             {lost: 0.15, aware: 0.70, unsure: 0.15}
+
+- id: awakening
+  short_fa: علت بیدار شدن
+  text_fa: >-
+    چه چیزی در شروع حمله توجه شما را جلب کرد؟
+  rationale_fa: >-
+    پانیک شبانه از خواب غیر REM و بدون رؤیا رخ می‌دهد و از کابوس، آپنه‌ی خواب و
+    بیداری ناشی از رؤیا متمایز است؛ شروع با برخاستن یا ادرار به سنکوپ وضعیتی/
+    موقعیتی و شروع با غلت زدن به BPPV اشاره دارد.
+  evidence: [CRASKE-2005.s2, NICE-CG109.s7, AASM-2017-OSA.s1, AAO-2017-BPPV.s1]
+  parts:
+    - id: trigger
+      kind: single
+      options:
+        - id: nightmare
+          label_fa: با کابوس یا خواب ترسناکی که یادم هست
+          keywords: [کابوس, خواب بد, خواب ترسناک, خواب دیدم, nightmare, dream]
+        - id: choking
+          label_fa: با خفگی، نفس‌نفس زدن یا قطع نفس (یا خروپف شدید)
+          keywords: [خفگی, خفه, نفس‌نفس, نفس نفس, نفسم بند, قطع تنفس, قطع نفس, خروپف, choking, gasping, snoring, apnea]
+        - id: sudden
+          label_fa: بی‌دلیل و ناگهانی، بدون خواب دیدن
+          keywords: [بی‌دلیل, بی دلیل, بیدلیل, ناگهانی, یهو, یکهو, یک‌دفعه, یکدفعه, بدون خواب, خواب ندیدم, کابوس نبود, suddenly, out of nowhere, no dream]
+        - id: positional
+          label_fa: با غلت زدن یا بلند شدن از تخت (مثلاً برای دستشویی)
+          keywords: [غلت, چرخیدم, بلند شدم, دستشویی, ادرار, پا شدم, ایستادم, rolled over, got up, urinate, toilet]
+        - id: unknown
+          label_fa: نمی‌دانم
+          keywords: [نمی‌دانم, نمیدونم, یادم نیست, don't know]
+      likelihood:
+        npa:                {nightmare: 0.07, choking: 0.15, sudden: 0.65, positional: 0.03, unknown: 0.10}
+        arrhythmia:         {nightmare: 0.05, choking: 0.10, sudden: 0.55, positional: 0.10, unknown: 0.20}
+        reflex_orthostatic: {nightmare: 0.03, choking: 0.05, sudden: 0.12, positional: 0.65, unknown: 0.15}
+        sleep_breathing:    {nightmare: 0.05, choking: 0.75, sudden: 0.08, positional: 0.02, unknown: 0.10}
+        seizure:            {nightmare: 0.07, choking: 0.10, sudden: 0.50, positional: 0.03, unknown: 0.30}
+        nightmare_ptsd:     {nightmare: 0.80, choking: 0.03, sudden: 0.07, positional: 0.02, unknown: 0.08}
+        substance:          {nightmare: 0.12, choking: 0.08, sudden: 0.55, positional: 0.10, unknown: 0.15}
+        hypoglycemia:       {nightmare: 0.30, choking: 0.05, sudden: 0.45, positional: 0.05, unknown: 0.15}
+        thyrotoxicosis:     {nightmare: 0.07, choking: 0.10, sudden: 0.55, positional: 0.08, unknown: 0.20}
+        vestibular:         {nightmare: 0.02, choking: 0.02, sudden: 0.08, positional: 0.80, unknown: 0.08}
+        anemia:             {nightmare: 0.05, choking: 0.05, sudden: 0.40, positional: 0.30, unknown: 0.20}
+
+- id: panic_features
+  short_fa: الگو و علائم حمله
+  text_fa: >-
+    در حمله‌ای که احساس غش داشتید، آیا ترس به‌صورت موجی ناگهانی آمد که ظرف چند دقیقه به اوج رسید؟
+    در همان حمله کدام‌یک از نشانه‌های فهرست‌شده همراه احساس غش بود؟
+  rationale_fa: >-
+    حمله‌ی پانیک طبق DSM-5-TR موجی ناگهانی است که ظرف چند دقیقه به اوج می‌رسد و
+    دست‌کم ۴ علامت از ۱۳ علامت دارد؛ «احساس غش» در شرح حال وجود دارد،
+    پس دست‌کم ۳ علامت دیگر لازم است. درد قفسه سینه یا تنگی نفس هم برای ایمنی ثبت
+    می‌شود.
+  evidence: [DSM5TR-PANIC.s1, AAFP-2022-ANXIETY.s2]
+  parts:
+    - id: onset
+      kind: single
+      skip_update: [unknown]
+      options:
+        - id: abrupt
+          label_fa: بله، ناگهانی و ظرف چند دقیقه به اوج رسید
+          keywords: [ناگهانی, یهو, یکدفعه, چند دقیقه, سریع اوج, sudden, peaked]
+        - id: gradual
+          label_fa: نه، کم‌کم شروع شد یا طولانی شد
+          keywords: [کم‌کم, کم کم, تدریجی, آرام آرام, طول کشید, gradual, slowly]
+        - id: unknown
+          label_fa: یادم نیست
+          keywords: [یادم نیست, نمی‌دانم, نمیدونم]
+      likelihood:
+        npa:                {abrupt: 0.85, gradual: 0.15}
+        arrhythmia:         {abrupt: 0.70, gradual: 0.30}
+        reflex_orthostatic: {abrupt: 0.55, gradual: 0.45}
+        sleep_breathing:    {abrupt: 0.70, gradual: 0.30}
+        seizure:            {abrupt: 0.85, gradual: 0.15}
+        nightmare_ptsd:     {abrupt: 0.70, gradual: 0.30}
+        substance:          {abrupt: 0.55, gradual: 0.45}
+        hypoglycemia:       {abrupt: 0.35, gradual: 0.65}
+        thyrotoxicosis:     {abrupt: 0.50, gradual: 0.50}
+        vestibular:         {abrupt: 0.85, gradual: 0.15}
+        anemia:             {abrupt: 0.30, gradual: 0.70}
+    - id: symptoms
+      kind: count
+      none_option: none
+      unknown_option: unknown
+      options:
+        - {id: palpitations, label_fa: تپش قلب یا ضربان تند, keywords: [تپش, ضربان تند, قلبم تند, قلبم میزد, palpitation, racing heart]}
+        - {id: sweating, label_fa: تعریق, keywords: [تعریق, عرق, sweat]}
+        - {id: trembling, label_fa: لرزش, keywords: [لرزش, لرزیدم, میلرزیدم, tremb, shak]}
+        - {id: dyspnea, label_fa: احساس تنگی نفس, keywords: [تنگی نفس, نفسم بالا نمی‌آمد, نفس کم, short of breath, breathless]}
+        - {id: choking_sx, label_fa: احساس خفگی, keywords: [خفگی, خفه, choking]}
+        - {id: chest_pain, label_fa: درد یا فشار قفسه سینه, keywords: [درد قفسه, درد سینه, فشار روی سینه, سینه‌ام درد, chest pain, chest tight]}
+        - {id: nausea, label_fa: تهوع یا ناراحتی شکم, keywords: [تهوع, حالت تهوع, دل‌پیچه, دل پیچه, nausea]}
+        - {id: heat_chills, label_fa: گر گرفتن یا لرز, keywords: [گر گرفتن, گرگرفتگی, لرز, chills, hot flush]}
+        - {id: paresthesia, label_fa: گزگز یا بی‌حسی, keywords: [گزگز, مورمور, بی‌حسی, بی حسی, tingling, numb]}
+        - {id: derealization, label_fa: احساس غیرواقعی بودن یا جدا شدن از خود, keywords: [غیرواقعی, مسخ, جدا شدن از خود, unreal, detached]}
+        - {id: fear_control, label_fa: ترس از دست دادن کنترل یا دیوانه شدن, keywords: [کنترل, دیوانه, losing control, going crazy]}
+        - {id: fear_dying, label_fa: ترس از مردن, keywords: [مردن, میمیرم, می‌میرم, مرگ, dying, die]}
+        - {id: none, label_fa: هیچ‌کدام, keywords: [هیچکدام, هیچ‌کدام, هیچی, none]}
+        - {id: unknown, label_fa: یادم نیست, keywords: [یادم نیست, نمی‌دانم]}
+      bands:
+        - {id: three_plus, min: 3}
+        - {id: one_two, min: 1}
+        - {id: zero, min: 0}
+      likelihood:
+        npa:                {three_plus: 0.70, one_two: 0.25, zero: 0.05}
+        arrhythmia:         {three_plus: 0.35, one_two: 0.45, zero: 0.20}
+        reflex_orthostatic: {three_plus: 0.25, one_two: 0.50, zero: 0.25}
+        sleep_breathing:    {three_plus: 0.30, one_two: 0.50, zero: 0.20}
+        seizure:            {three_plus: 0.15, one_two: 0.40, zero: 0.45}
+        nightmare_ptsd:     {three_plus: 0.35, one_two: 0.45, zero: 0.20}
+        substance:          {three_plus: 0.50, one_two: 0.40, zero: 0.10}
+        hypoglycemia:       {three_plus: 0.45, one_two: 0.45, zero: 0.10}
+        thyrotoxicosis:     {three_plus: 0.45, one_two: 0.45, zero: 0.10}
+        vestibular:         {three_plus: 0.20, one_two: 0.45, zero: 0.35}
+        anemia:             {three_plus: 0.15, one_two: 0.50, zero: 0.35}
+
+- id: background
+  short_fa: سن، بیماری و دارو/مواد
+  text_fa: >-
+    چند سال دارید، و آیا بیماری زمینه‌ای دارید یا دارو یا ماده‌ای مصرف می‌کنید
+    (یا اخیراً قطع کرده‌اید)؟ مثلاً دیابت با انسولین یا قرص قند، تیروئید، صرع،
+    آسم یا ریفلاکس، قهوه/چای پررنگ یا انرژی‌زای زیاد، الکل یا داروی آرام‌بخش و
+    خواب‌آور، مواد محرک، یا داروی تازه.
+  rationale_fa: >-
+    تشخیص پانیک مستلزم رد علت دارویی/مواد و بیماری طبی (مثل پرکاری تیروئید) است
+    و NICE دریافت سابقه‌ی شخصی و خوددرمانی را جزء فرایند تشخیص می‌داند؛ سن بالا
+    احتمال علت قلبی را بالا می‌برد و شروع پانیک را آتیپیک می‌کند.
+  evidence: [AAFP-2022-ANXIETY.s1, NICE-CG113.s2, ADA-2026-HYPO.s1, ESC-2018-SYNCOPE.s1]
+  parts:
+    - id: age
+      kind: single
+      skip_update: [unknown]
+      age_field: true
+      options:
+        - {id: lt40, label_fa: کمتر از ۴۰ سال, keywords: []}
+        - {id: from40to59, label_fa: ۴۰ تا ۵۹ سال, keywords: []}
+        - {id: ge60, label_fa: ۶۰ سال یا بیشتر, keywords: []}
+        - {id: unknown, label_fa: نگفت, keywords: []}
+      likelihood:
+        npa:                {lt40: 0.62, from40to59: 0.30, ge60: 0.08}
+        arrhythmia:         {lt40: 0.25, from40to59: 0.35, ge60: 0.40}
+        reflex_orthostatic: {lt40: 0.40, from40to59: 0.30, ge60: 0.30}
+        sleep_breathing:    {lt40: 0.20, from40to59: 0.45, ge60: 0.35}
+        seizure:            {lt40: 0.45, from40to59: 0.30, ge60: 0.25}
+        nightmare_ptsd:     {lt40: 0.60, from40to59: 0.30, ge60: 0.10}
+        substance:          {lt40: 0.55, from40to59: 0.35, ge60: 0.10}
+        hypoglycemia:       {lt40: 0.25, from40to59: 0.35, ge60: 0.40}
+        thyrotoxicosis:     {lt40: 0.45, from40to59: 0.35, ge60: 0.20}
+        vestibular:         {lt40: 0.15, from40to59: 0.40, ge60: 0.45}
+        anemia:             {lt40: 0.35, from40to59: 0.30, ge60: 0.35}
+    - id: conditions
+      kind: multi
+      none_option: none
+      unknown_option: unknown
+      options:
+        - {id: insulin_su, label_fa: دیابت با انسولین یا قرص پایین‌آورنده‌ی قند, keywords: [انسولین, گلی‌بن, گلیبنکلامید, گلی‌کلازید, insulin, sulfonylurea]}
+        - {id: thyroid, label_fa: بیماری تیروئید یا مصرف قرص تیروئید, keywords: [تیروئید, لووتیروکسین, پرکاری, thyroid, levothyroxine]}
+        - {id: epilepsy, label_fa: سابقه‌ی صرع یا تشنج, keywords: [صرع, تشنج, epilepsy, seizure]}
+        - {id: asthma_reflux, label_fa: آسم یا ریفلاکس شبانه, keywords: [آسم, ریفلاکس, ترش کردن, سوزش سر دل, asthma, reflux]}
+        - {id: caffeine, label_fa: قهوه، چای پررنگ یا انرژی‌زای زیاد, keywords: [قهوه, چای, انرژی‌زا, انرژی زا, نوشابه انرژی, کافئین, coffee, caffeine, energy drink]}
+        - {id: alcohol_sedative, label_fa: مصرف یا قطع اخیر الکل یا داروی آرام‌بخش/خواب‌آور, keywords: [الکل, مشروب, آرام‌بخش, آرامبخش, خواب‌آور, خواب آور, آلپرازولام, کلونازپام, لورازپام, قرص خواب, alcohol, benzodiazepine, sleeping pill]}
+        - {id: stimulants, label_fa: مواد محرک (آمفتامین، شیشه، کوکائین، ریتالین) یا حشیش, keywords: [شیشه, آمفتامین, کوکائین, ریتالین, حشیش, گل, ماریجوانا, محرک, stimulant, cannabis]}
+        - {id: new_medication, label_fa: داروی تازه (مثلاً ضدافسردگی، اسپری آسم، ضداحتقان، کورتون، داروی فشار), keywords: [داروی جدید, داروی تازه, تازه شروع, اسپری, سالبوتامول, کورتون, ضداحتقان, فشار خون, ضدافسردگی, new medication]}
+        - {id: none, label_fa: هیچ‌کدام, keywords: [هیچکدام, هیچ‌کدام, ندارم, مصرف نمیکنم, مصرف نمی‌کنم, سالمم, none]}
+        - {id: unknown, label_fa: نامشخص, keywords: []}
+      likelihood:
+        insulin_su:       {hypoglycemia: 0.95, default: 0.05}
+        thyroid:          {thyrotoxicosis: 0.60, default: 0.04}
+        epilepsy:         {seizure: 0.45, default: 0.01}
+        asthma_reflux:    {sleep_breathing: 0.30, default: 0.10}
+        caffeine:         {substance: 0.55, npa: 0.22, default: 0.15}
+        alcohol_sedative: {substance: 0.45, npa: 0.06, default: 0.04}
+        stimulants:       {substance: 0.30, default: 0.03}
+        new_medication:   {substance: 0.35, reflex_orthostatic: 0.15, default: 0.06}
+
+- id: cardiac_risk
+  short_fa: خطر قلبی
+  text_fa: >-
+    کدام‌یک از نشانه‌ها یا سوابق خطر قلبی فهرست‌شده دربارهٔ شما صدق می‌کند؟
+  rationale_fa: >-
+    بیماری ساختاری قلب، سابقه‌ی خانوادگی مرگ ناگهانی زیر ۴۰ سال و علائم حین
+    فعالیت، معیارهای خطر بالا هستند و ارجاع قلبی ظرف ۲۴ ساعت را لازم می‌کنند؛
+    «تپش ناگهانی که بلافاصله به غش برسد» نیز معیار خطر بالاست. کانالوپاتی‌هایی
+    مثل بروگادا و QT طولانی ممکن است رویداد شبانه بدهند.
+  evidence: [NICE-CG109.s3, ESC-2018-SYNCOPE.s1]
+  parts:
+    - id: risk
+      kind: multi
+      none_option: none
+      unknown_option: unknown
+      options:
+        - {id: current_danger, label_fa: اکنون درد قفسه سینه یا تنگی نفس شدید یا اختلال هوشیاری دارم, keywords: [الان درد قفسه سینه دارم, همین الان درد سینه دارم, الان تنگی نفس شدید دارم, الان گیج و منگ هستم]}
+        - {id: structural, label_fa: بیماری قلبی شناخته‌شده در خودم, keywords: [بیماری قلبی, نارسایی قلب, سکته قلبی, دریچه, آریتمی دارم, باتری قلب, پیس‌میکر, قلبم مشکل دارد, heart disease, heart failure]}
+        - {id: family_scd, label_fa: مرگ ناگهانی زیر ۴۰ سال یا بیماری ارثی قلب در خانواده, keywords: [مرگ ناگهانی, فوت ناگهانی, ناگهانی فوت, ناگهانی مرد, در خواب فوت, در خواب مرد, ارثی, بروگادا, sudden death, family history]}
+        - {id: exertional, label_fa: احساس غش یا تنگی نفس با فعالیت, keywords: [با فعالیت, موقع ورزش, پله, ورزش که می‌کنم, exertion, exercise]}
+        - {id: palp_first, label_fa: اول تپش ناگهانی قلب آمد، بعد احساس غش, keywords: [اول تپش, اول قلبم, قبلش تپش, تپش اول, first palpitation]}
+        - {id: none, label_fa: هیچ‌کدام, keywords: [نه, خیر, ندارم, هیچکدام, هیچ‌کدام, "no", none]}
+        - {id: unknown, label_fa: نمی‌دانم, keywords: [نمی‌دانم, نمیدونم, اطلاع ندارم]}
+      likelihood:
+        current_danger: {default: 0.05}
+        structural: {arrhythmia: 0.30, reflex_orthostatic: 0.08, default: 0.05}
+        family_scd: {arrhythmia: 0.15, default: 0.03}
+        exertional: {arrhythmia: 0.20, anemia: 0.20, default: 0.04}
+        palp_first: {arrhythmia: 0.45, thyrotoxicosis: 0.20, substance: 0.15, npa: 0.10, default: 0.07}
+
+- id: palpitation_onset
+  short_fa: ترتیب تپش و غش
+  text_fa: >-
+    آیا قبل از اینکه احساس غش و ترس بیاید، ناگهان قلبتان شروع به تپیدن تند یا
+    نامنظم کرد (یعنی تپش اول بود)، یا تپش بعد از ترس آمد؟
+  rationale_fa: >-
+    «تپش ناگهانی که بلافاصله به غش منجر شود» از معیارهای خطر بالای سنکوپ قلبی
+    است؛ تپشِ بعد از ترس بیشتر با پانیک سازگار است ولی آریتمی را رد نمی‌کند.
+  evidence: [ESC-2018-SYNCOPE.s1, ESC-2018-SYNCOPE.s3]
+  parts:
+    - id: sequence
+      kind: single
+      skip_update: [unknown]
+      options:
+        - {id: palp_first, label_fa: اول تپش آمد، بعد احساس غش و ترس, keywords: [اول تپش, اول قلبم, اول ضربان, قبلش تپش, قبل از ترس, first palpitation]}
+        - {id: palp_after, label_fa: اول ترس بود، تپش بعدش آمد, keywords: [بعد از ترس, بعدش تپش, اول ترس, after the fear]}
+        - {id: no_palp, label_fa: تپش قلب نداشتم, keywords: [تپش نداشتم, تپش نه, ضربانم عادی, no palpitation]}
+        - {id: unknown, label_fa: متوجه نشدم, keywords: [متوجه نشدم, نمی‌دانم, نمیدونم, یادم نیست]}
+      likelihood:
+        npa:                {palp_first: 0.12, palp_after: 0.55, no_palp: 0.33}
+        arrhythmia:         {palp_first: 0.50, palp_after: 0.20, no_palp: 0.30}
+        reflex_orthostatic: {palp_first: 0.10, palp_after: 0.25, no_palp: 0.65}
+        sleep_breathing:    {palp_first: 0.08, palp_after: 0.40, no_palp: 0.52}
+        seizure:            {palp_first: 0.08, palp_after: 0.25, no_palp: 0.67}
+        nightmare_ptsd:     {palp_first: 0.05, palp_after: 0.55, no_palp: 0.40}
+        substance:          {palp_first: 0.20, palp_after: 0.45, no_palp: 0.35}
+        hypoglycemia:       {palp_first: 0.15, palp_after: 0.50, no_palp: 0.35}
+        thyrotoxicosis:     {palp_first: 0.25, palp_after: 0.45, no_palp: 0.30}
+        vestibular:         {palp_first: 0.03, palp_after: 0.30, no_palp: 0.67}
+        anemia:             {palp_first: 0.20, palp_after: 0.35, no_palp: 0.45}
+
+- id: seizure_signs
+  short_fa: نشانه‌های تشنج
+  text_fa: >-
+    شما یا شاهد حمله کدام‌یک از این نشانه‌ها را مشاهده کردید؟
+  rationale_fa: >-
+    گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی طول‌کشیده، وضعیت غیرعادی بدن و
+    دژاوو از ویژگی‌های تشنج‌اند و ارجاع سریع به متخصص صرع را لازم می‌کنند.
+  evidence: [NICE-CG109.s6, NICE-NG217.s1, TINUPER-2016-SHE.s1]
+  parts:
+    - id: signs
+      kind: multi
+      none_option: none
+      unknown_option: unknown
+      options:
+        - {id: tongue_bite, label_fa: گاز گرفتن زبان, keywords: [زبانم, گاز گرفت, tongue]}
+        - {id: incontinence, label_fa: بی‌اختیاری ادرار, keywords: [بی‌اختیاری, خیس, ادرار کردم, incontinence]}
+        - {id: post_confusion, label_fa: گیجی و منگی طول‌کشیده بعد از حمله, keywords: [بعد از حمله گیج, پس از حمله گیج, confused afterwards, confusion after the episode]}
+        - {id: jerking, label_fa: حرکات تکانی طولانی یا وضعیت غیرعادی بدن (به گفته‌ی شاهد), keywords: [تکان طولانی, تکان‌های طولانی, وضعیت غیرعادی بدن, prolonged jerking, unusual posturing]}
+        - {id: deja_vu, label_fa: حس «قبلاً دیده‌ام» پیش از حمله, keywords: [دژاوو, قبلا دیده, déjà, deja]}
+        - {id: none, label_fa: هیچ‌کدام, keywords: [نه, خیر, هیچکدام, هیچ‌کدام, نداشتم, "no", none]}
+        - {id: unknown, label_fa: نمی‌دانم / شاهدی نبود, keywords: [نمی‌دانم, نمیدونم, کسی ندید, تنها بودم]}
+      likelihood:
+        tongue_bite:    {seizure: 0.30, default: 0.02}
+        incontinence:   {seizure: 0.25, reflex_orthostatic: 0.05, hypoglycemia: 0.05, default: 0.02}
+        post_confusion: {seizure: 0.55, hypoglycemia: 0.35, arrhythmia: 0.08, reflex_orthostatic: 0.05, default: 0.03}
+        jerking:        {seizure: 0.45, reflex_orthostatic: 0.10, arrhythmia: 0.08, default: 0.03}
+        deja_vu:        {seizure: 0.15, default: 0.02}
+
+- id: pattern_history
+  short_fa: سابقه و نگرانی
+  text_fa: >-
+    پیش از این هفته چه سابقه‌ای از چنین حمله‌هایی داشتید؟ نگرانی مداوم یا تغییر رفتار به علت این حمله‌ها چه مدت ادامه داشته است؟
+  rationale_fa: >-
+    برای اختلال پانیک، حملات مکرر غیرمنتظره و دست‌کم یک ماه نگرانی پایدار یا
+    تغییر رفتار لازم است؛ این پاسخ بین «حمله‌ی پانیک» و «اختلال پانیک» تمایز
+    می‌گذارد.
+  evidence: [DSM5TR-PANIC.s2, CRASKE-2005.s1]
+  parts:
+    - id: prior_attacks
+      kind: single
+      skip_update: [unknown]
+      options:
+        - {id: daytime_too, label_fa: بله، در طول روز هم حمله داشته‌ام, keywords: [روز هم, در طول روز, بیداری هم, during the day]}
+        - {id: night_before, label_fa: قبلاً هم فقط شب‌ها داشته‌ام, keywords: [قبلا هم شب, ماه‌های قبل, قبلاً هم, before too]}
+        - {id: first_time, label_fa: نه، فقط همین هفته, keywords: [فقط همین هفته, اولین بار, اولین بار است, قبلا نداشتم, first time]}
+        - {id: unknown, label_fa: نامشخص, keywords: []}
+      likelihood:
+        npa:                {daytime_too: 0.50, night_before: 0.20, first_time: 0.30}
+        arrhythmia:         {daytime_too: 0.20, night_before: 0.20, first_time: 0.60}
+        reflex_orthostatic: {daytime_too: 0.20, night_before: 0.25, first_time: 0.55}
+        sleep_breathing:    {daytime_too: 0.10, night_before: 0.45, first_time: 0.45}
+        seizure:            {daytime_too: 0.10, night_before: 0.40, first_time: 0.50}
+        nightmare_ptsd:     {daytime_too: 0.10, night_before: 0.45, first_time: 0.45}
+        substance:          {daytime_too: 0.25, night_before: 0.15, first_time: 0.60}
+        hypoglycemia:       {daytime_too: 0.20, night_before: 0.30, first_time: 0.50}
+        thyrotoxicosis:     {daytime_too: 0.35, night_before: 0.15, first_time: 0.50}
+        vestibular:         {daytime_too: 0.20, night_before: 0.30, first_time: 0.50}
+        anemia:             {daytime_too: 0.25, night_before: 0.20, first_time: 0.55}
+    - id: worry
+      kind: single
+      skip_update: [unknown]
+      options:
+        - {id: month_plus, label_fa: بله، بیش از یک ماه است نگرانم/رفتارم عوض شده, keywords: [یک ماه, ماه‌هاست, چند ماه, مدت‌هاست, more than a month]}
+        - {id: recent, label_fa: بله، ولی فقط از همین هفته, keywords: [از همین هفته, این چند روز, اخیرا, این هفته]}
+        - {id: no_worry, label_fa: نه، نگرانی خاصی ندارم, keywords: [نگران نیستم, نگرانی ندارم, نه نگران, not worried]}
+        - {id: unknown, label_fa: نامشخص, keywords: []}
+      likelihood:
+        npa:     {month_plus: 0.30, recent: 0.50, no_worry: 0.20}
+        default: {month_plus: 0.12, recent: 0.38, no_worry: 0.50}
+
+- id: dizziness_quality
+  short_fa: نوع سرگیجه
+  text_fa: >-
+    اگر هنگام حمله احساس ناپایداری داشتید، چه حسی بود: چرخش اتاق، یا سبکی سر و
+    سیاهی رفتن چشم مثل اینکه دارید غش می‌کنید، یا بیشتر عدم تعادل؟
+  rationale_fa: >-
+    سرگیجه‌ی چرخشی با غلت زدن به BPPV اشاره دارد؛ سبکی سر و سیاهی رفتن چشم
+    (پرسنکوپ) مسیر ارزیابی سنکوپ/قلبی را حفظ می‌کند.
+  evidence: [AAO-2017-BPPV.s1, AAFP-2017-SYNCOPE.s1]
+  parts:
+    - id: quality
+      kind: single
+      skip_update: [unknown]
+      options:
+        - {id: spinning, label_fa: اتاق دور سرم می‌چرخید, keywords: [می‌چرخید, میچرخید, چرخش, دور سرم, vertigo, spinning]}
+        - {id: lightheaded, label_fa: سبکی سر و سیاهی رفتن چشم, keywords: [سبکی سر, سیاهی, چشمم سیاهی, داشتم غش, lightheaded, faint]}
+        - {id: unsteady, label_fa: بیشتر عدم تعادل, keywords: [تعادل, تلوتلو, unsteady, balance]}
+        - {id: unknown, label_fa: نمی‌توانم توضیح دهم, keywords: [نمی‌دانم, نمیدونم]}
+      likelihood:
+        npa:                {spinning: 0.10, lightheaded: 0.75, unsteady: 0.15}
+        arrhythmia:         {spinning: 0.05, lightheaded: 0.85, unsteady: 0.10}
+        reflex_orthostatic: {spinning: 0.05, lightheaded: 0.85, unsteady: 0.10}
+        sleep_breathing:    {spinning: 0.10, lightheaded: 0.60, unsteady: 0.30}
+        seizure:            {spinning: 0.15, lightheaded: 0.50, unsteady: 0.35}
+        nightmare_ptsd:     {spinning: 0.10, lightheaded: 0.65, unsteady: 0.25}
+        substance:          {spinning: 0.10, lightheaded: 0.65, unsteady: 0.25}
+        hypoglycemia:       {spinning: 0.07, lightheaded: 0.70, unsteady: 0.23}
+        thyrotoxicosis:     {spinning: 0.07, lightheaded: 0.70, unsteady: 0.23}
+        vestibular:         {spinning: 0.85, lightheaded: 0.05, unsteady: 0.10}
+        anemia:             {spinning: 0.05, lightheaded: 0.80, unsteady: 0.15}
+
+- id: duration
+  short_fa: مدت حمله
+  text_fa: هر حمله تقریباً چقدر طول کشید تا کاملاً حالتان سر جایش بیاید؟
+  rationale_fa: >-
+    حملات پانیک معمولاً ظرف چند دقیقه اوج می‌گیرند و فروکش می‌کنند؛ رویدادهای
+    چندثانیه‌ای و کلیشه‌ای بیشتر با تشنج یا آریتمی، و علائمی که تا خوردن غذا
+    ادامه دارند با افت قند سازگارند.
+  evidence: [DSM5TR-PANIC.s1, TINUPER-2016-SHE.s1, ADA-2026-HYPO.s2]
+  parts:
+    - id: length
+      kind: single
+      skip_update: [unknown]
+      options:
+        - {id: seconds, label_fa: چند ثانیه تا یکی دو دقیقه, keywords: [چند ثانیه, یک دقیقه, یکی دو دقیقه, خیلی کوتاه, seconds]}
+        - {id: minutes, label_fa: حدود ۵ تا ۳۰ دقیقه, keywords: [چند دقیقه, ده دقیقه, ربع ساعت, نیم ساعت, ۱۰ دقیقه, 10 دقیقه, minutes]}
+        - {id: long, label_fa: بیش از یک ساعت یا تا وقتی چیزی خوردم, keywords: [یک ساعت, چند ساعت, تا صبح, تا چیزی خوردم, hours]}
+        - {id: unknown, label_fa: یادم نیست, keywords: [یادم نیست, نمی‌دانم]}
+      likelihood:
+        npa:                {seconds: 0.15, minutes: 0.75, long: 0.10}
+        arrhythmia:         {seconds: 0.45, minutes: 0.40, long: 0.15}
+        reflex_orthostatic: {seconds: 0.60, minutes: 0.35, long: 0.05}
+        sleep_breathing:    {seconds: 0.55, minutes: 0.40, long: 0.05}
+        seizure:            {seconds: 0.75, minutes: 0.20, long: 0.05}
+        nightmare_ptsd:     {seconds: 0.25, minutes: 0.65, long: 0.10}
+        substance:          {seconds: 0.15, minutes: 0.55, long: 0.30}
+        hypoglycemia:       {seconds: 0.10, minutes: 0.45, long: 0.45}
+        thyrotoxicosis:     {seconds: 0.15, minutes: 0.60, long: 0.25}
+        vestibular:         {seconds: 0.70, minutes: 0.25, long: 0.05}
+        anemia:             {seconds: 0.30, minutes: 0.50, long: 0.20}

@@ -1,0 +1,3010 @@
+{
+  "protocol": "trace-cad-nocturnal-v7-focused",
+  "software_version": "7.0.0",
+  "knowledge_base": "kb-d2ef640a9407",
+  "generated_at": "2026-11-29T19:20:29+00:00",
+  "research_only": true,
+  "model": {
+    "provider": "offline",
+    "model": null
+  },
+  "case": {
+    "vignette": "I woke up in the middle of the night 3 nights in the last week and felt like I was losing consciousness and I was confused and I was afraid of something bad happening.",
+    "history_fa": "در سه شب از هفتهٔ گذشته، بیمار نیمه‌شب با احساس نزدیک به غش، گیجی و ترس از وقوع اتفاق بد بیدار شده است. قطع واقعی هوشیاری و زمان رفع گیجی مشخص نیست.",
+    "history_observations": [
+      "H1.frequency",
+      "H1.from_sleep",
+      "H1.near_loc",
+      "H1.confusion",
+      "H1.dread"
+    ],
+    "findings": [
+      "H1.frequency",
+      "H1.from_sleep",
+      "H1.near_loc",
+      "H1.confusion",
+      "H1.dread"
+    ]
+  },
+  "strategy": {
+    "chosen": "interview",
+    "lab_panel_expected_gain_bits": 0.1241,
+    "questions_the_lab_route_would_replace": [
+      {
+        "question_id": "background",
+        "expected_gain_bits": 0.8193
+      },
+      {
+        "question_id": "awakening",
+        "expected_gain_bits": 0.7246
+      },
+      {
+        "question_id": "cardiac_risk",
+        "expected_gain_bits": 0.2727
+      },
+      {
+        "question_id": "panic_features",
+        "expected_gain_bits": 0.3147
+      }
+    ],
+    "rationale_fa": "برای این شرح حال، مصاحبه مسیر پیش‌فرض است؛ پنل عمومی علل اصلی افتراق را رد نمی‌کند. امتیازهای زیر صرفاً تخمینی‌اند و مقایسه عددی آنها برتری بالینی مسیر را اثبات نمی‌کند.",
+    "evidence": [
+      "AAFP-2023-SYNCOPE.s2",
+      "AAFP-2017-SYNCOPE.s1",
+      "NICE-CG113.s1"
+    ],
+    "applied": "interview",
+    "override": false
+  },
+  "planning_mode": "focused",
+  "question_count": 5,
+  "questions": [
+    "awareness",
+    "cardiac_risk",
+    "awakening",
+    "panic_features"
+  ],
+  "lab_panel_requested": false,
+  "question_limit": 5,
+  "observations": {
+    "H1": {
+      "type": "vignette",
+      "text": "I woke up in the middle of the night 3 nights in the last week and felt like I was losing consciousness and I was confused and I was afraid of something bad happening."
+    },
+    "H1.frequency": {
+      "type": "vignette_finding",
+      "label_fa": "سه شب در هفتهٔ اخیر",
+      "quote": "3 nights in the last week",
+      "span": [
+        37,
+        62
+      ]
+    },
+    "H1.from_sleep": {
+      "type": "vignette_finding",
+      "label_fa": "بیدار شدن در نیمه‌شب",
+      "quote": "I woke up in the middle of the night",
+      "span": [
+        0,
+        36
+      ]
+    },
+    "H1.near_loc": {
+      "type": "vignette_finding",
+      "label_fa": "احساس ازدست‌دادن هوشیاری",
+      "quote": "felt like I was losing consciousness",
+      "span": [
+        67,
+        103
+      ]
+    },
+    "H1.confusion": {
+      "type": "vignette_finding",
+      "label_fa": "گیجی با زمان بهبود نامشخص",
+      "quote": "I was confused",
+      "span": [
+        108,
+        122
+      ]
+    },
+    "H1.dread": {
+      "type": "vignette_finding",
+      "label_fa": "ترس از وقوع اتفاق بد",
+      "quote": "I was afraid of something bad happening",
+      "span": [
+        127,
+        166
+      ]
+    },
+    "A:awareness": {
+      "type": "answer",
+      "question_fa": "کدام گزینه وضعیت هوشیاری شما را از شروع حمله تا بهبود بهتر توصیف می‌کند؟",
+      "answer": {
+        "state": [
+          "aware"
+        ]
+      },
+      "answer_labels_fa": {
+        "state": [
+          "هوشیار ماندم و بعد از حمله به حالت عادی برگشتم"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation_method": null,
+      "interpretation_proposal": null,
+      "proposal_span_basis": "normalized_text; not raw offsets; user-confirmed options authoritative"
+    },
+    "A:cardiac_risk": {
+      "type": "answer",
+      "question_fa": "کدام‌یک از نشانه‌ها یا سوابق خطر قلبی فهرست‌شده دربارهٔ شما صدق می‌کند؟",
+      "answer": {
+        "risk": [
+          "none"
+        ]
+      },
+      "answer_labels_fa": {
+        "risk": [
+          "هیچ‌کدام"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation_method": null,
+      "interpretation_proposal": null,
+      "proposal_span_basis": "normalized_text; not raw offsets; user-confirmed options authoritative"
+    },
+    "A:awakening": {
+      "type": "answer",
+      "question_fa": "چه چیزی در شروع حمله توجه شما را جلب کرد؟",
+      "answer": {
+        "trigger": [
+          "sudden"
+        ]
+      },
+      "answer_labels_fa": {
+        "trigger": [
+          "بی‌دلیل و ناگهانی، بدون خواب دیدن"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation_method": null,
+      "interpretation_proposal": null,
+      "proposal_span_basis": "normalized_text; not raw offsets; user-confirmed options authoritative"
+    },
+    "A:panic_features": {
+      "type": "answer",
+      "question_fa": "در حمله‌ای که احساس غش داشتید، آیا ترس به‌صورت موجی ناگهانی آمد که ظرف چند دقیقه به اوج رسید؟ در همان حمله کدام‌یک از نشانه‌های فهرست‌شده همراه احساس غش بود؟",
+      "answer": {
+        "onset": [
+          "abrupt"
+        ],
+        "symptoms": [
+          "palpitations",
+          "sweating",
+          "trembling",
+          "fear_dying"
+        ]
+      },
+      "answer_labels_fa": {
+        "onset": [
+          "بله، ناگهانی و ظرف چند دقیقه به اوج رسید"
+        ],
+        "symptoms": [
+          "تپش قلب یا ضربان تند",
+          "تعریق",
+          "لرزش",
+          "ترس از مردن"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation_method": null,
+      "interpretation_proposal": null,
+      "proposal_span_basis": "normalized_text; not raw offsets; user-confirmed options authoritative"
+    }
+  },
+  "disposition": "soon",
+  "claims": [
+    {
+      "id": "DXS-IMPRESSION",
+      "kind": "diagnostic_statement",
+      "title": "جمع‌بندی تشخیصی",
+      "text": "تشخیص کاری: حملات پانیک شبانه (Nocturnal panic attacks) (رتبه‌بندی تخمینی وزن بالا). باید رد شود: آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW)؛ تشنج شبانه (صرع هیپرموتور مرتبط با خواب، تشنج لوب تمپورال با ترس ایکتال). سایر افتراق‌ها: علت دارویی/مواد (کافئین یا انرژی‌زا، محرک‌ها، ترک الکل یا آرام‌بخش، داروی جدید) (وزن کم). بررسی و کم‌احتمال شد: پرکاری تیروئید (با پاسخ «الگو و علائم حمله»)؛ اختلال تنفسی خواب (با پاسخ «علت بیدار شدن»)؛ افت قند شبانه (با پاسخ «الگو و علائم حمله»)؛ کابوس/بیداری ناشی از رؤیا (با پاسخ «علت بیدار شدن»)؛ پرسنکوپ/سنکوپ رفلکسی یا وضعیتی (با پاسخ «علت بیدار شدن»).",
+      "rationale": "جمع‌بندی رتبه‌بندی افتراق؛ علل خطرناک تا رد با ECG و ارزیابی بالینی در فهرست می‌مانند.",
+      "evidence": [
+        "CRASKE-2005.s1",
+        "CRASKE-2005.s2",
+        "DSM5TR-PANIC.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "AAFP-2022-ANXIETY.s2",
+        "AAFP-2022-ANXIETY.s3",
+        "NICE-CG109.s3",
+        "TINUPER-2016-SHE.s1",
+        "NICE-CG109.s6",
+        "AAFP-2022-ANXIETY.s1",
+        "NICE-CG113.s2",
+        "MERCK-PANIC.s1"
+      ],
+      "observations": [
+        "H1",
+        "A:awareness",
+        "A:cardiac_risk",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "impression-from-ranking",
+      "status": "working_impression",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "DXS-PANIC-ATTACK",
+      "kind": "diagnostic_statement",
+      "title": "حمله‌ی پانیک",
+      "text": "الگوی حمله با معیارهای علامتی حمله‌ی پانیک سازگار است (شروع ناگهانی با اوج در چند دقیقه و ۵ علامت گزارش‌شده از ۱۳). تأیید نهایی مشروط به رد علت طبی/دارویی است.",
+      "rationale": "حمله‌ی پانیک (DSM-5-TR): موج ناگهانی ترس با اوج در چند دقیقه و دست‌کم ۴ علامت از ۱۳؛ علت طبی یا دارویی باید جداگانه بررسی شود.",
+      "evidence": [
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s1"
+      ],
+      "observations": [
+        "H1.near_loc",
+        "H1.dread",
+        "H1.from_sleep",
+        "A:panic_features"
+      ],
+      "rule_id": "dsm5tr-panic-attack-specifier",
+      "status": "criteria_pattern_met",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "DXS-PANIC-DISORDER",
+      "kind": "diagnostic_statement",
+      "title": "اختلال پانیک",
+      "text": "اختلال پانیک فعلاً قابل تشخیص نیست: فقط حملات یک هفته‌ی اخیر گزارش شده و معیار یک ماه نگرانی/تغییر رفتار بررسی نشده است. «حمله‌ی پانیک» معادل «اختلال پانیک» نیست.",
+      "rationale": "اختلال پانیک: حملات مکرر غیرمنتظره + دست‌کم یک ماه نگرانی پایدار یا تغییر رفتار ناسازگار، پس از رد علل دیگر.",
+      "evidence": [
+        "DSM5TR-PANIC.s2"
+      ],
+      "observations": [
+        "H1.frequency",
+        "A:panic_features",
+        "A:awakening"
+      ],
+      "rule_id": "dsm5tr-panic-disorder",
+      "status": "not_established",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "DX-npa",
+      "kind": "differential",
+      "title": null,
+      "text": "حملات پانیک شبانه (Nocturnal panic attacks)",
+      "rationale": "بیداری از خواب با ترس و احساس نزدیک به غش می‌تواند در پانیک شبانه رخ دهد. زمان اوج و علائم همراه باید مشخص شود.",
+      "evidence": [
+        "CRASKE-2005.s1",
+        "CRASKE-2005.s2",
+        "DSM5TR-PANIC.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.from_sleep",
+        "H1.dread",
+        "H1.near_loc",
+        "H1.frequency",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "listed",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "npa",
+      "rank": 1,
+      "tier": "high",
+      "tier_fa": "وزن بالا",
+      "group": "primary",
+      "score": 0.8584,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "up",
+          "ratio": 1.21
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "up",
+          "ratio": 1.49
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "up",
+          "ratio": 1.25
+        }
+      ],
+      "name_en": "Nocturnal panic attacks"
+    },
+    {
+      "id": "DX-substance",
+      "kind": "differential",
+      "title": null,
+      "text": "علت دارویی/مواد (کافئین یا انرژی‌زا، محرک‌ها، ترک الکل یا آرام‌بخش، داروی جدید)",
+      "rationale": "معیار پانیک مستلزم رد علت دارویی/مواد است؛ ترک الکل یا بنزودیازپین و مصرف محرک‌ها حملات شبانه‌ی شبه‌پانیک ایجاد می‌کنند.",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "NICE-CG113.s2",
+        "MERCK-PANIC.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.dread",
+        "H1.frequency",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "listed",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "substance",
+      "rank": 2,
+      "tier": "low",
+      "tier_fa": "وزن کم",
+      "group": "secondary",
+      "score": 0.0638,
+      "movement": [
+        {
+          "observation": "A:awakening",
+          "direction": "up",
+          "ratio": 1.26
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.58
+        }
+      ],
+      "name_en": "Substance or medication related"
+    },
+    {
+      "id": "DX-thyrotoxicosis",
+      "kind": "differential",
+      "title": null,
+      "text": "پرکاری تیروئید",
+      "rationale": "پرکاری تیروئید از علل طبی شناخته‌شده‌ی علائم شبه‌پانیک است.",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.dread",
+        "H1.near_loc",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "thyrotoxicosis",
+      "rank": 3,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "conditional",
+      "score": 0.0203,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "up",
+          "ratio": 1.21
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "up",
+          "ratio": 1.26
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.47
+        }
+      ],
+      "name_en": "Hyperthyroidism"
+    },
+    {
+      "id": "DX-arrhythmia",
+      "kind": "differential",
+      "title": null,
+      "text": "آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW)",
+      "rationale": "احساس ازدست‌دادن هوشیاری در حالت خوابیده می‌تواند تظاهر آریتمی باشد؛ هر حمله‌ی پانیک‌مانندی ممکن است آریتمی را تقلید کند.",
+      "evidence": [
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s3",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1"
+      ],
+      "observations": [
+        "H1.near_loc",
+        "H1.from_sleep",
+        "A:awareness",
+        "A:cardiac_risk",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "listed",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "arrhythmia",
+      "rank": 4,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "must_not_miss",
+      "score": 0.0167,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "down",
+          "ratio": 0.57
+        },
+        {
+          "observation": "A:cardiac_risk",
+          "direction": "down",
+          "ratio": 0.35
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "up",
+          "ratio": 1.26
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.52
+        }
+      ],
+      "name_en": "Cardiac arrhythmia (incl. channelopathy, pre-excitation)"
+    },
+    {
+      "id": "DX-sleep_breathing",
+      "kind": "differential",
+      "title": null,
+      "text": "اختلال تنفسی خواب (آپنه انسدادی خواب؛ کمتر شایع: ریفلاکس/لارنگواسپاسم شبانه)",
+      "rationale": "بیداری ناگهانی شبانه با دلهره ممکن است ناشی از وقفه یا انسداد تنفسی باشد.",
+      "evidence": [
+        "CRASKE-2005.s2",
+        "AASM-2017-OSA.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.from_sleep",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "sleep_breathing",
+      "rank": 5,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "secondary",
+      "score": 0.0101,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "up",
+          "ratio": 1.14
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "down",
+          "ratio": 0.18
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.44
+        }
+      ],
+      "name_en": "Sleep-related breathing disorder (OSA; less often reflux/laryngospasm)"
+    },
+    {
+      "id": "DX-hypoglycemia",
+      "kind": "differential",
+      "title": null,
+      "text": "افت قند شبانه (در مصرف انسولین یا سولفونیل‌اوره)",
+      "rationale": "افت قند علائم آدرنرژیک (تپش، تعریق، اضطراب) و در موارد شدید اختلال هوشیاری می‌دهد.",
+      "evidence": [
+        "ADA-2026-HYPO.s1",
+        "ADA-2026-HYPO.s2",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.from_sleep",
+        "H1.near_loc",
+        "A:awareness",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "hypoglycemia",
+      "rank": 6,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "conditional",
+      "score": 0.0088,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "down",
+          "ratio": 0.78
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.33
+        }
+      ],
+      "name_en": "Nocturnal hypoglycaemia (insulin / secretagogue)"
+    },
+    {
+      "id": "DX-nightmare_ptsd",
+      "kind": "differential",
+      "title": null,
+      "text": "کابوس/بیداری ناشی از رؤیا (اختلال کابوس، PTSD)",
+      "rationale": "بیداری با ترس ممکن است به‌دنبال کابوس باشد؛ این حالت از پانیک شبانه متمایز است.",
+      "evidence": [
+        "CRASKE-2005.s2",
+        "AASM-2018-NIGHTMARE.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.from_sleep",
+        "H1.dread",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "nightmare_ptsd",
+      "rank": 7,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "secondary",
+      "score": 0.0081,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "up",
+          "ratio": 1.28
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "down",
+          "ratio": 0.16
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.52
+        }
+      ],
+      "name_en": "Nightmares / dream-related arousal (nightmare disorder, PTSD)"
+    },
+    {
+      "id": "DX-reflex_orthostatic",
+      "kind": "differential",
+      "title": null,
+      "text": "پرسنکوپ/سنکوپ رفلکسی یا وضعیتی (وازوواگال، حین ادرار، افت فشار وضعیتی)",
+      "rationale": "احساس نزدیک به غش؛ اگر هنگام برخاستن یا ادرار شبانه رخ دهد، علت رفلکسی/وضعیتی مطرح است.",
+      "evidence": [
+        "NICE-CG109.s7",
+        "ESC-2018-SYNCOPE.s2",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.near_loc",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "reflex_orthostatic",
+      "rank": 8,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "secondary",
+      "score": 0.0043,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "down",
+          "ratio": 0.64
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "down",
+          "ratio": 0.28
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.29
+        }
+      ],
+      "name_en": "Reflex or orthostatic (pre)syncope"
+    },
+    {
+      "id": "DX-seizure",
+      "kind": "differential",
+      "title": null,
+      "text": "تشنج شبانه (صرع هیپرموتور مرتبط با خواب، تشنج لوب تمپورال با ترس ایکتال)",
+      "rationale": "رویداد شبانه با احساس اختلال هوشیاری و ترس می‌تواند تظاهر تشنج باشد (ترس ایکتال).",
+      "evidence": [
+        "TINUPER-2016-SHE.s1",
+        "NICE-CG109.s6",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.confusion",
+        "H1.near_loc",
+        "H1.from_sleep",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "listed",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "seizure",
+      "rank": 9,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "must_not_miss",
+      "score": 0.0036,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "down",
+          "ratio": 0.21
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "up",
+          "ratio": 1.15
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.27
+        }
+      ],
+      "name_en": "Nocturnal epileptic seizure"
+    },
+    {
+      "id": "DX-vestibular",
+      "kind": "differential",
+      "title": null,
+      "text": "سرگیجه‌ی وضعیتی خوش‌خیم (BPPV) با واکنش اضطرابی",
+      "rationale": "فقط در صورت گزارش چرخش محیط هنگام حرکت سر، علت دهلیزی مطرح‌تر می‌شود. گیجیِ گزارش‌شده به‌تنهایی شاهد چرخش محیط نیست.",
+      "evidence": [
+        "AAO-2017-BPPV.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.near_loc",
+        "A:awareness",
+        "A:awakening",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "vestibular",
+      "rank": 10,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "conditional",
+      "score": 0.0035,
+      "movement": [
+        {
+          "observation": "A:awareness",
+          "direction": "up",
+          "ratio": 1.24
+        },
+        {
+          "observation": "A:awakening",
+          "direction": "down",
+          "ratio": 0.18
+        },
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.36
+        }
+      ],
+      "name_en": "Benign paroxysmal positional vertigo"
+    },
+    {
+      "id": "DX-anemia",
+      "kind": "differential",
+      "title": null,
+      "text": "کم‌خونی (به‌عنوان عامل تشدیدکننده‌ی سرگیجه/تپش)",
+      "rationale": "کم‌خونی می‌تواند سرگیجه و تپش را تشدید کند ولی بیداری شبانه‌ی ناگهانی را توضیح نمی‌دهد.",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s2",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "observations": [
+        "H1.near_loc",
+        "A:panic_features"
+      ],
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "status": "considered_less_likely",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "hypothesis": "anemia",
+      "rank": 11,
+      "tier": "unlikely",
+      "tier_fa": "وزن بسیار کم",
+      "group": "conditional",
+      "score": 0.0024,
+      "movement": [
+        {
+          "observation": "A:panic_features",
+          "direction": "down",
+          "ratio": 0.09
+        }
+      ],
+      "name_en": "Anaemia as a contributor"
+    },
+    {
+      "id": "DISP-SOON",
+      "kind": "disposition",
+      "title": "سطح فوریت",
+      "text": "ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته)",
+      "rationale": "سه حمله شبانه در یک هفته؛ تا این مرحله علامت خطر تأیید نشده، اما عدم گزارش آن رد خطر نیست. در صورت علامت خطر، اقدام فوری لازم است.",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ],
+      "observations": [
+        "H1.frequency",
+        "H1.near_loc"
+      ],
+      "rule_id": "DISP-SOON",
+      "status": "soon",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "conditions_met": []
+    },
+    {
+      "id": "P1-ASSESS",
+      "kind": "action",
+      "title": "ارزیابی بالینی اولیه",
+      "text": "شرح حال تکمیلی (در صورت امکان از همسر/هم‌اتاقی به‌عنوان شاهد)، علائم حیاتی و در صورت تناسب بالینی فشار خون خوابیده و ایستاده، معاینه‌ی قلبی‌عروقی (سوفل، علائم نارسایی قلب) و عصبی.",
+      "rationale": "ارزیابی اولیه‌ی هر احساس غش/اختلال هوشیاری شامل شرح حال شاهد، علائم حیاتی، فشار وضعیتی و معاینه است؛ پرسنکوپ مثل سنکوپ ارزیابی می‌شود.",
+      "evidence": [
+        "NICE-CG109.s1",
+        "AAFP-2023-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P1-ASSESS",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 1,
+      "conditions_met": []
+    },
+    {
+      "id": "P1-ECG",
+      "kind": "action",
+      "title": "نوار قلب ۱۲ اشتقاقی",
+      "text": "ECG دوازده اشتقاقی با تفسیر هدفمند: بلوک‌های هدایتی، QT طولانی یا کوتاه، الگوی پیش‌تحریکی (WPW)، الگوی بروگادا، تغییرات ST/T، برادیکاردی پایدار و اکتوپی بطنی.",
+      "rationale": "حملات شبانه یا بدون ترس کار-آپ طبی بیشتری می‌خواهند و ECG بخشی از ارزیابی اولیه علت قلبی پیش از برچسب پانیک است؛ ECG طبیعی آریتمی متناوب را رد نمی‌کند.",
+      "evidence": [
+        "NICE-CG109.s2",
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P1-ECG",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 1,
+      "conditions_met": []
+    },
+    {
+      "id": "P1-GLUCOSE",
+      "kind": "action",
+      "title": "قند خون مویرگی",
+      "text": "اگر بیمار دیابت تحت درمان با انسولین/سولفونیل‌اوره دارد ← قند مویرگی و پایش قند شبانه.",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: مصرف انسولین/سولفونیل‌اوره خطر افت قند شبانه با علائم آدرنرژیک دارد.",
+      "evidence": [
+        "ADA-2026-HYPO.s1",
+        "ADA-2026-HYPO.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P1-GLUCOSE",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 1,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-CARDIO-URGENT",
+      "kind": "action",
+      "title": "ارجاع فوری قلب",
+      "text": "اگر قطع هوشیاری با ECG غیرطبیعی، نارسایی قلب، رخداد حین ورزش، سابقه خانوادگی مرگ ناگهانی زیر ۴۰ سال، سوفل یا تنگی نفس جدید همراه بود ← ارزیابی تخصصی قلب ظرف ۲۴ ساعت.",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: ازدست‌دادن هوشیاری همراه ECG غیرطبیعی، نارسایی قلب، سابقه‌ی خانوادگی مرگ ناگهانی زیر ۴۰ سال، تنگی نفس جدید یا سوفل، اندیکاسیون ارجاع ۲۴ ساعته است.",
+      "evidence": [
+        "NICE-CG109.s3",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2023-SYNCOPE.s3"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-CARDIO-URGENT",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-AMBULATORY-ECG",
+      "kind": "action",
+      "title": "پایش سرپایی ریتم",
+      "text": "اگر حملات با تپش ناگهانی شروع می‌شوند، هوشیاری واقعاً قطع شده یا ECG یافته‌ی مشکوک دارد ← پایش سرپایی ریتم متناسب با فراوانی حملات (فعلاً هولتر ۲۴ تا ۴۸ ساعته).",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: احتمال آریتمی پس از ارزیابی اولیه باقی است (تپش مقدم، هوشیاری نامشخص یا سابقه‌ی خطر) و ECG کوتاه آریتمی متناوب را رد نمی‌کند؛ نوع پایش با فراوانی حملات تطبیق داده می‌شود.",
+      "evidence": [
+        "NICE-CG109.s4",
+        "ESC-2018-SYNCOPE.s3"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-AMBULATORY-ECG",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-NEURO",
+      "kind": "action",
+      "title": "ارجاع سریع مغز و اعصاب",
+      "text": "اگر گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی یا دژاوو گزارش شد ← ارجاع سریع مغز و اعصاب (ظرف ۲ هفته).",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: یافته‌های پیشنهادکننده‌ی تشنج (گاز گرفتن زبان، گیجی پس از حمله، حرکات تکانی، دژاوو یا سابقه‌ی صرع) وجود دارد.",
+      "evidence": [
+        "NICE-CG109.s6",
+        "NICE-NG217.s1",
+        "NICE-NG217.s2",
+        "NICE-NG217.s3"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-NEURO",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-SUBSTANCE",
+      "kind": "action",
+      "title": "اصلاح عامل دارویی/مواد",
+      "text": "اگر مصرف کافئین زیاد، محرک‌ها، یا مصرف/ترک اخیر الکل یا آرام‌بخش یا داروی تازه وجود دارد ← اصلاح آن پیش از برچسب پانیک.",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: مواد و داروها می‌توانند علائم مشابه پانیک ایجاد کنند؛ انتساب علت باید جداگانه بررسی شود.",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-SUBSTANCE",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-THYROID",
+      "kind": "action",
+      "title": "آزمایش هدفمند تیروئید",
+      "text": "اگر سابقه یا علائم پرکاری تیروئید (کاهش وزن، عدم تحمل گرما، لرزش) وجود دارد ← TSH.",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: پرکاری تیروئید از تقلیدکننده‌های شناخته‌شده‌ی پانیک است و معیار تشخیص، رد علت طبی را لازم دارد.",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "MERCK-PANIC.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-THYROID",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-BPPV",
+      "kind": "action",
+      "title": "بررسی BPPV",
+      "text": "اگر سرگیجه چرخشی و با غلت زدن است ← دیکس-هالپایک و مانور Epley.",
+      "rationale": "شاخه‌ی شرطی (این یافته هنوز گزارش یا بررسی نشده است)؛ در صورت وجود: سرگیجه‌ی چرخشی با تغییر وضعیت سر (غلت زدن در تخت) گزارش شده است.",
+      "evidence": [
+        "AAO-2017-BPPV.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P2-BPPV",
+      "status": "conditional_branch",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": []
+    },
+    {
+      "id": "P2-PANIC",
+      "kind": "action",
+      "title": "مسیر پانیک (پس از ارزیابی طبی طبیعی)",
+      "text": "توضیح ماهیت پانیک شبانه (پس از رد علل جسمانی حاد؛ بدون اطمینان‌بخشی زودرس) و ارائه‌ی اطلاعات مکتوب؛ پرهیز از تکرار آزمایش‌های غیرضروری؛ غربالگری افسردگی و سایر اختلالات اضطرابی؛ در صورت حملات مکرر و اختلال عملکرد، ارزیابی برای CBT؛ اگر اختلال پانیک تأیید شد: CBT (۷ تا ۱۴ ساعت، با تمرکز بر تفسیر علائم بدنی) و در صورت اندیکاسیون و تصمیم مشترک با پزشک SSRI؛ بنزودیازپین و آنتی‌هیستامین آرام‌بخش تجویز نشود.",
+      "rationale": "الگوی حمله با پانیک شبانه سازگار است؛ مدیریت مبتنی بر آموزش، مراقبت در سطح اول و درمان‌های اثربخش است و بنزودیازپین توصیه نمی‌شود.",
+      "evidence": [
+        "NICE-CG113.s1",
+        "NICE-CG113.s3",
+        "NICE-CG113.s4",
+        "NICE-CG113.s5",
+        "CRASKE-2005.s4",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "observations": [
+        "A:awareness",
+        "A:cardiac_risk",
+        "H1.near_loc",
+        "A:panic_features"
+      ],
+      "rule_id": "P2-PANIC",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 2,
+      "conditions_met": [
+        "panic_pathway_active"
+      ]
+    },
+    {
+      "id": "P3-FOLLOWUP",
+      "kind": "action",
+      "title": "پیگیری",
+      "text": "ویزیت پیگیری ظرف ۱ تا ۲ هفته با دفترچه‌ی حملات (ساعت، مدت، علائم، نبض یا ثبت ساعت هوشمند، کافئین/الکل روز قبل)؛ ارزیابی مجدد معیارهای اختلال پانیک پس از یک ماه؛ در صورت شروع SSRI، بازبینی ظرف ۲ هفته.",
+      "rationale": "اختلال پانیک فقط پس از یک ماه نگرانی پایدار قابل تشخیص است و ثبت حملات به تصمیم درباره‌ی پایش ریتم یا ارزیابی خواب کمک می‌کند.",
+      "evidence": [
+        "DSM5TR-PANIC.s2",
+        "NICE-CG113.s6",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "P3-FOLLOWUP",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      },
+      "step": 3,
+      "conditions_met": []
+    },
+    {
+      "id": "A-EMERGENCY",
+      "kind": "patient_advice",
+      "title": null,
+      "text": "اگر دوباره ناگهان گیج شدید یا گیجی هنوز ادامه دارد، اگر از هوش رفتید و به‌سرعت به هوش نیامدید، یا حمله با درد قفسه سینه، تنگی نفس شدید، تپش همراه غش، تشنج، آسیب‌دیدگی، یا اختلال گفتار، دید یا حرکت همراه بود، فوراً با اورژانس محلی تماس بگیرید.",
+      "rationale": "",
+      "evidence": [
+        "NHS-CONFUSION.s1",
+        "NHS-FAINT.s1",
+        "NHS-PALPITATIONS.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "A-EMERGENCY",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "A-DURING",
+      "kind": "patient_advice",
+      "title": null,
+      "text": "هنگام حمله بنشینید یا دراز بکشید تا زمین نخورید، آهسته و منظم نفس بکشید و اگر می‌توانید نبضتان را بشمارید یا با ساعت هوشمند ثبت کنید.",
+      "rationale": "",
+      "evidence": [
+        "NHS-FAINT.s2",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "A-DURING",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "A-DIARY",
+      "kind": "patient_advice",
+      "title": null,
+      "text": "زمان، مدت و علائم هر حمله و مصرف کافئین یا الکل روز قبل را یادداشت کنید و در ویزیت همراه بیاورید.",
+      "rationale": "",
+      "evidence": [
+        "NHS-PALPITATIONS.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "A-DIARY",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "A-CAFFEINE",
+      "kind": "patient_advice",
+      "title": null,
+      "text": "اگر کافئین یا الکل مصرف می‌کنید، مقدار و ارتباط آن با حملات را با پزشک مرور کنید.",
+      "rationale": "",
+      "evidence": [
+        "NHS-PALPITATIONS.s2"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "A-CAFFEINE",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "A-SEDATIVE",
+      "kind": "patient_advice",
+      "title": null,
+      "text": "داروی آرام‌بخش یا خواب‌آور را خودسرانه شروع یا قطع نکنید.",
+      "rationale": "",
+      "evidence": [
+        "NICE-CG113.s5",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "A-SEDATIVE",
+      "status": "recommended",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-BROAD-LABS",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "پنل آزمایش گسترده (CBC و دیفرانسیل، پروفایل آهن، آزمایش کبد و کلیه) بدون اندیکاسیون از شرح حال یا معاینه",
+      "rationale": "آزمایش‌ها باید بر اساس شرح حال و معاینه درخواست شوند؛ پانل روتین در ارزیابی غش و پانیک بازده ندارد.",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s2",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG113.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-BROAD-LABS",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-NEUROIMAGING",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "CT یا MRI مغز به‌صورت روتین",
+      "rationale": "تصویربرداری عصبی در ارزیابی غش/پرسنکوپ بازده پایینی دارد و فقط با اندیکاسیون بالینی انجام می‌شود.",
+      "evidence": [
+        "AAFP-2017-SYNCOPE.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-NEUROIMAGING",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-EEG",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "EEG روتین",
+      "rationale": "EEG برای بررسی روتین اختلال هوشیاری توصیه نمی‌شود و در شک به تشنج به تصمیم متخصص انجام می‌شود.",
+      "evidence": [
+        "NICE-CG109.s5",
+        "NICE-NG217.s3"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-EEG",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-TILT",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "تست تیلت پیش از ارزیابی اولیه و پایش ریتم",
+      "rationale": "NICE تست تیلت را پیش از پایش سرپایی ECG توصیه نمی‌کند.",
+      "evidence": [
+        "NICE-CG109.s5"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-TILT",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-ECHO-CAROTID",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "اکوکاردیوگرافی یا داپلر کاروتید روتین بدون یافته‌ی قلبی",
+      "rationale": "تصویربرداری قلب فقط برای بیماران پرخطر یا با شک به بیماری ساختاری مفید است.",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s3"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-ECHO-CAROTID",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-SLEEP-STUDY",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "مطالعه‌ی خواب بدون علائم اختلال تنفسی خواب",
+      "rationale": "تست خواب همراه با ارزیابی جامع خواب و بر اساس علائم انجام می‌شود.",
+      "evidence": [
+        "AASM-2017-OSA.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-SLEEP-STUDY",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-BENZO",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "بنزودیازپین یا آنتی‌هیستامین آرام‌بخش برای پانیک",
+      "rationale": "در اختلال پانیک بنزودیازپین و آنتی‌هیستامین آرام‌بخش تجویز نمی‌شود.",
+      "evidence": [
+        "NICE-CG113.s5",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-BENZO",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    },
+    {
+      "id": "X-ADMIT",
+      "kind": "not_recommended",
+      "title": null,
+      "text": "بستری برای حمله‌ی پانیک",
+      "rationale": "فرد با حمله‌ی پانیک معمولاً بستری نمی‌شود و به سطح اول ارجاع می‌گردد.",
+      "evidence": [
+        "NICE-CG113.s1"
+      ],
+      "observations": [
+        "H1"
+      ],
+      "rule_id": "X-ADMIT",
+      "status": "not_recommended_now",
+      "review": {
+        "clinician": "pending",
+        "model_flags": []
+      }
+    }
+  ],
+  "derived_facts": {
+    "panic_attack_criteria_met": [
+      "H1.near_loc",
+      "panic_features.symptoms",
+      "panic_features.onset"
+    ],
+    "panic_pathway_active": [
+      "awareness.state=aware",
+      "cardiac_risk.risk=none",
+      "panic_attack_criteria_met"
+    ]
+  },
+  "limitations_fa": [
+    "پاسخ «نمی‌دانم» یا سؤالِ پرسیده‌نشده به معنی نبودِ آن علامت نیست.",
+    "معاینه، علائم حیاتی و ECG هنوز در دسترس نیست؛ هیچ تشخیصی پیش از آن قطعی نیست.",
+    "احتمالات داخلی از جداول درست‌نمایی تخمینی (فرضیات تنظیم‌نشده؛ نه نظر خبره مستند) محاسبه شده‌اند، نه از داده‌ی بیماران؛ فقط برای رتبه‌بندی استفاده می‌شوند.",
+    "شواهد عمدتاً مربوط به بزرگسالان است؛ اگر بیمار زیر ۱۸ سال باشد مسیر باید بازبینی شود.",
+    "این گزارش یک نمونه‌ی پژوهشی است، نه تشخیص پزشکی؛ قواعد و منابع هنوز توسط پزشک مستقل داوری نشده‌اند."
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "event": "strategy_gate",
+      "chosen": "interview",
+      "lab_panel_expected_gain_bits": 0.1241,
+      "questions_the_lab_route_would_replace": [
+        {
+          "question_id": "background",
+          "expected_gain_bits": 0.8193
+        },
+        {
+          "question_id": "awakening",
+          "expected_gain_bits": 0.7246
+        },
+        {
+          "question_id": "cardiac_risk",
+          "expected_gain_bits": 0.2727
+        },
+        {
+          "question_id": "panic_features",
+          "expected_gain_bits": 0.3147
+        }
+      ],
+      "rationale_fa": "برای این شرح حال، مصاحبه مسیر پیش‌فرض است؛ پنل عمومی علل اصلی افتراق را رد نمی‌کند. امتیازهای زیر صرفاً تخمینی‌اند و مقایسه عددی آنها برتری بالینی مسیر را اثبات نمی‌کند.",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s2",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG113.s1"
+      ],
+      "applied": "interview",
+      "override": false
+    },
+    {
+      "seq": 2,
+      "event": "question_selected",
+      "question_id": "awareness",
+      "question_number": 1,
+      "candidates": [
+        {
+          "question_id": "awareness",
+          "information_gain_bits": 0.3193,
+          "decision_value": 0.0894,
+          "utility": 0.4087,
+          "lookahead_value": null,
+          "planning_horizon": 1
+        }
+      ],
+      "selection_rule": "targeted_clinical_history",
+      "decision": "deterministic_targeted_clinical_history",
+      "planner": null,
+      "model_reason": null,
+      "elapsed_ms": 0,
+      "rationale_fa": "مهم‌ترین گره‌ی تصمیم: ازدست‌رفتن واقعی هوشیاری با وضعیت بدنی نامشخص (سنکوپ/تشنج) یک یافته‌ی پرخطر است و مسیر را اورژانسی می‌کند؛ در پانیک، هوشیاری حفظ می‌شود و فقط «احساس» غش وجود دارد.",
+      "evidence": [
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1"
+      ]
+    },
+    {
+      "seq": 3,
+      "event": "answer_recorded",
+      "question_id": "awareness",
+      "answer": {
+        "state": [
+          "aware"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation": null,
+      "top_after": [
+        [
+          "npa",
+          0.4347208410285551
+        ],
+        [
+          "sleep_breathing",
+          0.11365250745844581
+        ],
+        [
+          "nightmare_ptsd",
+          0.08950134962352609
+        ]
+      ]
+    },
+    {
+      "seq": 4,
+      "event": "safety_check",
+      "level": "soon",
+      "rule": "DISP-SOON",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ]
+    },
+    {
+      "seq": 5,
+      "event": "question_selected",
+      "question_id": "cardiac_risk",
+      "question_number": 2,
+      "candidates": [
+        {
+          "question_id": "cardiac_risk",
+          "information_gain_bits": 0.1845,
+          "decision_value": 0.0352,
+          "utility": 0.2197,
+          "lookahead_value": null,
+          "planning_horizon": 1
+        }
+      ],
+      "selection_rule": "targeted_clinical_history",
+      "decision": "deterministic_targeted_clinical_history",
+      "planner": null,
+      "model_reason": null,
+      "elapsed_ms": 0,
+      "rationale_fa": "بیماری ساختاری قلب، سابقه‌ی خانوادگی مرگ ناگهانی زیر ۴۰ سال و علائم حین فعالیت، معیارهای خطر بالا هستند و ارجاع قلبی ظرف ۲۴ ساعت را لازم می‌کنند؛ «تپش ناگهانی که بلافاصله به غش برسد» نیز معیار خطر بالاست. کانالوپاتی‌هایی مثل بروگادا و QT طولانی ممکن است رویداد شبانه بدهند.",
+      "evidence": [
+        "NICE-CG109.s3",
+        "ESC-2018-SYNCOPE.s1"
+      ]
+    },
+    {
+      "seq": 6,
+      "event": "answer_recorded",
+      "question_id": "cardiac_risk",
+      "answer": {
+        "risk": [
+          "none"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation": null,
+      "top_after": [
+        [
+          "npa",
+          0.45906075241603395
+        ],
+        [
+          "sleep_breathing",
+          0.12401641241740351
+        ],
+        [
+          "nightmare_ptsd",
+          0.09766292477870527
+        ]
+      ]
+    },
+    {
+      "seq": 7,
+      "event": "safety_check",
+      "level": "soon",
+      "rule": "DISP-SOON",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ]
+    },
+    {
+      "seq": 8,
+      "event": "question_selected",
+      "question_id": "awakening",
+      "question_number": 3,
+      "candidates": [
+        {
+          "question_id": "awakening",
+          "information_gain_bits": 0.7911,
+          "decision_value": 0.1324,
+          "utility": 0.9235,
+          "lookahead_value": null,
+          "planning_horizon": 1
+        }
+      ],
+      "selection_rule": "targeted_clinical_history",
+      "decision": "deterministic_targeted_clinical_history",
+      "planner": null,
+      "model_reason": null,
+      "elapsed_ms": 0,
+      "rationale_fa": "پانیک شبانه از خواب غیر REM و بدون رؤیا رخ می‌دهد و از کابوس، آپنه‌ی خواب و بیداری ناشی از رؤیا متمایز است؛ شروع با برخاستن یا ادرار به سنکوپ وضعیتی/ موقعیتی و شروع با غلت زدن به BPPV اشاره دارد.",
+      "evidence": [
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1"
+      ]
+    },
+    {
+      "seq": 9,
+      "event": "answer_recorded",
+      "question_id": "awakening",
+      "answer": {
+        "trigger": [
+          "sudden"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation": null,
+      "top_after": [
+        [
+          "npa",
+          0.6860519273157735
+        ],
+        [
+          "substance",
+          0.11036770796513962
+        ],
+        [
+          "thyrotoxicosis",
+          0.043000405700703744
+        ]
+      ]
+    },
+    {
+      "seq": 10,
+      "event": "safety_check",
+      "level": "soon",
+      "rule": "DISP-SOON",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ]
+    },
+    {
+      "seq": 11,
+      "event": "question_selected",
+      "question_id": "panic_features",
+      "question_number": 4,
+      "candidates": [
+        {
+          "question_id": "panic_features",
+          "information_gain_bits": 0.2481,
+          "decision_value": 0.001,
+          "utility": 0.2491,
+          "lookahead_value": null,
+          "planning_horizon": 1
+        }
+      ],
+      "selection_rule": "targeted_clinical_history",
+      "decision": "deterministic_targeted_clinical_history",
+      "planner": null,
+      "model_reason": null,
+      "elapsed_ms": 0,
+      "rationale_fa": "حمله‌ی پانیک طبق DSM-5-TR موجی ناگهانی است که ظرف چند دقیقه به اوج می‌رسد و دست‌کم ۴ علامت از ۱۳ علامت دارد؛ «احساس غش» در شرح حال وجود دارد، پس دست‌کم ۳ علامت دیگر لازم است. درد قفسه سینه یا تنگی نفس هم برای ایمنی ثبت می‌شود.",
+      "evidence": [
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ]
+    },
+    {
+      "seq": 12,
+      "event": "answer_recorded",
+      "question_id": "panic_features",
+      "answer": {
+        "onset": [
+          "abrupt"
+        ],
+        "symptoms": [
+          "palpitations",
+          "sweating",
+          "trembling",
+          "fear_dying"
+        ]
+      },
+      "source": "structured",
+      "raw_text": null,
+      "interpretation": null,
+      "top_after": [
+        [
+          "npa",
+          0.8583805879296519
+        ],
+        [
+          "substance",
+          0.0638235049737091
+        ],
+        [
+          "thyrotoxicosis",
+          0.020345155068360637
+        ]
+      ]
+    },
+    {
+      "seq": 13,
+      "event": "safety_check",
+      "level": "soon",
+      "rule": "DISP-SOON",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ]
+    },
+    {
+      "seq": 14,
+      "event": "interview_finished",
+      "reason": "question_limit_reached",
+      "questions_asked": 5
+    }
+  ],
+  "ranking_sensitivity": {
+    "method": "one-at-a-time prior doubling; likelihood powers 0.5/1/1.5",
+    "calibrated": false,
+    "scenarios": 36,
+    "top_candidates": [
+      "npa"
+    ],
+    "rank_ranges": {
+      "npa": [
+        1,
+        1
+      ],
+      "arrhythmia": [
+        2,
+        5
+      ],
+      "reflex_orthostatic": [
+        4,
+        10
+      ],
+      "sleep_breathing": [
+        3,
+        7
+      ],
+      "seizure": [
+        5,
+        11
+      ],
+      "nightmare_ptsd": [
+        3,
+        8
+      ],
+      "substance": [
+        2,
+        3
+      ],
+      "hypoglycemia": [
+        4,
+        9
+      ],
+      "thyrotoxicosis": [
+        3,
+        6
+      ],
+      "vestibular": [
+        6,
+        11
+      ],
+      "anemia": [
+        8,
+        11
+      ]
+    }
+  },
+  "finding_status": {
+    "panic_features.symptoms=palpitations": "present",
+    "panic_features.symptoms=sweating": "present",
+    "panic_features.symptoms=trembling": "present",
+    "panic_features.symptoms=dyspnea": "unknown",
+    "panic_features.symptoms=choking_sx": "unknown",
+    "panic_features.symptoms=chest_pain": "unknown",
+    "panic_features.symptoms=nausea": "unknown",
+    "panic_features.symptoms=heat_chills": "unknown",
+    "panic_features.symptoms=paresthesia": "unknown",
+    "panic_features.symptoms=derealization": "unknown",
+    "panic_features.symptoms=fear_control": "unknown",
+    "panic_features.symptoms=fear_dying": "present",
+    "background.conditions=insulin_su": "not_asked",
+    "background.conditions=thyroid": "not_asked",
+    "background.conditions=epilepsy": "not_asked",
+    "background.conditions=asthma_reflux": "not_asked",
+    "background.conditions=caffeine": "not_asked",
+    "background.conditions=alcohol_sedative": "not_asked",
+    "background.conditions=stimulants": "not_asked",
+    "background.conditions=new_medication": "not_asked",
+    "cardiac_risk.risk=current_danger": "absent",
+    "cardiac_risk.risk=structural": "absent",
+    "cardiac_risk.risk=family_scd": "absent",
+    "cardiac_risk.risk=exertional": "absent",
+    "cardiac_risk.risk=palp_first": "absent",
+    "seizure_signs.signs=tongue_bite": "not_asked",
+    "seizure_signs.signs=incontinence": "not_asked",
+    "seizure_signs.signs=post_confusion": "not_asked",
+    "seizure_signs.signs=jerking": "not_asked",
+    "seizure_signs.signs=deja_vu": "not_asked"
+  },
+  "lab_screening_unvalidated": [],
+  "question_budget_semantics": "one question per independently answered part",
+  "review": {
+    "status": "not_run",
+    "flags": []
+  },
+  "evidence_review_queue": [
+    {
+      "claim_id": "DXS-IMPRESSION",
+      "rule_id": "impression-from-ranking",
+      "evidence": [
+        "CRASKE-2005.s1",
+        "CRASKE-2005.s2",
+        "DSM5TR-PANIC.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "AAFP-2022-ANXIETY.s2",
+        "AAFP-2022-ANXIETY.s3",
+        "NICE-CG109.s3",
+        "TINUPER-2016-SHE.s1",
+        "NICE-CG109.s6",
+        "AAFP-2022-ANXIETY.s1",
+        "NICE-CG113.s2",
+        "MERCK-PANIC.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DXS-PANIC-ATTACK",
+      "rule_id": "dsm5tr-panic-attack-specifier",
+      "evidence": [
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DXS-PANIC-DISORDER",
+      "rule_id": "dsm5tr-panic-disorder",
+      "evidence": [
+        "DSM5TR-PANIC.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-npa",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "CRASKE-2005.s1",
+        "CRASKE-2005.s2",
+        "DSM5TR-PANIC.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-substance",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "NICE-CG113.s2",
+        "MERCK-PANIC.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-thyrotoxicosis",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-arrhythmia",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s3",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-sleep_breathing",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "CRASKE-2005.s2",
+        "AASM-2017-OSA.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-hypoglycemia",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "ADA-2026-HYPO.s1",
+        "ADA-2026-HYPO.s2",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-nightmare_ptsd",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "CRASKE-2005.s2",
+        "AASM-2018-NIGHTMARE.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-reflex_orthostatic",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "NICE-CG109.s7",
+        "ESC-2018-SYNCOPE.s2",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-seizure",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "TINUPER-2016-SHE.s1",
+        "NICE-CG109.s6",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "AAO-2017-BPPV.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-vestibular",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "AAO-2017-BPPV.s1",
+        "NICE-CG109.s1",
+        "NICE-CG109.s8",
+        "NHS-CONFUSION.s1",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1",
+        "CRASKE-2005.s2",
+        "NICE-CG109.s7",
+        "AASM-2017-OSA.s1",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DX-anemia",
+      "rule_id": "bayes-rank:kb-d2ef640a9407",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s2",
+        "DSM5TR-PANIC.s1",
+        "AAFP-2022-ANXIETY.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "DISP-SOON",
+      "rule_id": "DISP-SOON",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P1-ASSESS",
+      "rule_id": "P1-ASSESS",
+      "evidence": [
+        "NICE-CG109.s1",
+        "AAFP-2023-SYNCOPE.s1",
+        "AAFP-2017-SYNCOPE.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P1-ECG",
+      "rule_id": "P1-ECG",
+      "evidence": [
+        "NICE-CG109.s2",
+        "AAFP-2022-ANXIETY.s2",
+        "NICE-CG113.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P1-GLUCOSE",
+      "rule_id": "P1-GLUCOSE",
+      "evidence": [
+        "ADA-2026-HYPO.s1",
+        "ADA-2026-HYPO.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-CARDIO-URGENT",
+      "rule_id": "P2-CARDIO-URGENT",
+      "evidence": [
+        "NICE-CG109.s3",
+        "ESC-2018-SYNCOPE.s1",
+        "AAFP-2023-SYNCOPE.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-AMBULATORY-ECG",
+      "rule_id": "P2-AMBULATORY-ECG",
+      "evidence": [
+        "NICE-CG109.s4",
+        "ESC-2018-SYNCOPE.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-NEURO",
+      "rule_id": "P2-NEURO",
+      "evidence": [
+        "NICE-CG109.s6",
+        "NICE-NG217.s1",
+        "NICE-NG217.s2",
+        "NICE-NG217.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-SUBSTANCE",
+      "rule_id": "P2-SUBSTANCE",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-THYROID",
+      "rule_id": "P2-THYROID",
+      "evidence": [
+        "AAFP-2022-ANXIETY.s1",
+        "AAFP-2022-ANXIETY.s3",
+        "MERCK-PANIC.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-BPPV",
+      "rule_id": "P2-BPPV",
+      "evidence": [
+        "AAO-2017-BPPV.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P2-PANIC",
+      "rule_id": "P2-PANIC",
+      "evidence": [
+        "NICE-CG113.s1",
+        "NICE-CG113.s3",
+        "NICE-CG113.s4",
+        "NICE-CG113.s5",
+        "CRASKE-2005.s4",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "P3-FOLLOWUP",
+      "rule_id": "P3-FOLLOWUP",
+      "evidence": [
+        "DSM5TR-PANIC.s2",
+        "NICE-CG113.s6",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "A-EMERGENCY",
+      "rule_id": "A-EMERGENCY",
+      "evidence": [
+        "NHS-CONFUSION.s1",
+        "NHS-FAINT.s1",
+        "NHS-PALPITATIONS.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "A-DURING",
+      "rule_id": "A-DURING",
+      "evidence": [
+        "NHS-FAINT.s2",
+        "NHS-PALPITATIONS.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "A-DIARY",
+      "rule_id": "A-DIARY",
+      "evidence": [
+        "NHS-PALPITATIONS.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "A-CAFFEINE",
+      "rule_id": "A-CAFFEINE",
+      "evidence": [
+        "NHS-PALPITATIONS.s2"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "A-SEDATIVE",
+      "rule_id": "A-SEDATIVE",
+      "evidence": [
+        "NICE-CG113.s5",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-BROAD-LABS",
+      "rule_id": "X-BROAD-LABS",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s2",
+        "AAFP-2017-SYNCOPE.s1",
+        "NICE-CG113.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-NEUROIMAGING",
+      "rule_id": "X-NEUROIMAGING",
+      "evidence": [
+        "AAFP-2017-SYNCOPE.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-EEG",
+      "rule_id": "X-EEG",
+      "evidence": [
+        "NICE-CG109.s5",
+        "NICE-NG217.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-TILT",
+      "rule_id": "X-TILT",
+      "evidence": [
+        "NICE-CG109.s5"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-ECHO-CAROTID",
+      "rule_id": "X-ECHO-CAROTID",
+      "evidence": [
+        "AAFP-2023-SYNCOPE.s3"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-SLEEP-STUDY",
+      "rule_id": "X-SLEEP-STUDY",
+      "evidence": [
+        "AASM-2017-OSA.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-BENZO",
+      "rule_id": "X-BENZO",
+      "evidence": [
+        "NICE-CG113.s5",
+        "AAFP-2022-ANXIETY.s4"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    },
+    {
+      "claim_id": "X-ADMIT",
+      "rule_id": "X-ADMIT",
+      "evidence": [
+        "NICE-CG113.s1"
+      ],
+      "semantic_support": "pending",
+      "clinical_appropriateness": "pending"
+    }
+  ],
+  "evidence": {
+    "AAFP-2017-SYNCOPE": {
+      "title": "Syncope: Evaluation and Differential Diagnosis",
+      "publisher": "American Family Physician 2017;95(5):303-312",
+      "year": 2017,
+      "kind": "review",
+      "url": "https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "AAFP-2017-SYNCOPE.s1",
+          "locator": "Abstract",
+          "text": "Patients with presyncope have prognoses similar to syncope and should undergo a similar evaluation; laboratory testing and neuroimaging have low yield and are ordered only if clinically indicated.",
+          "verification": "page"
+        }
+      }
+    },
+    "AAFP-2022-ANXIETY": {
+      "title": "Generalized Anxiety Disorder and Panic Disorder in Adults",
+      "publisher": "American Family Physician 2022;106(2):157-164",
+      "year": 2022,
+      "kind": "review",
+      "url": "https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html",
+      "pmid": "35977134",
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "AAFP-2022-ANXIETY.s1",
+          "locator": "Diagnosis (DSM-5-TR criteria table)",
+          "text": "Panic attacks must not be attributable to a substance or medication or to another medical condition such as hyperthyroidism.",
+          "verification": "page"
+        },
+        "s2": {
+          "ref": "AAFP-2022-ANXIETY.s2",
+          "locator": "Diagnosis",
+          "text": "Panic attacks that are nocturnal or lack fear require a more extensive work-up, although such attacks are not uncommon in panic disorder.",
+          "verification": "page"
+        },
+        "s3": {
+          "ref": "AAFP-2022-ANXIETY.s3",
+          "locator": "Diagnosis, comorbidity and screening",
+          "text": "Panic symptoms can suggest medical diagnoses including hyperthyroidism, arrhythmias and asthma; substance use disorders often co-occur and should be treated concurrently.",
+          "verification": "page"
+        },
+        "s4": {
+          "ref": "AAFP-2022-ANXIETY.s4",
+          "locator": "Abstract; treatment",
+          "text": "CBT and antidepressants (SSRIs, SNRIs) are effective; benzodiazepines are not recommended first line or long term.",
+          "verification": "abstract"
+        }
+      }
+    },
+    "AAFP-2023-SYNCOPE": {
+      "title": "Syncope: Evaluation and Differential Diagnosis",
+      "publisher": "American Family Physician 2023;108(5):454-463",
+      "year": 2023,
+      "kind": "review",
+      "url": "https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html",
+      "pmid": "37983697",
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "AAFP-2023-SYNCOPE.s1",
+          "locator": "Abstract; initial evaluation",
+          "text": "Evaluation centres on history, physical examination including orthostatic blood pressure, and the ECG; further testing is for inconclusive cases with possible adverse outcomes.",
+          "verification": "page"
+        },
+        "s2": {
+          "ref": "AAFP-2023-SYNCOPE.s2",
+          "locator": "Laboratory tests",
+          "text": "Laboratory tests should be guided by history and examination (for example haemoglobin when bleeding is suspected) rather than ordered routinely.",
+          "verification": "page"
+        },
+        "s3": {
+          "ref": "AAFP-2023-SYNCOPE.s3",
+          "locator": "Further testing",
+          "text": "Prolonged ECG monitoring, stress testing and echocardiography are for patients at higher risk of cardiac syncope; testing otherwise has limited utility.",
+          "verification": "page"
+        }
+      }
+    },
+    "AAO-2017-BPPV": {
+      "title": "Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update)",
+      "publisher": "Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47",
+      "year": 2017,
+      "kind": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28248609/",
+      "pmid": "28248609",
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "AAO-2017-BPPV.s1",
+          "locator": "Key action statements 1-4",
+          "text": "Diagnose posterior-canal BPPV with the Dix-Hallpike manoeuvre when vertigo is provoked by change in head position (e.g. rolling in bed), treat with canalith repositioning, and avoid routine imaging or vestibular testing when diagnostic criteria are met.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "AASM-2017-OSA": {
+      "title": "Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea",
+      "publisher": "Kapur VK et al. J Clin Sleep Med 2017;13(3):479-504 (AASM)",
+      "year": 2017,
+      "kind": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28162150/",
+      "pmid": "28162150",
+      "doi": "10.5664/jcsm.6506",
+      "statements": {
+        "s1": {
+          "ref": "AASM-2017-OSA.s1",
+          "locator": "Good practice statement; Recommendation 1",
+          "text": "Diagnostic testing for OSA should be performed together with a comprehensive sleep evaluation; questionnaires and prediction tools should not be used to diagnose OSA without polysomnography or home sleep apnoea testing.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "AASM-2018-NIGHTMARE": {
+      "title": "Position Paper for the Treatment of Nightmare Disorder in Adults",
+      "publisher": "Morgenthaler TI et al. J Clin Sleep Med 2018;14(6):1041-1055 (AASM)",
+      "year": 2018,
+      "kind": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29852917/",
+      "pmid": "29852917",
+      "doi": "10.5664/jcsm.7178",
+      "statements": {
+        "s1": {
+          "ref": "AASM-2018-NIGHTMARE.s1",
+          "locator": "Abstract (introduction)",
+          "text": "Nightmare disorder affects about 4% of adults and may occur alone or as part of PTSD.",
+          "verification": "abstract"
+        }
+      }
+    },
+    "ADA-2026-HYPO": {
+      "title": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026",
+      "publisher": "American Diabetes Association. Diabetes Care 2026;49(Suppl 1):S132-S149",
+      "year": 2026,
+      "kind": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41358894/",
+      "pmid": "41358894",
+      "doi": "10.2337/dc26-S006",
+      "statements": {
+        "s1": {
+          "ref": "ADA-2026-HYPO.s1",
+          "locator": "Hypoglycemia (risk and assessment)",
+          "text": "People treated with insulin or insulin secretagogues (sulfonylureas, meglitinides) are at risk of hypoglycaemia; glucose monitoring (BGM or CGM) and review of these medicines are used to detect and prevent it.",
+          "verification": "secondary"
+        },
+        "s2": {
+          "ref": "ADA-2026-HYPO.s2",
+          "locator": "Hypoglycemia (symptoms)",
+          "text": "Hypoglycaemia causes adrenergic symptoms such as shakiness, sweating, palpitations and anxiety, and neuroglycopenic symptoms up to loss of consciousness.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "CRASKE-2005": {
+      "title": "Assessment and treatment of nocturnal panic attacks",
+      "publisher": "Craske MG, Tsao JC. Sleep Med Rev 2005;9(3):173-184",
+      "year": 2005,
+      "kind": "review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15893248/",
+      "pmid": "15893248",
+      "doi": "10.1016/j.smrv.2004.11.003",
+      "statements": {
+        "s1": {
+          "ref": "CRASKE-2005.s1",
+          "locator": "Abstract",
+          "text": "Nocturnal panic is waking from sleep in a state of panic; 44-71% of people with panic disorder report at least one such attack.",
+          "verification": "abstract"
+        },
+        "s2": {
+          "ref": "CRASKE-2005.s2",
+          "locator": "Abstract",
+          "text": "Nocturnal panic arises from non-REM sleep and is distinct from sleep terrors, sleep apnoea, nightmares and dream-induced arousals.",
+          "verification": "abstract"
+        },
+        "s4": {
+          "ref": "CRASKE-2005.s4",
+          "locator": "Abstract",
+          "text": "CBT targeting misappraisal of bodily sensations, hyperventilation and conditioned responses to internal cues is supported for nocturnal panic; controlled drug trials specific to nocturnal panic are lacking.",
+          "verification": "abstract"
+        }
+      }
+    },
+    "DSM5TR-PANIC": {
+      "title": "Panic Disorder (StatPearls) - DSM-5-TR panic attack and panic disorder criteria",
+      "publisher": "StatPearls Publishing, NCBI Bookshelf",
+      "year": 2024,
+      "kind": "textbook",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430973/",
+      "pmid": "28613692",
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "DSM5TR-PANIC.s1",
+          "locator": "Evaluation (DSM-5-TR panic attack specifier)",
+          "text": "A panic attack is an abrupt surge of intense fear or discomfort that peaks within minutes with at least 4 of 13 symptoms (palpitations, sweating, trembling, shortness of breath, choking, chest discomfort, nausea, dizziness or faintness, chills or heat, paraesthesia, derealisation, fear of losing control, fear of dying).",
+          "verification": "secondary"
+        },
+        "s2": {
+          "ref": "DSM5TR-PANIC.s2",
+          "locator": "Evaluation (DSM-5-TR panic disorder)",
+          "text": "Panic disorder requires recurrent unexpected attacks followed by at least one month of persistent worry about further attacks or a maladaptive change in behaviour, not better explained by a substance, a medical condition or another mental disorder.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "ESC-2018-SYNCOPE": {
+      "title": "2018 ESC Guidelines for the diagnosis and management of syncope",
+      "publisher": "European Society of Cardiology (Eur Heart J 2018;39:1883-1948)",
+      "year": 2018,
+      "kind": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29562304/",
+      "pmid": "29562304",
+      "doi": "10.1093/eurheartj/ehy037",
+      "statements": {
+        "s1": {
+          "ref": "ESC-2018-SYNCOPE.s1",
+          "locator": "Table 5 (high-risk features at initial evaluation)",
+          "text": "Major high-risk features include syncope during exertion or when supine, sudden palpitation immediately followed by syncope, new chest discomfort or breathlessness, and structural heart disease; family history of sudden cardiac death at a young age is a minor high-risk feature.",
+          "verification": "secondary"
+        },
+        "s2": {
+          "ref": "ESC-2018-SYNCOPE.s2",
+          "locator": "Table 5 (low-risk features)",
+          "text": "Low-risk features include a typical reflex prodrome (light-headedness, warmth, sweating, nausea), triggers such as micturition, and symptoms on standing from lying or sitting.",
+          "verification": "secondary"
+        },
+        "s3": {
+          "ref": "ESC-2018-SYNCOPE.s3",
+          "locator": "Section 4 (ECG and ECG monitoring)",
+          "text": "Prolonged ECG monitoring (external or implantable) is indicated for recurrent unexplained events with clinical or ECG features suggesting arrhythmic syncope.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "MERCK-PANIC": {
+      "title": "Panic Attacks and Panic Disorder",
+      "publisher": "Merck Manual Professional Edition",
+      "year": 2024,
+      "kind": "textbook",
+      "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "MERCK-PANIC.s1",
+          "locator": "Diagnosis",
+          "text": "Because panic symptoms overlap with serious medical disorders (cardiac, pulmonary, endocrine, substance related), these must be excluded clinically before panic disorder is diagnosed.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "NHS-CONFUSION": {
+      "title": "Sudden confusion (delirium)",
+      "publisher": "NHS",
+      "year": 2024,
+      "kind": "patient_information",
+      "url": "https://www.nhs.uk/symptoms/confusion/",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NHS-CONFUSION.s1",
+          "locator": "Immediate action required",
+          "text": "New sudden confusion warrants immediate emergency assessment. A person affected should not drive themselves.",
+          "verification": "page"
+        }
+      }
+    },
+    "NHS-FAINT": {
+      "title": "Fainting",
+      "publisher": "NHS (UK) health A-Z",
+      "year": 2024,
+      "kind": "patient_information",
+      "url": "https://www.nhs.uk/symptoms/fainting/",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NHS-FAINT.s1",
+          "locator": "Immediate action required",
+          "text": "Call emergency services if someone faints and does not wake within a couple of minutes, or has chest pain, palpitations, breathlessness, a seizure, injury, or problems speaking, seeing or moving.",
+          "verification": "secondary"
+        },
+        "s2": {
+          "ref": "NHS-FAINT.s2",
+          "locator": "How to stop fainting",
+          "text": "When you feel faint, lie down (ideally with legs raised) or sit with the head lowered until the feeling passes.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "NHS-PALPITATIONS": {
+      "title": "Heart palpitations",
+      "publisher": "NHS (UK) health A-Z",
+      "year": 2024,
+      "kind": "patient_information",
+      "url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NHS-PALPITATIONS.s1",
+          "locator": "Immediate action required",
+          "text": "Seek emergency care if palpitations come with chest pain or tightness, breathlessness, fainting or blackouts.",
+          "verification": "secondary"
+        },
+        "s2": {
+          "ref": "NHS-PALPITATIONS.s2",
+          "locator": "Things you can do",
+          "text": "Reducing caffeine, alcohol and smoking can help palpitations; keep a note of when they happen.",
+          "verification": "secondary"
+        }
+      }
+    },
+    "NICE-CG109": {
+      "title": "Transient loss of consciousness ('blackouts') in over 16s",
+      "publisher": "NICE (UK) clinical guideline CG109",
+      "year": 2010,
+      "kind": "guideline",
+      "url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NICE-CG109.s1",
+          "locator": "Section 1.1 (initial assessment)",
+          "text": "Everyone with transient loss of consciousness (TLoC) needs an initial assessment: detailed account of the event (from a witness if possible), vital signs, cardiovascular and neurological examination and a 12-lead ECG.",
+          "verification": "page"
+        },
+        "s2": {
+          "ref": "NICE-CG109.s2",
+          "locator": "Section 1.1.2 (12-lead ECG)",
+          "text": "Treat these ECG findings as red flags: conduction abnormality (bundle branch block, any heart block), long or short QT, ST/T abnormalities, persistent inappropriate bradycardia, ventricular arrhythmia or ectopy, ventricular pre-excitation, paced rhythm.",
+          "verification": "page"
+        },
+        "s3": {
+          "ref": "NICE-CG109.s3",
+          "locator": "Rec 1.1.4.2 (refer within 24 hours)",
+          "text": "Refer for specialist cardiovascular assessment within 24 hours anyone with TLoC plus an ECG abnormality, heart failure, TLoC during exertion, family history of sudden cardiac death under 40 or an inherited cardiac condition, new or unexplained breathlessness, or a heart murmur.",
+          "verification": "page"
+        },
+        "s4": {
+          "ref": "NICE-CG109.s4",
+          "locator": "Section 1.3.2 (ambulatory ECG)",
+          "text": "Match ambulatory ECG to event frequency: Holter (up to 48 h) if several times a week, external event recorder if every 1-2 weeks, implantable recorder if less than once every 2 weeks.",
+          "verification": "page"
+        },
+        "s5": {
+          "ref": "NICE-CG109.s5",
+          "locator": "Section 1.3 (do-not recommendations)",
+          "text": "Do not routinely use EEG to investigate TLoC; do not offer a tilt test before ambulatory ECG.",
+          "verification": "page"
+        },
+        "s6": {
+          "ref": "NICE-CG109.s6",
+          "locator": "Section 1.1 (features suggesting epileptic seizure)",
+          "text": "Bitten tongue, head-turning to one side, unusual posturing, prolonged limb jerking, confusion after the event, prodromal deja vu/jamais vu, or unremembered witnessed abnormal behaviour suggest an epileptic seizure and warrant referral to an epilepsy specialist.",
+          "verification": "page"
+        },
+        "s7": {
+          "ref": "NICE-CG109.s7",
+          "locator": "Section 1.1 (situational syncope; postural hypotension)",
+          "text": "Situational syncope is diagnosed when events are consistently provoked by straining at micturition, cough or swallowing; suspect postural hypotension when symptoms follow standing and no alternative diagnosis is suggested.",
+          "verification": "page"
+        },
+        "s8": {
+          "ref": "NICE-CG109.s8",
+          "locator": "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)",
+          "text": "Document recovery and confusion after the event. Incomplete recovery requires assessment of urgency. When loss of consciousness remains uncertain, manage it as suspected transient loss of consciousness.",
+          "verification": "page"
+        }
+      }
+    },
+    "NICE-CG113": {
+      "title": "Generalised anxiety disorder and panic disorder in adults: management",
+      "publisher": "NICE (UK) clinical guideline CG113",
+      "year": 2011,
+      "kind": "guideline",
+      "url": "https://www.nice.org.uk/guidance/cg113",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NICE-CG113.s1",
+          "locator": "Rec 1.4.6 (panic attack presenting to A&E/other settings)",
+          "text": "A person presenting with a panic attack should be asked about current treatment, undergo only the minimum investigations needed to exclude acute physical problems, not usually be admitted, be referred to primary care and be given written information about panic attacks.",
+          "verification": "page"
+        },
+        "s2": {
+          "ref": "NICE-CG113.s2",
+          "locator": "Rec 1.4.2 (diagnostic process)",
+          "text": "The diagnostic process should elicit relevant information such as personal history and any self-medication.",
+          "verification": "page"
+        },
+        "s3": {
+          "ref": "NICE-CG113.s3",
+          "locator": "Rec 1.4.16",
+          "text": "CBT in the optimal range (7-14 hours in total) should be offered for panic disorder.",
+          "verification": "page"
+        },
+        "s4": {
+          "ref": "NICE-CG113.s4",
+          "locator": "Rec 1.4.26",
+          "text": "Unless otherwise indicated, an SSRI licensed for panic disorder should be offered when medication is chosen.",
+          "verification": "page"
+        },
+        "s5": {
+          "ref": "NICE-CG113.s5",
+          "locator": "Rec 1.4.21; general principles",
+          "text": "Benzodiazepines should not be prescribed for panic disorder; sedating antihistamines or antipsychotics should not be prescribed either.",
+          "verification": "page"
+        },
+        "s6": {
+          "ref": "NICE-CG113.s6",
+          "locator": "Rec 1.4.42",
+          "text": "After starting medication, review efficacy and side effects within 2 weeks and again at 4, 6 and 12 weeks.",
+          "verification": "page"
+        }
+      }
+    },
+    "NICE-NG217": {
+      "title": "Epilepsies in children, young people and adults",
+      "publisher": "NICE (UK) guideline NG217",
+      "year": 2022,
+      "kind": "guideline",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/diagnosis-and-assessment-of-epilepsy",
+      "pmid": null,
+      "doi": null,
+      "statements": {
+        "s1": {
+          "ref": "NICE-NG217.s1",
+          "locator": "Rec 1.1.1 (referral after a first seizure)",
+          "text": "Refer adults urgently, for an appointment within 2 weeks, to a clinician with expertise in first seizures after a first suspected seizure.",
+          "verification": "page"
+        },
+        "s2": {
+          "ref": "NICE-NG217.s2",
+          "locator": "Rec 1.1.6 (information after a first seizure)",
+          "text": "After a first seizure give information on recognising a further seizure and on first aid and safety.",
+          "verification": "page"
+        },
+        "s3": {
+          "ref": "NICE-NG217.s3",
+          "locator": "Rationale (EEG and imaging)",
+          "text": "Routine interictal EEG has low sensitivity; witness reports and video footage increase the accuracy of an expert diagnosis.",
+          "verification": "page"
+        }
+      }
+    },
+    "TINUPER-2016-SHE": {
+      "title": "Definition and diagnostic criteria of sleep-related hypermotor epilepsy",
+      "publisher": "Tinuper P et al. Neurology 2016;86(19):1834-1842",
+      "year": 2016,
+      "kind": "consensus",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27164717/",
+      "pmid": "27164717",
+      "doi": "10.1212/WNL.0000000000002666",
+      "statements": {
+        "s1": {
+          "ref": "TINUPER-2016-SHE.s1",
+          "locator": "Abstract",
+          "text": "Sleep-related hypermotor (nocturnal frontal lobe) epilepsy is uncommon and difficult to distinguish from parasomnias and psychogenic events; misdiagnosis has substantial consequences.",
+          "verification": "abstract"
+        }
+      }
+    }
+  },
+  "semantic_review": {
+    "status": "not_run",
+    "assessments": [
+      {
+        "claim_id": "DXS-IMPRESSION",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DXS-PANIC-ATTACK",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DXS-PANIC-DISORDER",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-npa",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-substance",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-thyrotoxicosis",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-arrhythmia",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-sleep_breathing",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-hypoglycemia",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-nightmare_ptsd",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-reflex_orthostatic",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-seizure",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-vestibular",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DX-anemia",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "DISP-SOON",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P1-ASSESS",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P1-ECG",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P1-GLUCOSE",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-CARDIO-URGENT",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-AMBULATORY-ECG",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-NEURO",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-SUBSTANCE",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-THYROID",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-BPPV",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P2-PANIC",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "P3-FOLLOWUP",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "A-EMERGENCY",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "A-DURING",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "A-DIARY",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "A-CAFFEINE",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "A-SEDATIVE",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-BROAD-LABS",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-NEUROIMAGING",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-EEG",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-TILT",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-ECHO-CAROTID",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-SLEEP-STUDY",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-BENZO",
+        "verdict": "unverified"
+      },
+      {
+        "claim_id": "X-ADMIT",
+        "verdict": "unverified"
+      }
+    ],
+    "counts": {
+      "unverified": 39
+    },
+    "original_sources_verified": false
+  },
+  "revision": {
+    "changed_annotations": [],
+    "medical_claims_changed": false,
+    "passes": 1
+  },
+  "model_execution": {
+    "calls": [],
+    "status": "not_run"
+  },
+  "integrity": {
+    "sha256": "42fbb7a2bee10b0b7efa2e9e67f1e4902403a82fa8969bb4db137902c8b69514",
+    "references_verified": true,
+    "semantic_support_verified": false,
+    "clinical_validation": false
+  }
+}

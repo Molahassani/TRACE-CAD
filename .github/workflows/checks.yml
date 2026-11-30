@@ -1,0 +1,29 @@
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]" build
+      - run: ruff check src tests streamlit_app.py
+      - run: ruff format --check src tests streamlit_app.py
+      - run: trace-cad kb-check
+      - run: python -m pytest -q
+      - run: trace-cad demo --answers examples/answers_classic_panic.json --out /tmp/report.json
+      - name: CLINICAL_LOGIC.md is in sync with the knowledge base
+        run: trace-cad kb-doc | diff - docs/CLINICAL_LOGIC.md
+      - run: python -m build --wheel

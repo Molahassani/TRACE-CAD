@@ -1,0 +1,64 @@
+{
+  "awareness": {
+    "state": [
+      "aware"
+    ]
+  },
+  "awakening": {
+    "trigger": [
+      "sudden"
+    ]
+  },
+  "background": {
+    "age": [
+      "lt40"
+    ],
+    "conditions": [
+      "none"
+    ]
+  },
+  "panic_features": {
+    "onset": [
+      "abrupt"
+    ],
+    "symptoms": [
+      "palpitations",
+      "sweating",
+      "trembling",
+      "fear_dying"
+    ]
+  },
+  "cardiac_risk": {
+    "risk": [
+      "none"
+    ]
+  },
+  "pattern_history": {
+    "prior_attacks": [
+      "first_time"
+    ],
+    "worry": [
+      "recent"
+    ]
+  },
+  "palpitation_onset": {
+    "sequence": [
+      "palp_after"
+    ]
+  },
+  "seizure_signs": {
+    "signs": [
+      "none"
+    ]
+  },
+  "duration": {
+    "length": [
+      "minutes"
+    ]
+  },
+  "dizziness_quality": {
+    "quality": [
+      "lightheaded"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "awareness": {
+    "state": [
+      "lost"
+    ]
+  },
+  "cardiac_risk": {
+    "risk": [
+      "family_scd"
+    ]
+  }
+}

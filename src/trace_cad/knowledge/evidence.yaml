@@ -1,0 +1,594 @@
+# Curated evidence registry.
+#
+# Every clinical claim in a TRACE-CAD report cites one or more *statement IDs*
+# (e.g. NICE-CG109.s3). A statement is a short paraphrase of what the source
+# says, with a locator (recommendation number, table or section) so a reviewer
+# can open the source and check it. Statements are paraphrased, not quoted.
+#
+# verification: how the statement was checked when it was curated
+#   page      - the publisher's recommendation page or full text was read
+#   abstract  - the PubMed abstract / metadata was read
+#   secondary - checked through a secondary summary of the source only
+# Curated: 2026-11-25. Not yet reviewed by an independent clinician.
+
+- id: NHS-CONFUSION
+  title: "Sudden confusion (delirium)"
+  publisher: NHS
+  year: 2024
+  kind: patient_information
+  url: https://www.nhs.uk/symptoms/confusion/
+  statements:
+    - id: s1
+      locator: "Immediate action required"
+      verification: page
+      text: "New sudden confusion warrants immediate emergency assessment. A person affected should not drive themselves."
+
+- id: NICE-CG109
+  title: "Transient loss of consciousness ('blackouts') in over 16s"
+  publisher: NICE (UK) clinical guideline CG109
+  year: 2010
+  updated: 2023
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/cg109/chapter/Recommendations
+  statements:
+    - id: s1
+      locator: "Section 1.1 (initial assessment)"
+      verification: page
+      text: >-
+        Everyone with transient loss of consciousness (TLoC) needs an initial
+        assessment: detailed account of the event (from a witness if possible),
+        vital signs, cardiovascular and neurological examination and a 12-lead
+        ECG.
+    - id: s2
+      locator: "Section 1.1.2 (12-lead ECG)"
+      verification: page
+      text: >-
+        Treat these ECG findings as red flags: conduction abnormality (bundle
+        branch block, any heart block), long or short QT, ST/T abnormalities,
+        persistent inappropriate bradycardia, ventricular arrhythmia or ectopy,
+        ventricular pre-excitation, paced rhythm.
+    - id: s3
+      locator: "Rec 1.1.4.2 (refer within 24 hours)"
+      verification: page
+      text: >-
+        Refer for specialist cardiovascular assessment within 24 hours anyone
+        with TLoC plus an ECG abnormality, heart failure, TLoC during exertion,
+        family history of sudden cardiac death under 40 or an inherited cardiac
+        condition, new or unexplained breathlessness, or a heart murmur.
+    - id: s4
+      locator: "Section 1.3.2 (ambulatory ECG)"
+      verification: page
+      text: >-
+        Match ambulatory ECG to event frequency: Holter (up to 48 h) if
+        several times a week, external event recorder if every 1-2 weeks,
+        implantable recorder if less than once every 2 weeks.
+    - id: s5
+      locator: "Section 1.3 (do-not recommendations)"
+      verification: page
+      text: >-
+        Do not routinely use EEG to investigate TLoC; do not offer a tilt test
+        before ambulatory ECG.
+    - id: s6
+      locator: "Section 1.1 (features suggesting epileptic seizure)"
+      verification: page
+      text: >-
+        Bitten tongue, head-turning to one side, unusual posturing, prolonged
+        limb jerking, confusion after the event, prodromal deja vu/jamais vu,
+        or unremembered witnessed abnormal behaviour suggest an epileptic
+        seizure and warrant referral to an epilepsy specialist.
+    - id: s7
+      locator: "Section 1.1 (situational syncope; postural hypotension)"
+      verification: page
+      text: >-
+        Situational syncope is diagnosed when events are consistently provoked
+        by straining at micturition, cough or swallowing; suspect postural
+        hypotension when symptoms follow standing and no alternative diagnosis
+        is suggested.
+
+    - id: s8
+      locator: "Recommendations 1.1.1.1–1.1.1.4 (event history, recovery and uncertainty)"
+      verification: page
+      text: >-
+        Document recovery and confusion after the event. Incomplete recovery
+        requires assessment of urgency. When loss of consciousness remains
+        uncertain, manage it as suspected transient loss of consciousness.
+
+- id: ESC-2018-SYNCOPE
+  title: "2018 ESC Guidelines for the diagnosis and management of syncope"
+  publisher: European Society of Cardiology (Eur Heart J 2018;39:1883-1948)
+  year: 2018
+  kind: guideline
+  pmid: "29562304"
+  doi: 10.1093/eurheartj/ehy037
+  url: https://pubmed.ncbi.nlm.nih.gov/29562304/
+  statements:
+    - id: s1
+      locator: "Table 5 (high-risk features at initial evaluation)"
+      verification: secondary
+      text: >-
+        Major high-risk features include syncope during exertion or when
+        supine, sudden palpitation immediately followed by syncope, new chest
+        discomfort or breathlessness, and structural heart disease; family
+        history of sudden cardiac death at a young age is a minor high-risk
+        feature.
+    - id: s2
+      locator: "Table 5 (low-risk features)"
+      verification: secondary
+      text: >-
+        Low-risk features include a typical reflex prodrome (light-headedness,
+        warmth, sweating, nausea), triggers such as micturition, and symptoms
+        on standing from lying or sitting.
+    - id: s3
+      locator: "Section 4 (ECG and ECG monitoring)"
+      verification: secondary
+      text: >-
+        Prolonged ECG monitoring (external or implantable) is indicated for
+        recurrent unexplained events with clinical or ECG features suggesting
+        arrhythmic syncope.
+
+- id: AAFP-2023-SYNCOPE
+  title: "Syncope: Evaluation and Differential Diagnosis"
+  publisher: American Family Physician 2023;108(5):454-463
+  year: 2023
+  kind: review
+  pmid: "37983697"
+  url: https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html
+  statements:
+    - id: s1
+      locator: "Abstract; initial evaluation"
+      verification: page
+      text: >-
+        Evaluation centres on history, physical examination including
+        orthostatic blood pressure, and the ECG; further testing is for
+        inconclusive cases with possible adverse outcomes.
+    - id: s2
+      locator: "Laboratory tests"
+      verification: page
+      text: >-
+        Laboratory tests should be guided by history and examination (for
+        example haemoglobin when bleeding is suspected) rather than ordered
+        routinely.
+    - id: s3
+      locator: "Further testing"
+      verification: page
+      text: >-
+        Prolonged ECG monitoring, stress testing and echocardiography are for
+        patients at higher risk of cardiac syncope; testing otherwise has
+        limited utility.
+
+- id: AAFP-2017-SYNCOPE
+  title: "Syncope: Evaluation and Differential Diagnosis"
+  publisher: American Family Physician 2017;95(5):303-312
+  year: 2017
+  kind: review
+  url: https://www.aafp.org/pubs/afp/issues/2017/0301/p303.html
+  statements:
+    - id: s1
+      locator: "Abstract"
+      verification: page
+      text: >-
+        Patients with presyncope have prognoses similar to syncope and should
+        undergo a similar evaluation; laboratory testing and neuroimaging have
+        low yield and are ordered only if clinically indicated.
+
+- id: AAFP-2022-ANXIETY
+  title: "Generalized Anxiety Disorder and Panic Disorder in Adults"
+  publisher: American Family Physician 2022;106(2):157-164
+  year: 2022
+  kind: review
+  pmid: "35977134"
+  url: https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html
+  statements:
+    - id: s1
+      locator: "Diagnosis (DSM-5-TR criteria table)"
+      verification: page
+      text: >-
+        Panic attacks must not be attributable to a substance or medication or
+        to another medical condition such as hyperthyroidism.
+    - id: s2
+      locator: "Diagnosis"
+      verification: page
+      text: >-
+        Panic attacks that are nocturnal or lack fear require a more extensive
+        work-up, although such attacks are not uncommon in panic disorder.
+    - id: s3
+      locator: "Diagnosis, comorbidity and screening"
+      verification: page
+      text: >-
+        Panic symptoms can suggest medical diagnoses including
+        hyperthyroidism, arrhythmias and asthma; substance use disorders often
+        co-occur and should be treated concurrently.
+    - id: s4
+      locator: "Abstract; treatment"
+      verification: abstract
+      text: >-
+        CBT and antidepressants (SSRIs, SNRIs) are effective; benzodiazepines
+        are not recommended first line or long term.
+
+- id: DSM5TR-PANIC
+  title: "Panic Disorder (StatPearls) - DSM-5-TR panic attack and panic disorder criteria"
+  publisher: StatPearls Publishing, NCBI Bookshelf
+  year: 2024
+  kind: textbook
+  pmid: "28613692"
+  url: https://www.ncbi.nlm.nih.gov/books/NBK430973/
+  statements:
+    - id: s1
+      locator: "Evaluation (DSM-5-TR panic attack specifier)"
+      verification: secondary
+      text: >-
+        A panic attack is an abrupt surge of intense fear or discomfort that
+        peaks within minutes with at least 4 of 13 symptoms (palpitations,
+        sweating, trembling, shortness of breath, choking, chest discomfort,
+        nausea, dizziness or faintness, chills or heat, paraesthesia,
+        derealisation, fear of losing control, fear of dying).
+    - id: s2
+      locator: "Evaluation (DSM-5-TR panic disorder)"
+      verification: secondary
+      text: >-
+        Panic disorder requires recurrent unexpected attacks followed by at
+        least one month of persistent worry about further attacks or a
+        maladaptive change in behaviour, not better explained by a substance,
+        a medical condition or another mental disorder.
+
+- id: MERCK-PANIC
+  title: "Panic Attacks and Panic Disorder"
+  publisher: Merck Manual Professional Edition
+  year: 2024
+  kind: textbook
+  url: https://www.merckmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/panic-attacks-and-panic-disorder
+  statements:
+    - id: s1
+      locator: "Diagnosis"
+      verification: secondary
+      text: >-
+        Because panic symptoms overlap with serious medical disorders
+        (cardiac, pulmonary, endocrine, substance related), these must be
+        excluded clinically before panic disorder is diagnosed.
+
+- id: CRASKE-2005
+  title: "Assessment and treatment of nocturnal panic attacks"
+  publisher: "Craske MG, Tsao JC. Sleep Med Rev 2005;9(3):173-184"
+  year: 2005
+  kind: review
+  pmid: "15893248"
+  doi: 10.1016/j.smrv.2004.11.003
+  url: https://pubmed.ncbi.nlm.nih.gov/15893248/
+  statements:
+    - id: s1
+      locator: "Abstract"
+      verification: abstract
+      text: >-
+        Nocturnal panic is waking from sleep in a state of panic; 44-71% of
+        people with panic disorder report at least one such attack.
+    - id: s2
+      locator: "Abstract"
+      verification: abstract
+      text: >-
+        Nocturnal panic arises from non-REM sleep and is distinct from sleep
+        terrors, sleep apnoea, nightmares and dream-induced arousals.
+    - id: s3
+      locator: "Abstract"
+      verification: abstract
+      text: >-
+        Assessment focuses on ruling out other explanations, using interview
+        and, where needed, polysomnography or ambulatory sleep recording.
+    - id: s4
+      locator: "Abstract"
+      verification: abstract
+      text: >-
+        CBT targeting misappraisal of bodily sensations, hyperventilation and
+        conditioned responses to internal cues is supported for nocturnal
+        panic; controlled drug trials specific to nocturnal panic are lacking.
+
+- id: NICE-CG113
+  title: "Generalised anxiety disorder and panic disorder in adults: management"
+  publisher: NICE (UK) clinical guideline CG113
+  year: 2011
+  updated: 2020
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/cg113/chapter/Recommendations#panic-disorder
+  statements:
+    - id: s1
+      locator: "Rec 1.3.6 (panic attack presenting to A&E/other settings)"
+      verification: page
+      text: >-
+        A person presenting with a panic attack should be asked about current
+        treatment, undergo only the minimum investigations needed to exclude
+        acute physical problems, not usually be admitted, be referred to
+        primary care and be given written information about panic attacks.
+    - id: s2
+      locator: "Rec 1.3.2 (diagnostic process)"
+      verification: page
+      text: >-
+        The diagnostic process should elicit relevant information such as
+        personal history and any self-medication.
+    - id: s3
+      locator: "Rec 1.3.15 (CBT duration)"
+      verification: page
+      text: >-
+        CBT in the optimal range (7-14 hours in total) should be offered for
+        panic disorder.
+    - id: s4
+      locator: "Rec 1.3.25 (SSRI)"
+      verification: page
+      text: >-
+        Unless otherwise indicated, an SSRI licensed for panic disorder should
+        be offered when medication is chosen.
+    - id: s5
+      locator: "Recs 1.3.20–1.3.21 (pharmacological interventions)"
+      verification: page
+      text: >-
+        Benzodiazepines should not be prescribed for panic disorder; sedating
+        antihistamines or antipsychotics should not be prescribed either.
+    - id: s6
+      locator: "Rec 1.3.41 (medication review)"
+      verification: page
+      text: >-
+        After starting medication, review efficacy and side effects within 2
+        weeks and again at 4, 6 and 12 weeks.
+
+- id: AASM-2017-OSA
+  title: "Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea"
+  publisher: "Kapur VK et al. J Clin Sleep Med 2017;13(3):479-504 (AASM)"
+  year: 2017
+  kind: guideline
+  pmid: "28162150"
+  doi: 10.5664/jcsm.6506
+  url: https://pubmed.ncbi.nlm.nih.gov/28162150/
+  statements:
+    - id: s1
+      locator: "Good practice statement; Recommendation 1"
+      verification: secondary
+      text: >-
+        Diagnostic testing for OSA should be performed together with a
+        comprehensive sleep evaluation; questionnaires and prediction tools
+        should not be used to diagnose OSA without polysomnography or home
+        sleep apnoea testing.
+    - id: s2
+      locator: "Recommendations 2-3"
+      verification: secondary
+      text: >-
+        Polysomnography, or a technically adequate home sleep apnoea test in
+        uncomplicated adults with signs of moderate-severe OSA, is used to
+        diagnose OSA.
+
+- id: TERZAGHI-2014-NFLE
+  title: Choking in the Night Due to NFLE Seizures in a Patient with Comorbid OSA
+  publisher: Journal of Clinical Sleep Medicine
+  year: 2014
+  kind: case_report
+  pmid: "25317097"
+  doi: 10.5664/jcsm.4122
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4173094/
+  statements:
+    - id: s1
+      locator: Video-PSG Analysis (Baseline and CPAP Treatment); Discussion
+      verification: page
+      text: >-
+        In this case, stereotyped choking arousals persisted despite control of respiratory events on CPAP.
+        Video-polysomnography helped distinguish sleep-related seizures from coexisting obstructive sleep apnea.
+
+- id: AASM-2018-NIGHTMARE
+  title: "Position Paper for the Treatment of Nightmare Disorder in Adults"
+  publisher: "Morgenthaler TI et al. J Clin Sleep Med 2018;14(6):1041-1055 (AASM)"
+  year: 2018
+  kind: guideline
+  pmid: "29852917"
+  doi: 10.5664/jcsm.7178
+  url: https://pubmed.ncbi.nlm.nih.gov/29852917/
+  statements:
+    - id: s1
+      locator: "Abstract (introduction)"
+      verification: abstract
+      text: >-
+        Nightmare disorder affects about 4% of adults and may occur alone or
+        as part of PTSD.
+    - id: s2
+      locator: "Abstract (position statements)"
+      verification: abstract
+      text: >-
+        Image rehearsal therapy is recommended for PTSD-associated nightmares
+        and nightmare disorder; CBT and other psychological therapies may be
+        used.
+
+- id: NICE-NG217
+  title: "Epilepsies in children, young people and adults"
+  publisher: NICE (UK) guideline NG217
+  year: 2022
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/ng217/chapter/1-Diagnosis-and-assessment-of-epilepsy
+  statements:
+    - id: s1
+      locator: "Rec 1.1.1 (referral after a first seizure)"
+      verification: page
+      text: >-
+        Refer adults urgently, for an appointment within 2 weeks, to a
+        clinician with expertise in first seizures after a first suspected
+        seizure.
+    - id: s2
+      locator: "Rec 1.1.6 (information after a first seizure)"
+      verification: page
+      text: >-
+        After a first seizure give information on recognising a further
+        seizure and on first aid and safety.
+    - id: s3
+      locator: "Rationale (EEG and imaging)"
+      verification: page
+      text: >-
+        Routine interictal EEG has low sensitivity; witness reports and video
+        footage increase the accuracy of an expert diagnosis.
+
+- id: TINUPER-2016-SHE
+  title: "Definition and diagnostic criteria of sleep-related hypermotor epilepsy"
+  publisher: "Tinuper P et al. Neurology 2016;86(19):1834-1842"
+  year: 2016
+  kind: consensus
+  pmid: "27164717"
+  doi: 10.1212/WNL.0000000000002666
+  url: https://pubmed.ncbi.nlm.nih.gov/27164717/
+  statements:
+    - id: s1
+      locator: "Abstract"
+      verification: abstract
+      text: >-
+        Sleep-related hypermotor (nocturnal frontal lobe) epilepsy is
+        uncommon and difficult to distinguish from parasomnias and
+        psychogenic events; misdiagnosis has substantial consequences.
+
+- id: ADA-2026-HYPO
+  title: "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026"
+  publisher: "American Diabetes Association. Diabetes Care 2026;49(Suppl 1):S132-S149"
+  year: 2026
+  kind: guideline
+  pmid: "41358894"
+  doi: 10.2337/dc26-S006
+  url: https://pubmed.ncbi.nlm.nih.gov/41358894/
+  statements:
+    - id: s1
+      locator: "Hypoglycemia (risk and assessment)"
+      verification: secondary
+      text: >-
+        People treated with insulin or insulin secretagogues (sulfonylureas,
+        meglitinides) are at risk of hypoglycaemia; glucose monitoring (BGM or
+        CGM) and review of these medicines are used to detect and prevent it.
+    - id: s2
+      locator: "Hypoglycemia (symptoms)"
+      verification: secondary
+      text: >-
+        Hypoglycaemia causes adrenergic symptoms such as shakiness, sweating,
+        palpitations and anxiety, and neuroglycopenic symptoms up to loss of
+        consciousness.
+
+- id: AAO-2017-BPPV
+  title: "Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update)"
+  publisher: "Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47"
+  year: 2017
+  kind: guideline
+  pmid: "28248609"
+  url: https://pubmed.ncbi.nlm.nih.gov/28248609/
+  statements:
+    - id: s1
+      locator: "Key action statements 1-4"
+      verification: secondary
+      text: >-
+        Diagnose posterior-canal BPPV with the Dix-Hallpike manoeuvre when
+        vertigo is provoked by change in head position (e.g. rolling in bed),
+        treat with canalith repositioning, and avoid routine imaging or
+        vestibular testing when diagnostic criteria are met.
+
+- id: NHS-FAINT
+  title: "Fainting"
+  publisher: NHS (UK) health A-Z
+  year: 2024
+  kind: patient_information
+  url: https://www.nhs.uk/symptoms/fainting/
+  statements:
+    - id: s1
+      locator: "Immediate action required"
+      verification: page
+      text: >-
+        Seek emergency help if someone who has fainted cannot be woken within one minute,
+        has not recovered fully, has difficulty speaking or moving, has chest pain or
+        palpitations, is not breathing, is seriously injured, has seizure-like jerking,
+        or fainted during exercise or while lying down.
+    - id: s2
+      locator: "How to stop fainting"
+      verification: secondary
+      text: >-
+        When you feel faint, lie down (ideally with legs raised) or sit with
+        the head lowered until the feeling passes.
+
+- id: NHS-PALPITATIONS
+  title: "Heart palpitations"
+  publisher: NHS (UK) health A-Z
+  year: 2024
+  kind: patient_information
+  url: https://www.nhs.uk/symptoms/heart-palpitations/
+  statements:
+    - id: s1
+      locator: "Immediate action required"
+      verification: secondary
+      text: >-
+        Seek emergency care if palpitations come with chest pain or
+        tightness, breathlessness, fainting or blackouts.
+    - id: s2
+      locator: "Things you can do"
+      verification: secondary
+      text: >-
+        Reducing caffeine, alcohol and smoking can help palpitations; keep a
+        note of when they happen.
+
+- id: AAFP-2023-K
+  title: "Potassium Disorders: Hypokalemia and Hyperkalemia"
+  publisher: American Family Physician
+  year: 2023
+  kind: review
+  url: https://pubmed.ncbi.nlm.nih.gov/36689973/
+  pmid: "36689973"
+  statements:
+    - id: s1
+      locator: Abstract; severe features of hypokalemia
+      verification: abstract
+      text: Hypokalemia at or below 2.5 mmol/L, ECG abnormalities or neuromuscular symptoms call for urgent treatment.
+
+- id: UKKA-2026-K
+  title: Management of Hyperkalaemia in Adults
+  publisher: UK Kidney Association
+  year: 2026
+  kind: guideline
+  url: https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-VERSION-UKKA-CLINICAL-PRACTICE-GUIDELINE-MANAGEMENT-OF-HYPERKALAEMIA-IN-ADULTS-UPDATED-JULY-2026.pdf
+  statements:
+    - id: s1
+      locator: Guidelines 4.1 and 4.2 (Indication for assessment in hospital)
+      verification: page
+      text: >-
+        Severe hyperkalemia detected in the community (serum potassium at least 6.5 mmol/L) calls for urgent hospital assessment.
+        Acute illness may warrant hospital assessment at lower levels, particularly with acute kidney injury.
+
+- id: NHS-NA
+  title: Management of Hyponatraemia
+  publisher: NHS Ayrshire and Arran Medicines
+  year: 2026
+  kind: guideline
+  url: https://aaamedicines.org.uk/guidelines/electrolyte-disturbances/management-of-hyponatraemia/
+  statements:
+    - id: s1
+      locator: Severity classification and management
+      verification: page
+      text: Sodium below 125 mmol/L requires urgent investigation according to symptoms; severe neurological symptoms constitute an emergency.
+
+- id: WHO-HB-2024
+  title: Guideline on haemoglobin cutoffs to define anaemia
+  publisher: WHO
+  year: 2024
+  kind: guideline
+  url: https://www.ncbi.nlm.nih.gov/books/NBK602183/table/fm-ch1.tab1/
+  statements:
+    - id: s1
+      locator: Table 2 adults aged 15–65
+      verification: page
+      text: Adult nonpregnant women have an anaemia cutoff of 120 g/L and adult men 130 g/L; applicability depends on age and pregnancy status.
+- id: BSG-IRON-2021
+  title: British Society of Gastroenterology guidelines for management of iron deficiency anaemia in adults
+  publisher: Gut
+  year: 2021
+  kind: guideline
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/
+  statements:
+    - id: s1
+      locator: Definitions and diagnosis; serum markers of iron deficiency
+      verification: page
+      text: Ferritin below 30 micrograms/L generally indicates low iron stores. Low transferrin saturation indicates iron restriction; inflammation affects interpretation.
+
+- id: YUN-HYPERNA-2023
+  title: 'Evaluation and management of hypernatremia in adults: clinical perspectives'
+  publisher: Korean Journal of Internal Medicine
+  year: 2023
+  kind: review
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10175862/
+  statements:
+    - id: s1
+      locator: Table 2, classification of hypernatremia by serum sodium concentration
+      verification: page
+      text: Severe hypernatremia is classified as serum sodium above 155 mmol/L (Table 2).
