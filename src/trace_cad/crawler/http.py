@@ -19,7 +19,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-USER_AGENT = "TRACE-CAD/7.0 (research evidence discovery; +https://github.com/)"
+from .. import __version__
+
+USER_AGENT = f"TRACE-CAD/{__version__} (research evidence discovery; +https://github.com/)"
 SECRET_PARAMS = {"api_key", "apikey", "key", "token", "x-api-key", "email", "mailto"}
 HOST_INTERVAL = {
     "eutils.ncbi.nlm.nih.gov": 0.34,

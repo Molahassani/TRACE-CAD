@@ -33,8 +33,9 @@ def test_public_session_budget_and_actions(scenario):
 
 
 @pytest.mark.parametrize("route", ["interview", "lab"])
-def test_persistent_confusion_needs_no_more_answers(route):
-    session = Session(strategy=route)
+@pytest.mark.parametrize("budget_unit", ["part", "card"])
+def test_persistent_confusion_needs_no_more_answers(route, budget_unit):
+    session = Session(strategy=route, budget_unit=budget_unit)
     session.submit(session.next_question(), {"state": "ongoing_confusion"})
     report = build_report(session)
     assert report["question_count"] == 1 and not report["lab_panel_requested"]
@@ -43,6 +44,19 @@ def test_persistent_confusion_needs_no_more_answers(route):
     assert claim["observations"] == ["A:awareness"]
     assert "NHS-CONFUSION.s1" in claim["evidence"]
     assert claim["text"] in to_html(report)
+
+
+def test_card_budget_includes_medication_and_substance_history():
+    session = Session(budget_unit="card")
+    while qid := session.next_question():
+        answer = {"age": "lt40", "conditions": ["new_medication"]} if qid == "background" else BASE[qid]
+        session.submit(qid, answer)
+    report = build_report(session)
+    assert report["questions"][-2:] == ["panic_features", "background"]
+    assert report["question_count"] == report["question_limit"] == 5
+    assert report["question_budget_note_fa"] is None
+    action = next(c for c in report["claims"] if c["id"] == "P2-SUBSTANCE")
+    assert action["status"] == "recommended" and "A:background" in action["observations"]
 
 
 def test_uncertain_and_delayed_recovery_are_distinct(kb):

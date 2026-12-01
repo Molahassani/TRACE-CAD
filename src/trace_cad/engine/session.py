@@ -52,12 +52,15 @@ class Session:
     planning_mode: str = "focused"
     context: ClinicalContext = field(default_factory=ClinicalContext)
     prior_profile: str = bayes.DEFAULT_PRIOR
+    budget_unit: str = "part"
 
     def __post_init__(self) -> None:
         if self.planning_mode not in ("focused", "adaptive", "greedy", "fixed"):
             raise ValueError("Invalid planning mode")
         if self.prior_profile not in bayes.PRIOR_PROFILES:
             raise ValueError("Invalid prior profile")
+        if self.budget_unit not in policy.BUDGET_UNITS:
+            raise ValueError("Invalid question budget unit")
         if not self.posterior:
             self.posterior = bayes.prior(self.kb, self.prior_profile)
         if self.strategy not in ("interview", "lab"):
@@ -93,7 +96,10 @@ class Session:
 
     @property
     def question_count(self) -> int:
-        return sum(len(self.kb.question(record.question_id).parts) for record in self.records)
+        return sum(self.question_cost(record.question_id) for record in self.records)
+
+    def question_cost(self, question_id: str) -> int:
+        return policy.card_cost(self.kb, question_id, self.budget_unit)
 
     @property
     def awaiting_labs(self) -> bool:
@@ -134,7 +140,7 @@ class Session:
         if self.finished:
             return None
         remaining = self.limit - self.question_count
-        if self.pending and len(self.kb.question(self.pending).parts) <= remaining:
+        if self.pending and self.question_cost(self.pending) <= remaining:
             return self.pending
         self.pending = None
         if not self.records and self.context.observations and self.evaluate().disposition.level == "emergency":
@@ -147,18 +153,23 @@ class Session:
             return None
         if self.planning_mode == "fixed":
             candidates = [
-                policy.evaluate_question(self.kb, qid, self.posterior, self.answers)
+                policy.evaluate_question(self.kb, qid, self.posterior, self.answers, budget_unit=self.budget_unit)
                 for qid in ("awareness", "cardiac_risk", "awakening", "panic_features", "duration", "seizure_signs")
-                if qid not in self.answers and len(self.kb.question(qid).parts) <= remaining
+                if qid not in self.answers and self.question_cost(qid) <= remaining
             ][:1]
-            reason = "fixed_atomic_baseline"
+            reason = "fixed_atomic_baseline" if self.budget_unit == "part" else "fixed_card_baseline"
         elif self.planning_mode == "focused":
             candidates, reason = policy.focused_candidates(
-                self.kb, self.posterior, self.answers, remaining, self.context
+                self.kb, self.posterior, self.answers, remaining, self.context, budget_unit=self.budget_unit
             )
         else:
             candidates, reason = policy.legal_candidates(
-                self.kb, self.posterior, self.answers, adaptive=self.planning_mode == "adaptive", remaining=remaining
+                self.kb,
+                self.posterior,
+                self.answers,
+                adaptive=self.planning_mode == "adaptive",
+                remaining=remaining,
+                budget_unit=self.budget_unit,
             )
         candidates = [candidate for candidate in candidates if candidate.cost <= remaining]
         if not candidates:
@@ -168,7 +179,9 @@ class Session:
         decision = "deterministic_" + reason
         model_reason = None
         started = time.perf_counter()
+        planner_called = False
         if planner is not None and len(candidates) > 1:
+            planner_called = True
             try:
                 picked, model_reason = planner.choose(self, candidates)
                 if picked not in {c.question_id for c in candidates}:
@@ -186,6 +199,7 @@ class Session:
             selection_rule=reason,
             decision=decision,
             planner=getattr(planner, "name", None),
+            planner_called=planner_called,
             model_reason=model_reason,
             elapsed_ms=round((time.perf_counter() - started) * 1000),
             rationale_fa=self.kb.question(chosen).rationale_fa,
@@ -204,7 +218,7 @@ class Session:
         if self.finished or self.pending is None or question_id != self.pending:
             raise AnswerError("No such pending question (stale or out-of-order answer)")
         question = self.kb.question(question_id)
-        if self.question_count + len(question.parts) > self.limit:
+        if self.question_count + self.question_cost(question_id) > self.limit:
             raise AnswerError("Question budget exceeded")
         clean = validate(question, answer)
         before = dict(self.posterior)

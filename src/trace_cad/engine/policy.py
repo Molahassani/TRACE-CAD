@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from os import environ
 
 from .bayes import binary_test_gain, outcomes, weighted_entropy, weights
 from .clinical import ClinicalContext
@@ -14,10 +15,23 @@ from .kb import KnowledgeBase
 from .rules_eval import URGENCY_RANK, evaluate
 
 QUESTION_LIMIT = 5
+BUDGET_UNITS = ("part", "card")
+BUDGET_SEMANTICS = {"part": "one question per independently answered part", "card": "one question per card"}
 MANDATORY_FIRST = "awareness"
 MANDATORY_EVIDENCE = ("ESC-2018-SYNCOPE.s1", "NICE-CG109.s1")
 MIN_UTILITY = 0.01  # below this a question would not change anything
 DECISION_WEIGHT = 1.0  # design weight, not clinically elicited
+
+
+def configured_budget_unit() -> str:
+    unit = environ.get("TRACE_BUDGET_UNIT", "part")
+    if unit not in BUDGET_UNITS:
+        raise ValueError("TRACE_BUDGET_UNIT must be 'part' or 'card'")
+    return unit
+
+
+def card_cost(kb: KnowledgeBase, question_id: str, budget_unit: str) -> int:
+    return 1 if budget_unit == "card" else len(kb.question(question_id).parts)
 
 
 @dataclass(frozen=True)
@@ -31,6 +45,7 @@ class Candidate:
     cost: int = 1
     safety_value: float = 0.0
     action_value: float = 0.0
+    part_count: int = 1
 
     def as_dict(self) -> dict:
         return {
@@ -40,7 +55,8 @@ class Candidate:
             "utility": self.utility,
             "lookahead_value": self.lookahead_value,
             "planning_horizon": self.horizon,
-            "independent_answer_cost": self.cost,
+            "independent_answer_cost": self.part_count,
+            "budget_cost": self.cost,
             "simulated_safety_change": self.safety_value,
             "simulated_action_change": self.action_value,
             "prediction_model": "reported-answer-v2",
@@ -55,6 +71,8 @@ def evaluate_question(
     question_id: str,
     dist: Mapping[str, float],
     answers: Mapping[str, Mapping[str, tuple]],
+    *,
+    budget_unit: str = "part",
 ) -> Candidate:
     """Score expected information and reduction in surrogate Bayes risk."""
     question = kb.question(question_id)
@@ -82,7 +100,14 @@ def evaluate_question(
     value = max(0.0, baseline - value)
     gain = round(max(before - after, 0.0), 4)
     value = round(value, 4)
-    return Candidate(question_id, gain, value, round(gain + DECISION_WEIGHT * value, 4), cost=len(question.parts))
+    return Candidate(
+        question_id,
+        gain,
+        value,
+        round(gain + DECISION_WEIGHT * value, 4),
+        cost=card_cost(kb, question_id, budget_unit),
+        part_count=len(question.parts),
+    )
 
 
 def score(
@@ -90,9 +115,13 @@ def score(
     dist: Mapping[str, float],
     asked: set[str],
     answers: Mapping[str, Mapping[str, tuple]] | None = None,
+    *,
+    budget_unit: str = "part",
 ) -> list[Candidate]:
     answers = answers or {}
-    candidates = [evaluate_question(kb, q.id, dist, answers) for q in kb.questions if q.id not in asked]
+    candidates = [
+        evaluate_question(kb, q.id, dist, answers, budget_unit=budget_unit) for q in kb.questions if q.id not in asked
+    ]
     return sorted(candidates, key=lambda c: (-c.utility, c.question_id))
 
 
@@ -104,38 +133,55 @@ def legal_candidates(
     *,
     adaptive: bool = True,
     remaining: int | None = None,
+    budget_unit: str = "part",
 ) -> tuple[list[Candidate], str]:
     """Candidates the planner may choose from, and the reason for the set."""
     asked = set(answers)
     if remaining is None:
-        remaining = QUESTION_LIMIT - sum(len(kb.question(qid).parts) for qid in asked)
+        remaining = QUESTION_LIMIT - sum(card_cost(kb, qid, budget_unit) for qid in asked)
     if remaining <= 0:
         return [], "question_budget_exhausted"
     if MANDATORY_FIRST not in asked:
-        return [evaluate_question(kb, MANDATORY_FIRST, dist, answers)], "mandatory_safety_question"
+        return [
+            evaluate_question(kb, MANDATORY_FIRST, dist, answers, budget_unit=budget_unit)
+        ], "mandatory_safety_question"
     if "cardiac_risk" not in asked:
-        return [evaluate_question(kb, "cardiac_risk", dist, answers)], "mandatory_cardiac_screen"
+        return [
+            evaluate_question(kb, "cardiac_risk", dist, answers, budget_unit=budget_unit)
+        ], "mandatory_cardiac_screen"
     if (
         answers.get("awareness", {}).get("state") == ("unsure",)
         and "seizure_signs" not in asked
-        and len(kb.question("seizure_signs").parts) <= remaining
+        and card_cost(kb, "seizure_signs", budget_unit) <= remaining
     ):
-        return [evaluate_question(kb, "seizure_signs", dist, answers)], "mandatory_uncertain_awareness_screen"
+        return [
+            evaluate_question(kb, "seizure_signs", dist, answers, budget_unit=budget_unit)
+        ], "mandatory_uncertain_awareness_screen"
     if "awakening" not in asked:
-        return [evaluate_question(kb, "awakening", dist, answers)], "targeted_awakening_history"
+        return [
+            evaluate_question(kb, "awakening", dist, answers, budget_unit=budget_unit)
+        ], "targeted_awakening_history"
     if (
         answers["awakening"].get("trigger") == ("sudden",)
         and "panic_features" not in asked
-        and len(kb.question("panic_features").parts) <= remaining
+        and card_cost(kb, "panic_features", budget_unit) <= remaining
     ):
-        return [evaluate_question(kb, "panic_features", dist, answers)], "targeted_panic_episode_criteria"
+        return [
+            evaluate_question(kb, "panic_features", dist, answers, budget_unit=budget_unit)
+        ], "targeted_panic_episode_criteria"
     if (
         answers["awakening"].get("trigger") in (("positional",), ("standing",), ("rolling",))
         and "dizziness_quality" not in asked
-        and len(kb.question("dizziness_quality").parts) <= remaining
+        and card_cost(kb, "dizziness_quality", budget_unit) <= remaining
     ):
-        return [evaluate_question(kb, "dizziness_quality", dist, answers)], "targeted_positional_history"
-    ranked = [c for c in score(kb, dist, asked, answers) if c.utility >= MIN_UTILITY and c.cost <= remaining]
+        return [
+            evaluate_question(kb, "dizziness_quality", dist, answers, budget_unit=budget_unit)
+        ], "targeted_positional_history"
+    ranked = [
+        c
+        for c in score(kb, dist, asked, answers, budget_unit=budget_unit)
+        if c.utility >= MIN_UTILITY and c.cost <= remaining
+    ]
     if not ranked:
         return [], "no_question_changes_the_differential"
     if not adaptive:
@@ -146,21 +192,26 @@ def legal_candidates(
     if (
         answers.get("awakening", {}).get("trigger") == ("choking",)
         and "background" not in asked
-        and len(kb.question("background").parts) <= remaining
+        and card_cost(kb, "background", budget_unit) <= remaining
     ):
-        return [evaluate_question(kb, "background", dist, answers)], "targeted_sleep_medical_screen"
+        return [
+            evaluate_question(kb, "background", dist, answers, budget_unit=budget_unit)
+        ], "targeted_sleep_medical_screen"
     from .lookahead import plan
 
-    values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining, atomic=True)
+    values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining, atomic=budget_unit == "part")
     ranked = [replace(c, lookahead_value=values[c.question_id], horizon=min(remaining, 3)) for c in ranked]
-    ranked.sort(key=lambda c: (-c.lookahead_value, -c.utility, c.question_id))
+    ranked.sort(key=lambda c: (-(c.lookahead_value or 0.0), -c.utility, c.question_id))
     return ranked[:top_k], "bounded_adaptive_lookahead"
 
 
-def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | None = None):
-    """Patient workflow. Each separately answered part consumes one question."""
+def focused_candidates(
+    kb, dist, answers, remaining, context: ClinicalContext | None = None, *, budget_unit: str = "part"
+):
+    """Patient workflow with mandatory screens before adaptive choices."""
     state = answers.get("awareness", {}).get("state", ())
     trigger = answers.get("awakening", {}).get("trigger", ())
+    collect_background = budget_unit == "card" and state == ("aware",) and trigger == ("sudden",)
     required = [
         ("awareness", True),
         ("cardiac_risk", True),
@@ -175,23 +226,31 @@ def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | 
                 and answers.get("cardiac_risk", {}).get("risk") == ("none",)
             ),
         ),
+        ("background", collect_background),
         ("duration", trigger == ("choking",)),
         ("seizure_signs", trigger == ("choking",) and answers.get("duration", {}).get("length") == ("seconds",)),
         ("dizziness_quality", trigger in (("positional",), ("standing",), ("rolling",))),
     ]
     for qid, relevant in required:
-        if relevant and qid not in answers and len(kb.question(qid).parts) <= remaining:
-            return [evaluate_question(kb, qid, dist, answers)], "targeted_clinical_history"
+        if relevant and qid not in answers and card_cost(kb, qid, budget_unit) <= remaining:
+            first = evaluate_question(kb, qid, dist, answers, budget_unit=budget_unit)
+            if qid == "panic_features" and collect_background and "background" not in answers:
+                # Both cards remain required. Let the planner choose their
+                # order only when the session can still afford both of them.
+                background = evaluate_question(kb, "background", dist, answers, budget_unit=budget_unit)
+                if first.cost + background.cost <= remaining:
+                    return [first, background], "targeted_history_order"
+            return [first], "targeted_clinical_history"
     feasible = [
         c
-        for c in score(kb, dist, set(answers), answers)
-        if len(kb.question(c.question_id).parts) <= remaining and c.utility >= MIN_UTILITY
+        for c in score(kb, dist, set(answers), answers, budget_unit=budget_unit)
+        if c.cost <= remaining and c.utility >= MIN_UTILITY
     ]
     if not feasible:
         return [], "remaining_question_budget"
     from .lookahead import plan
 
-    values = plan(kb, dict(dist), [c.question_id for c in feasible], remaining, atomic=True)
+    values = plan(kb, dict(dist), [c.question_id for c in feasible], remaining, atomic=budget_unit == "part")
     baseline = evaluate(kb, answers, dist, context=context)
     scored = []
     for candidate in feasible:
@@ -218,7 +277,7 @@ def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | 
     ranked = sorted(
         scored,
         key=lambda c: (
-            -(c.lookahead_value + 0.5 * c.safety_value + 0.25 * c.action_value),
+            -((c.lookahead_value or 0.0) + 0.5 * c.safety_value + 0.25 * c.action_value),
             -c.utility / c.cost,
             c.question_id,
         ),

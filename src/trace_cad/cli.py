@@ -19,6 +19,7 @@ from .engine.answers import AnswerError, unknown_answer
 from .engine.case import VIGNETTE
 from .engine.clinical import ClinicalContext, ClinicalObservation
 from .engine.kb import load
+from .engine.policy import BUDGET_UNITS, configured_budget_unit
 from .engine.session import Session
 from .llm import providers
 from .llm.base import LLMError
@@ -61,14 +62,17 @@ def _finish_run(session, provider, critic, model, out) -> None:
 
 def interview(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
-    session = Session(planning_mode="focused", context=_context(args.context))
+    session = Session(planning_mode="focused", context=_context(args.context), budget_unit=args.budget_unit)
     print(VIGNETTE, "\n")
     print(
         "اگر اکنون درد قفسه سینه، تنگی نفس شدید، غش یا کاهش هوشیاری دارید، منتظر مصاحبه نمانید و با اورژانس محلی تماس بگیرید."
     )
     while (qid := session.next_question(planner)) is not None:
         question = session.kb.question(qid)
-        print(f"\n[{session.question_count + 1}/5] {question.text_fa}")
+        first = session.question_count + 1
+        last = session.question_count + session.question_cost(qid)
+        position = str(first) if first == last else f"{first}–{last}"
+        print(f"\n[{position}/{session.limit}] {question.text_fa}")
         while True:
             raw = input("پاسخ بیمار > ").strip()
             if raw == "/urgent-self-harm":
@@ -82,15 +86,16 @@ def interview(args) -> None:
                 )
                 break
             reading = interpret_with_model(provider, question, raw)
+            answer = unknown_answer(question) | reading.answer
             print(
                 "تفسیر:",
-                {k: list(v) for k, v in reading.answer.items()},
+                {k: list(v) for k, v in answer.items()},
                 "(نیاز به تأیید)" if reading.unresolved else "",
             )
             if input("تأیید؟ [Enter=بله / n] ").strip().lower() in ("n", "no", "نه"):
                 continue
             try:
-                session.submit(qid, reading.answer, raw_text=raw, interpretation=reading)
+                session.submit(qid, answer, raw_text=raw, interpretation=reading)
                 break
             except AnswerError as exc:
                 print("پاسخ نامعتبر:", exc)
@@ -104,11 +109,26 @@ def interview(args) -> None:
 def demo(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
     scripted = json.loads(Path(args.answers).read_text(encoding="utf-8")) if args.answers else {}
+    if not isinstance(scripted, dict):
+        raise ValueError("Scripted answers must be a JSON object")
     context = _context(args.context) if args.context else ClinicalContext.model_validate(scripted.get("context", {}))
-    session = Session(strategy="lab" if args.lab else "interview", planning_mode="focused", context=context)
+    session = Session(
+        strategy="lab" if args.lab else "interview",
+        planning_mode="focused",
+        context=context,
+        budget_unit=args.budget_unit,
+    )
     while (qid := session.next_question(planner)) is not None:
-        answer = scripted.get(qid) or unknown_answer(session.kb.question(qid))
-        session.submit(qid, answer)
+        question = session.kb.question(qid)
+        answer = scripted.get(qid)
+        if isinstance(answer, str):
+            if answer.strip():
+                reading = interpret_with_model(provider, question, answer)
+                session.submit(qid, unknown_answer(question) | reading.answer, raw_text=answer, interpretation=reading)
+            else:
+                session.submit(qid, unknown_answer(question))
+        else:
+            session.submit(qid, answer or unknown_answer(question))
     if session.awaiting_labs:
         from .engine.labs import LabResults
 
@@ -262,18 +282,21 @@ def main(argv: list[str] | None = None) -> None:
         prog="trace-cad", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--version", action="version", version=f"TRACE-CAD {__version__}")
+    parser.add_argument("--debug", action="store_true", help="show tracebacks for command errors")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("interview", help="interactive five-question interview")
     p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
     p.add_argument("--out")
     p.add_argument("--context", help="JSON with existing confirmed observations and episode records")
+    p.add_argument("--budget-unit", choices=BUDGET_UNITS, help="override TRACE_BUDGET_UNIT (default: part)")
     p.set_defaults(func=interview)
     p = sub.add_parser("demo", help="scripted answers (unknown for anything missing)")
     p.add_argument("--provider", default="offline", choices=["offline", "haiku", "gemma"])
-    p.add_argument("--answers", help="JSON file {question_id: {part_id: [option ids]}}")
+    p.add_argument("--answers", help="Synthetic JSON answers by question ID (option object or free-text string)")
     p.add_argument("--lab", action="store_true", help="force the 1 question + lab panel route")
     p.add_argument("--context", help="JSON with existing confirmed observations and episode records")
     p.add_argument("--out")
+    p.add_argument("--budget-unit", choices=BUDGET_UNITS, help="override TRACE_BUDGET_UNIT (default: part)")
     p.set_defaults(func=demo)
     p = sub.add_parser("crawl", help="evidence discovery (needs internet)")
     p.add_argument("--out", required=True)
@@ -317,12 +340,23 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("report")
     p.add_argument("--out")
     p.set_defaults(func=replay)
+    for command in sub.choices.values():
+        command.add_argument("--debug", action="store_true", default=argparse.SUPPRESS, help="show error tracebacks")
     args = parser.parse_args(argv)
+    if args.command in {"demo", "interview"} and args.budget_unit is None:
+        try:
+            args.budget_unit = configured_budget_unit()
+        except ValueError as exc:
+            parser.error(str(exc))
     try:
         args.func(args)
     except (ReportError, LLMError) as exc:
+        if args.debug:
+            raise
         parser.exit(1, f"TRACE-CAD: {exc}\n")
     except (TypeError, ValueError):
+        if args.debug:
+            raise
         parser.exit(1, "TRACE-CAD: invalid input structure or value. See the input format in the documentation.\n")
 
 

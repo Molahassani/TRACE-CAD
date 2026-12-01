@@ -1,13 +1,17 @@
 """Model adapters and agent guardrails, with mocked HTTP (no network)."""
 
 import json
+from pathlib import Path
 
 import pytest
 
 from trace_cad.agents.agents import Critic, Planner, PlannerChoice, Reading, Review, interpret_with_model
+from trace_cad.cli import main
+from trace_cad.llm import providers
 from trace_cad.llm.base import HTTPStatusError, LLMError, ModelRefusal, ModelTruncation, extract_json
 from trace_cad.llm.providers import Gemma, Haiku
 from trace_cad.llm.schema import strict_schema
+from trace_cad.report.builder import replay_report
 
 from ..conftest import run_case
 
@@ -55,7 +59,53 @@ def test_haiku_request_shape_and_parse(monkeypatch):
     assert payload["tool_choice"] == {"type": "tool", "name": "submit"}
     assert payload["model"] == "claude-haiku-4-5"
     assert headers["x-api-key"] == "test-key"
+    assert "anthropic-beta" not in headers
     assert "test-key" not in repr(provider)
+
+
+def test_haiku_text_demo_selects_order_and_replays(kb, tmp_path, monkeypatch):
+    fixture_path = Path(__file__).resolve().parents[2] / "examples" / "answers_classic_panic_text.json"
+    fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+    quote = fixture["awareness"]
+    empty_reading = tool_reply({"parts": [], "age_years": None, "observations": []})
+    transport = Recorder(
+        tool_reply(
+            {
+                "parts": [{"part_id": "state", "selected": ["aware"], "quote": quote, "start": 0, "end": len(quote)}],
+                "age_years": None,
+                "observations": [],
+            }
+        ),
+        empty_reading,
+        empty_reading,
+        tool_reply({"question_id": "background", "reason": "Synthetic ordering decision."}),
+        empty_reading,
+        empty_reading,
+        tool_reply({"verdict": "no_issue_identified", "flags": []}),
+        tool_reply({"assessments": []}),
+    )
+    provider = Haiku(api_key="test-key", transport=transport)
+    monkeypatch.setattr(providers, "build", lambda _name: provider)
+    out = tmp_path / "report.json"
+    main(["demo", "--provider", "haiku", "--budget-unit", "card", "--answers", str(fixture_path), "--out", str(out)])
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["questions"] == ["awareness", "cardiac_risk", "awakening", "background", "panic_features"]
+    assert report["question_count"] == 5
+    assert report["question_budget_unit"] == "card"
+    execution = report["model_execution"]
+    assert execution["status"] == "validated_reply_received"
+    assert [call["role"] for call in execution["calls"] if call["validated_reply"]].count("interpreter") == 5
+    assert [call["role"] for call in execution["calls"] if call["validated_reply"]].count("planner") == 1
+    selected = [event for event in report["trace"] if event["event"] == "question_selected"]
+    recorded = [event for event in report["trace"] if event["event"] == "answer_recorded"]
+    assert all(event["source"] == "free_text" for event in recorded)
+    assert "accepted ['state']" in recorded[0]["interpretation"]["method"]
+    assert selected[3]["decision"] == "model_selected" and selected[3]["planner_called"]
+    assert all(
+        candidate["budget_cost"] == 1 and candidate["independent_answer_cost"] == 2
+        for candidate in selected[3]["candidates"]
+    )
+    assert replay_report(report, kb)["question_budget_unit"] == "card"
 
 
 def test_haiku_missing_key(monkeypatch):

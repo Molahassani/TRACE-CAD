@@ -22,7 +22,8 @@ BRIEF = (
     (
         "If you feel back to normal",
         "Contact a clinician today to arrange an in-person assessment. Three episodes with near-fainting and confusion "
-        "are the reason for this timing. If someone saw an episode, bring their account of what happened and how you recovered.",
+        "are the reason for this timing. This is initial advice based on the history so far. The timing may change "
+        "after the interview clarifies what happened. If someone saw an episode, bring their account of what happened and how you recovered.",
         ("NICE-CG109.s1", "NICE-CG109.s8"),
     ),
     (

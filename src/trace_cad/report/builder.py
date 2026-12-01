@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from .. import __version__
-from ..engine import bayes, differential, rules_eval
+from ..engine import bayes, differential, policy, rules_eval
 from ..engine import facts as F
 from ..engine.case import FINDINGS, HISTORY_FA, VIGNETTE
 from ..engine.clinical import CriteriaState
@@ -724,6 +724,21 @@ def technical_audit(report: dict, kb: KnowledgeBase) -> None:
         }.items()
     ):
         raise ReportError("Invalid technical or clinical integrity assertion")
+    if "question_budget_unit" in report:
+        unit = report["question_budget_unit"]
+        if unit not in policy.BUDGET_UNITS or report["question_budget_semantics"] != policy.BUDGET_SEMANTICS[unit]:
+            raise ReportError("Invalid question budget semantics")
+        questions = report["questions"]
+        known_questions = {q.id for q in kb.questions}
+        limit = 1 if report["strategy"]["applied"] == "lab" else policy.QUESTION_LIMIT
+        if (
+            len(questions) != len(set(questions))
+            or not set(questions) <= known_questions
+            or report["question_limit"] != limit
+            or report["question_count"] != sum(policy.card_cost(kb, qid, unit) for qid in questions)
+            or report["question_count"] > limit
+        ):
+            raise ReportError("Invalid question budget accounting")
     _verify(report, kb)
     claims = {claim["id"] for claim in report["claims"]}
     if len(claims) != len(report["claims"]):
@@ -840,7 +855,15 @@ def build_report(
         },
         "finding_status": finding_status(session),
         "lab_screening_unvalidated": [f.__dict__ for f in session.labs.findings()] if session.labs else [],
-        "question_budget_semantics": "one question per independently answered part",
+        "question_budget_unit": session.budget_unit,
+        "question_budget_semantics": policy.BUDGET_SEMANTICS[session.budget_unit],
+        "question_budget_note_fa": (
+            "کارت دارو و مواد در مصاحبه پرسیده نشد. سابقهٔ مصرف، تغییر یا قطع اخیر را در گام ۱ (ارزیابی بالینی اولیه) تکمیل کنید."
+            if session.strategy == "interview"
+            and "background" not in session.answers
+            and any(c["rule_id"] == "P1-ASSESS" and c["status"] == "recommended" for c in sections["plan"])
+            else None
+        ),
         "review": {"status": "not_run", "flags": []},
     }
     _verify(report, kb)
@@ -971,6 +994,7 @@ def replay_report(report: dict, kb: KnowledgeBase) -> dict:
         strategy=report["strategy"]["applied"],
         planning_mode=report["planning_mode"],
         prior_profile=inputs.get("prior_profile", "vignette"),
+        budget_unit=report.get("question_budget_unit", "part"),
         context=ClinicalContext(observations=context.observations[:initial_count], episodes=context.episodes),
     )
 

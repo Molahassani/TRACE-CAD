@@ -64,6 +64,7 @@ class Planner:
         payload = {
             "vignette": VIGNETTE,
             "questions_remaining": session.limit - session.question_count,
+            "question_budget_unit": session.budget_unit,
             "answers": [
                 {"question": kb.question(r.question_id).short_fa, "answer": {k: list(v) for k, v in r.answer.items()}}
                 for r in session.records
@@ -77,6 +78,7 @@ class Planner:
                     "decision_value": c.decision_value,
                     "lookahead_value": c.lookahead_value,
                     "planning_horizon": c.horizon,
+                    "budget_cost": c.cost,
                 }
                 for c in candidates
             ],

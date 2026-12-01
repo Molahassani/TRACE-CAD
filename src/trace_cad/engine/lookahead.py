@@ -6,11 +6,13 @@ surrogate decision objective, not calibrated clinical EVSI. Actual safety wins.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from functools import lru_cache
 from math import log2
 
 from . import bayes
 from .kb import KnowledgeBase
+from .policy import card_cost
 
 BRANCH_LIMIT = 3
 BEAM_WIDTH = 2
@@ -24,7 +26,7 @@ def _predictive_rows(serialized: str, hypotheses: tuple[str, ...]) -> tuple:
 
 
 def plan(
-    kb: KnowledgeBase, dist: dict, available: list[str], remaining: int, *, atomic: bool = False
+    kb: KnowledgeBase, dist: dict, available: Sequence[str], remaining: int, *, atomic: bool = False
 ) -> dict[str, float]:
     """Exact one-step loss; bounded continuation, never an invented residual answer.
 
@@ -39,7 +41,8 @@ def plan(
     weights = bayes.weights(kb)
     w = tuple(weights[h] for h in hyps)
     danger = tuple(i for i, h in enumerate(hyps) if kb.hypothesis(h).group == "must_not_miss")
-    costs = {q: len(kb.question(q).parts) if atomic else 1 for q in available}
+    budget_unit = "part" if atomic else "card"
+    costs = {q: card_cost(kb, q, budget_unit) for q in available}
     depth = min(remaining, MAX_HORIZON)
     available = tuple(q for q in dict.fromkeys(available) if costs[q] <= depth)
     tables = {q: _predictive_rows(kb.question(q).model_dump_json(), hyps) for q in available}
@@ -48,6 +51,9 @@ def plan(
         weighted = [v * weight for v, weight in zip(p, w, strict=True)]
         entropy = -sum(v * log2(x) for v, x in zip(weighted, p, strict=True) if x > 0)
         risk = sum(p[i] for i in danger)
+        # Pick the cheaper binary decision: missing danger costs 4× a false
+        # alarm. At risk = 0.2 both cost the same. Beyond it, increasing
+        # confidence in the danger class reduces the cost of a false alarm.
         return entropy + sum(weighted) - max(weighted) + min(4 * risk, 1 - risk)
 
     def branches(p, q):

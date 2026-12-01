@@ -11,6 +11,16 @@ font = "Vazirmatn, Tahoma, sans-serif"
 showWidgetBorder = true
 showSidebarBorder = true
 
+[[theme.fontFaces]]
+family = "Vazirmatn"
+url = "app/static/fonts/Vazirmatn.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/InterVariable.woff2"
+weight = "100 900"
+
 [theme.sidebar]
 backgroundColor = "#eaf0f6"
 secondaryBackgroundColor = "#ffffff"
@@ -20,3 +30,4 @@ gatherUsageStats = false
 
 [server]
 headless = true
+enableStaticServing = true

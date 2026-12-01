@@ -75,7 +75,7 @@ def _refs(report: dict, claim: dict) -> list[tuple[str, str, str]]:
 
 def _action_label(claim: dict) -> str:
     label = ACTION_FA.get(
-        claim.get("action_status"), "مشروط" if claim["status"] == "conditional_branch" else "لازم در این مرحله"
+        claim.get("action_status", ""), "مشروط" if claim["status"] == "conditional_branch" else "لازم در این مرحله"
     )
     if hours := claim.get("deadline_hours"):
         label += (
@@ -87,6 +87,7 @@ def _action_label(claim: dict) -> str:
 
 
 def to_markdown(report: dict) -> str:
+    unit = "کارت" if report.get("question_budget_unit") == "card" else "سؤال"
     lines = [
         "# TRACE-CAD — گزارش قابل ردیابی",
         "",
@@ -97,9 +98,9 @@ def to_markdown(report: dict) -> str:
         f"- پروتکل: `{report['protocol']}` · پایگاه دانش: `{report['knowledge_base']}` · "
         f"مدل: `{report['model'].get('model') or 'offline'}`",
         f"- وضعیت پاسخ مدل: `{report.get('model_execution', {}).get('status', 'unknown')}`",
-        f"- سؤال‌های پرسیده‌شده: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))} · پنل آزمایش: "
+        f"- {unit}‌های پرسیده‌شده: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))} · پنل آزمایش: "
         f"{'بله' if report['lab_panel_requested'] else 'خیر'}",
-        f"- فوریت: **{URGENCY_FA.get(report.get('urgency'), LEVEL_FA[report['disposition']])}**",
+        f"- فوریت: **{URGENCY_FA.get(report.get('urgency', ''), LEVEL_FA[report['disposition']])}**",
         "",
         "## جمع‌بندی تشخیصی",
     ]
@@ -121,6 +122,8 @@ def to_markdown(report: dict) -> str:
         if not rows:
             continue
         lines += ["", f"### {STEP_FA[step]}"]
+        if step == 1 and (note := report.get("question_budget_note_fa")):
+            lines.append(note)
         for claim in rows:
             lines.append(
                 f"- **{claim['title']}** · {_action_label(claim)}. {claim['text']}  `[{', '.join(claim['evidence'])}]`"
@@ -184,14 +187,15 @@ def to_html(report: dict) -> str:
         )
 
     level = report["disposition"]
+    unit = "کارت" if report.get("question_budget_unit") == "card" else "سؤال"
     out = [
         f"<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>TRACE-CAD report</title>"
         f"<style>{_CSS}</style></head><body>",
         "<h1>TRACE-CAD — گزارش قابل ردیابی</h1>",
         f"<small>{e(report['model'].get('model') or 'offline')} · {e(report.get('model_execution', {}).get('status', 'unknown'))}</small>",
         f"<p>{e(report['case'].get('history_fa', ''))}</p><blockquote dir='auto'>{e(report['case']['vignette'])}</blockquote>",
-        f"<p><span class='badge {level}'>فوریت: {URGENCY_FA.get(report.get('urgency'), LEVEL_FA[level])}</span> "
-        f"<span class='badge'>سؤال: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))}</span></p>",
+        f"<p><span class='badge {level}'>فوریت: {URGENCY_FA.get(report.get('urgency', ''), LEVEL_FA[level])}</span> "
+        f"<span class='badge'>{unit}: {fa_digits(report['question_count'])} از {fa_digits(report.get('question_limit', 5))}</span></p>",
         "<h2>جمع‌بندی تشخیصی</h2>",
     ]
     for c in _by_kind(report, "disposition"):
@@ -210,6 +214,8 @@ def to_html(report: dict) -> str:
         )
         if rows:
             out.append(f"<h3>{STEP_FA[step]}</h3>")
+        if step == 1 and (note := report.get("question_budget_note_fa")):
+            out.append(f"<p>{e(note)}</p>")
         for c in rows:
             cls = "rec" if c["status"] == "recommended" else "cond"
             out.append(

@@ -1,6 +1,6 @@
 # Inference model 8.0.4 — reported-answer-v2
 
-**Research-only. No empirical clinical calibration.** This release preserves the existing clinical rules, source registry, providers, interview budget and clinical stop conditions. It repairs an internal forecast/update mismatch and reduces anchoring by removing the topic-specific starting advantage. It does not estimate disease prevalence or the probability of a patient's diagnosis.
+**Research-only. No empirical clinical calibration.** The reported-answer model matches forecast and update likelihoods. The neutral default prior removes the topic-specific starting advantage. The weights do not estimate disease prevalence or the probability of a patient's diagnosis.
 
 ## Three different outputs
 
@@ -27,11 +27,21 @@ w'_h = w_h * L_h(a) / P(a | w)
 
 `bayes.predictive_rows` and `part_factor` use the same normalized tables. `outcomes` is an exact enumeration of modeled report classes (background: 768; other questions smaller). Tests assert normalization per hypothesis, predictive/update equality for every class, and the law of total expectation for both prior profiles. Caches are keyed by serialized question content and hypothesis order; rows are immutable. There is no trained or fitted parameter in this runtime.
 
+For `panic_features.symptoms`, a report of one or two selected symptoms establishes at least one symptom because additional symptoms may have gone unreported. Its potential is the sum of the two positive latent bands. The table shows how the overlap affects the strongest report.
+
+| Hypothesis | Explicit zero | One or two reported | Three or more reported | Sum of potentials |
+|---|---:|---:|---:|---:|
+| `npa` | 0.05 | 0.25 + 0.70 = 0.95 | 0.70 | 1.70 |
+| `arrhythmia` | 0.20 | 0.45 + 0.35 = 0.80 | 0.35 | 1.35 |
+
+For three or more reported symptoms, the raw potential ratio is 0.70 / 0.35 = 2.00. The normalized report likelihood ratio is (0.70 / 1.70) / (0.35 / 1.35) ≈ 1.59. This attenuation follows from the larger overlap in the `npa` row. The design prioritizes one coherent forecast and update over preserving the raw potential ratio. A fitted reporting model would require data on both reported and elicited symptoms.
+
 ## Lookahead
 
 - Exact expected terminal loss at every enumerated node; no top-three-plus-invented-residual posterior.
-- Existing surrogate: severity-weighted entropy + weighted ranking error + binary risk surrogate; per-part cost retained (0.015). This is not a proper clinical utility or judge score. Maximum horizon 3 independent question units, beam width 2. At deeper continuation nodes, explore the three most likely informative branches plus the branch maximizing each must-not-miss hypothesis's weight. Other branches contribute their exact terminal loss and stop. This is a feasible bounded policy approximation, not exhaustive optimal planning or a guarantee of safe triage.
-- Exact single-part single/multi answer rule changes can contribute to the existing focused policy's safety/action-change heuristic. Count-band or multipart simulations do not use fabricated symptom identities. The actual deterministic safety engine always takes precedence, including unmodeled clinical responses; no probability mass for those responses is claimed. No change to the management rules or to the five-part/one-part budget.
+- The surrogate combines severity-weighted entropy, weighted ranking error, and binary decision loss. Let `risk` be the total planning weight of must-not-miss explanations. Leaving danger unflagged has expected loss `4 * risk`. Flagging danger has expected loss `1 - risk`. The smaller of the two is the loss of the cheaper decision. They cross at `risk = 0.20`, where the two decisions tie and another answer can have high value. Above 0.20, the expected false-alarm loss falls as the surrogate becomes more certain about flagging danger. The 4:1 cost ratio expresses a design preference for avoiding misses. The 0.20 crossing is derived from that preference and has no clinical threshold interpretation.
+- Each budget unit costs 0.015 in the surrogate. The horizon is at most three units and the beam width is two. At deeper nodes the planner explores the three most likely informative branches plus the branch maximizing each must-not-miss hypothesis's weight. Other branches contribute their exact terminal loss.
+- Exact single-part single/multi answer rule changes can contribute to the focused policy's safety/action-change heuristic. Count-band and multipart simulations omit rule-change scoring. Actual answers always go through the deterministic safety rules. The default budget charges each independent part. Opt-in card counting charges each card one unit. The interview limit is five units and the lab route limit is one.
 
 ## Reproducibility and validation
 

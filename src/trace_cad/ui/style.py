@@ -1,8 +1,6 @@
 """Persian typography, RTL layout and report styling for the workbench."""
 
 CSS = """
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
 <style>
 :root {
   --tc-ink: #14273c;

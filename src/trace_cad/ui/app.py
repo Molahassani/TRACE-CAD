@@ -16,6 +16,7 @@ from ..engine.case import FINDINGS, HISTORY_FA, VIGNETTE
 from ..engine.clinical import ClinicalContext, ClinicalObservation
 from ..engine.kb import Part, Question, default_kb
 from ..engine.labs import UNITS, LabResults
+from ..engine.policy import configured_budget_unit
 from ..engine.session import Session
 from ..llm import providers
 from ..llm.base import LLMError
@@ -36,10 +37,9 @@ from .style import CSS
 
 MODELS = {
     "offline": "پیش‌نمایش آفلاین",
-    "haiku": "Claude Haiku 4.5",
-    "gemma": "Gemma 4 31B IT",
+    "haiku": "Claude Haiku",
+    "gemma": "Gemma",
 }
-STRATEGIES = {"interview": "مصاحبه — ۵ سؤال (توصیه‌شده)", "lab": "۱ سؤال + پنل آزمایش خون"}
 GROUP_FA = {"must_not_miss": "نباید از دست برود", "primary": "اصلی", "secondary": "افتراقی", "conditional": "مشروط"}
 e = html.escape
 
@@ -75,8 +75,14 @@ def vignette_html() -> str:
 
 
 def stepper(session: Session) -> None:
-    count = session.question_count + len(st.session_state.get(f"draft:{session.pending}", {}))
-    st.progress(count / session.limit, text=f"پاسخ‌های ثبت‌شده · {fa_digits(count)} از {fa_digits(session.limit)}")
+    count = budget_used(session)
+    unit = "کارت" if session.budget_unit == "card" else "پاسخ"
+    st.progress(count / session.limit, text=f"{unit} ثبت‌شده · {fa_digits(count)} از {fa_digits(session.limit)}")
+
+
+def budget_used(session: Session) -> int:
+    draft = st.session_state.get(f"draft:{session.pending}", {})
+    return session.question_count + (len(draft) if session.budget_unit == "part" else 0)
 
 
 def short_name(name: str) -> str:
@@ -106,31 +112,37 @@ def sidebar() -> None:
         st.markdown("<div class='tc-brand' dir='ltr'>TRACE<span>–</span>CAD</div>", unsafe_allow_html=True)
         st.subheader("تنظیمات ارزیابی")
         status = providers.status()
+        labels = {name: status.get(name, {}).get("model", label) for name, label in MODELS.items()}
         choice = st.radio(
             "مدل زبانی",
             list(MODELS),
             index=0,
-            format_func=MODELS.get,
+            format_func=labels.__getitem__,
             key="model_choice",
             disabled=tc["session"] is not None,
         )
         if choice != "offline":
             info = status[choice]
-            if info["configured"]:
-                st.info(f"مدل انتخابی: `{info['model']}`")
-            else:
+            if not info["configured"]:
                 st.warning(f"پیکربندی نشده: {info['reason']}")
+        session = tc["session"]
+        try:
+            budget_unit = session.budget_unit if session else configured_budget_unit()
+        except ValueError as exc:
+            st.warning(str(exc))
+            budget_unit = "part"
+        unit = "کارت" if budget_unit == "card" else "سؤال"
+        strategies = {"interview": f"مصاحبه — ۵ {unit} (توصیه‌شده)", "lab": f"۱ {unit} + پنل آزمایش خون"}
         st.radio(
             "راهبرد",
-            list(STRATEGIES),
-            format_func=STRATEGIES.get,
+            list(strategies),
+            format_func=strategies.__getitem__,
             key="strategy_choice",
             disabled=tc["session"] is not None,
         )
-        session = tc["session"]
-        count = session.question_count + len(st.session_state.get(f"draft:{session.pending}", {})) if session else 0
+        count = budget_used(session) if session else 0
         limit = session.limit if session else 1 if st.session_state.get("strategy_choice") == "lab" else 5
-        st.progress(count / limit, text=f"بودجهٔ سؤال · {fa_digits(count)} از {fa_digits(limit)}")
+        st.progress(count / limit, text=f"بودجهٔ {unit} · {fa_digits(count)} از {fa_digits(limit)}")
         if session is None:
             st.file_uploader("یافته‌های قبلی پرونده (JSON)", type=["json"], key="clinical_context")
         audience_labels = {"physician": "پزشک", "patient": "بیمار", "judge": "داور"}
@@ -155,6 +167,11 @@ def start() -> None:
     tc["error"] = None
     choice = st.session_state.get("model_choice", "offline")
     try:
+        budget_unit = configured_budget_unit()
+    except ValueError as exc:
+        tc["error"] = str(exc)
+        return
+    try:
         provider = providers.build(choice)
         uploaded = st.session_state.get("clinical_context")
         context = ClinicalContext.model_validate_json(uploaded.getvalue()) if uploaded else ClinicalContext()
@@ -167,7 +184,10 @@ def start() -> None:
     tc["provider"] = provider
     tc["model"] = provider.describe() if provider else {"provider": "offline", "model": None}
     tc["session"] = Session(
-        strategy=st.session_state.get("strategy_choice", "interview"), planning_mode="focused", context=context
+        strategy=st.session_state.get("strategy_choice", "interview"),
+        planning_mode="focused",
+        context=context,
+        budget_unit=budget_unit,
     )
     tc["report"] = None
 
@@ -220,12 +240,12 @@ def record_volunteered_danger(qid: str) -> None:
         )
 
 
-def collect_part(question: Question, part: Part) -> dict:
+def collect_part(question: Question, part: Part) -> list[str]:
     if part.age_field:
         age = st.session_state.get(f"age:{question.id}")
-        return {part.id: [age_band(int(age))] if age else ["unknown"]}
+        return [age_band(int(age))] if age else ["unknown"]
     value = st.session_state.get(_widget_key(question.id, part))
-    return {part.id: [value] if isinstance(value, str) else list(value or [])}
+    return [value] if isinstance(value, str) else list(value or [])
 
 
 def submit_answer(qid: str) -> None:
@@ -234,7 +254,6 @@ def submit_answer(qid: str) -> None:
     question = session.kb.question(qid)
     draft_key = f"draft:{qid}"
     draft = st.session_state.get(draft_key, {})
-    part = question.parts[len(draft)]
     raw = st.session_state.get(f"free:{qid}", "").strip() or None
     reading = st.session_state.get(f"reading:{qid}")
     if reading and raw != reading["input_text"]:
@@ -247,7 +266,11 @@ def submit_answer(qid: str) -> None:
             tc["error"] = "متن پاک شد. پاسخ ساختاریافته را دوباره انتخاب کنید."
         return
     try:
-        current = validate(question.model_copy(update={"parts": (part,)}), collect_part(question, part))
+        parts = question.parts if session.budget_unit == "card" else question.parts[len(draft) : len(draft) + 1]
+        current = validate(
+            question.model_copy(update={"parts": parts}),
+            {part.id: collect_part(question, part) for part in parts},
+        )
         answer = draft | current
         if len(answer) == len(question.parts):
             session.submit(qid, answer, raw_text=raw, interpretation=reading)
@@ -308,6 +331,7 @@ def interview_tab() -> None:
             st.markdown(refs_html(kb, ["DSM5TR-PANIC.s1", "DSM5TR-PANIC.s2", "NICE-CG109.s8"]), unsafe_allow_html=True)
             st.write(
                 "اگر اکنون کاملاً به حالت عادی برگشته‌اید، امروز برای هماهنگی ویزیت حضوری تماس بگیرید. این زمان‌بندی با توجه به سه بار تکرار احساس غش و گیجی انتخاب شده است."
+                " این توصیه بر پایهٔ شرح حال اولیه است و زمان‌بندی ممکن است پس از روشن‌شدن پاسخ‌های مصاحبه تغییر کند."
             )
             st.markdown(refs_html(kb, ["NICE-CG109.s1", "NICE-CG109.s8"]), unsafe_allow_html=True)
             st.button("شروع با تنظیمات انتخابی", icon=":material/arrow_back:", type="primary", on_click=start)
@@ -334,10 +358,11 @@ def interview_tab() -> None:
             event = next(ev for ev in reversed(session.trace) if ev["event"] == "question_selected")
             with st.container(border=True, key="question-card"):
                 offset = len(st.session_state.get(f"draft:{qid}", {}))
-                part = question.parts[offset]
+                parts = question.parts if session.budget_unit == "card" else question.parts[offset : offset + 1]
+                unit = "کارت" if session.budget_unit == "card" else "سؤال"
                 number = fa_digits(session.question_count + offset + 1)
                 st.markdown(
-                    f"<div class='tc-question-label'>سؤال {number} از {fa_digits(session.limit)}"
+                    f"<div class='tc-question-label'>{unit} {number} از {fa_digits(session.limit)}"
                     f" <span>{e(question.short_fa)}</span></div>",
                     unsafe_allow_html=True,
                 )
@@ -345,11 +370,15 @@ def interview_tab() -> None:
                     "onset": "در همان حملهٔ مشخصی که احساس غش داشتید، آیا موج ترس یا ناراحتی شدید ناگهانی آمد و ظرف چند دقیقه به اوج رسید؟",
                     "symptoms": "در همان حمله، کدام نشانه‌ها هم‌زمان با احساس غش وجود داشت؟",
                     "age": "سن بیمار چند سال است؟",
-                    "conditions": "کدام سابقه یا دارو دربارهٔ بیمار صدق می‌کند؟",
+                    "conditions": "کدام بیماری زمینه‌ای، مصرف مواد، یا شروع، تغییر یا قطع دارو دربارهٔ بیمار صدق می‌کند؟",
                     "prior_attacks": "پیش از این هفته چه سابقه‌ای از چنین حمله‌هایی داشتید؟",
                     "worry": "نگرانی مداوم یا تغییر رفتار به علت این حمله‌ها چه مدت ادامه داشته است؟",
                 }
-                prompt = prompts.get(part.id, question.text_fa) if len(question.parts) > 1 else question.text_fa
+                prompt = (
+                    prompts.get(parts[0].id, question.text_fa)
+                    if len(question.parts) > 1 and len(parts) == 1
+                    else question.text_fa
+                )
                 st.markdown(f"<div class='tc-q'>{e(prompt)}</div>", unsafe_allow_html=True)
                 st.text_area(
                     "پاسخ بیمار به زبان خودش (اختیاری)",
@@ -361,12 +390,13 @@ def interview_tab() -> None:
                     "تفسیر پاسخ و پر کردن گزینه‌ها", key=f"interp-btn:{qid}", on_click=interpret_free_text, args=(qid,)
                 )
                 if st.session_state.get(f"free:{qid}", "").strip():
-                    st.button(
-                        "ثبت خطر فوری خودآسیبی که بیمار گزارش کرده",
-                        key=f"urgent:{qid}",
-                        on_click=record_volunteered_danger,
-                        args=(qid,),
-                    )
+                    with st.expander("ثبت علامت خطر"):
+                        st.button(
+                            "ثبت خطر فوری خودآسیبی که بیمار گزارش کرده",
+                            key=f"urgent:{qid}",
+                            on_click=record_volunteered_danger,
+                            args=(qid,),
+                        )
                 reading = st.session_state.get(f"reading:{qid}")
                 if reading:
                     note = (
@@ -375,13 +405,18 @@ def interview_tab() -> None:
                         else "گزینه‌ها پر شد؛ بررسی و تأیید کنید."
                     )
                     st.caption(f"روش تفسیر: {reading['method']} — {note}")
-                    if part.age_field and reading["age"] is not None:
+                for part in parts:
+                    if len(parts) > 1:
+                        st.markdown(
+                            f"<div class='tc-q'>{e(prompts.get(part.id, part.id))}</div>", unsafe_allow_html=True
+                        )
+                    if reading and part.age_field and reading["age"] is not None:
                         st.session_state.setdefault(f"age:{qid}", reading["age"])
-                    elif values := reading["answer"].get(part.id):
+                    elif reading and (values := reading["answer"].get(part.id)):
                         st.session_state.setdefault(
                             _widget_key(qid, part), values[0] if part.kind == "single" else values
                         )
-                render_part(qid, part)
+                    render_part(qid, part)
                 st.button(
                     "ثبت پاسخ",
                     icon=":material/check:",
@@ -579,8 +614,9 @@ def report_tab() -> None:
     st.caption(
         f"اختلال پانیک · {CRITERIA_FA[clinical['disorder']]} | صلاحیت دارودرمانی · {CRITERIA_FA[clinical['pharmacotherapy_eligibility']]}"
     )
+    unit = "کارت" if report.get("question_budget_unit") == "card" else "سؤال"
     st.caption(
-        f"{fa_digits(report['question_count'])} سؤال از {fa_digits(report['question_limit'])} · {fa_digits(len(claims))} گزاره با ارجاع قابل پیگیری"
+        f"{fa_digits(report['question_count'])} {unit} از {fa_digits(report['question_limit'])} · {fa_digits(len(claims))} گزاره با ارجاع قابل پیگیری"
     )
     st.markdown("### قدم‌های بعدی")
     claim_card(kb, disp, "rec")
@@ -589,6 +625,8 @@ def report_tab() -> None:
         if not rows:
             continue
         st.markdown(f"#### {STEP_FA[step]}")
+        if step == 1 and (note := report.get("question_budget_note_fa")):
+            st.caption(note)
         for c in rows:
             if c["status"] in {"recommended", "completed"}:
                 claim_card(kb, c, "rec")

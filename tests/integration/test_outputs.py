@@ -29,6 +29,9 @@ def test_cli_demo_writes_three_files(tmp_path):
     main(["demo", "--answers", str(answers), "--out", str(out)])
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["question_count"] == 5
+    assert report["question_budget_unit"] == "part"
+    assert "گام ۱" in report["question_budget_note_fa"]
+    assert report["question_budget_note_fa"] in out.with_suffix(".md").read_text(encoding="utf-8")
     assert out.with_suffix(".md").exists() and out.with_suffix(".html").exists()
 
 
