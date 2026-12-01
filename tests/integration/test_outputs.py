@@ -83,6 +83,11 @@ def test_ui_free_text_interpretation():
     at.text_area(key="free:awareness").input("نه، از هوش نرفتم، فقط حس می‌کردم الان غش می‌کنم").run()
     next(b for b in at.button if b.key == "interp-btn:awareness").click().run()
     assert at.radio(key="w:awareness:state").value == "aware"
+    at.text_area(key="free:awareness").input("اطلاعات بیشتری ندارم").run()
+    next(b for b in at.button if b.key == "interp-btn:awareness").click().run()
+    assert at.radio(key="w:awareness:state").value is None
+    at.text_area(key="free:awareness").input("هوشیار بودم").run()
+    next(b for b in at.button if b.key == "interp-btn:awareness").click().run()
     next(b for b in at.button if b.key == "submit:awareness").click().run()
     record = at.session_state["tc"]["session"].records[0]
     assert record.source == "free_text" and record.raw_text

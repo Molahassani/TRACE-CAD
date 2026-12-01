@@ -364,8 +364,8 @@
       kind: single
       skip_update: [unknown]
       options:
-        - {id: month_plus, label_fa: بله، بیش از یک ماه است نگرانم/رفتارم عوض شده, keywords: [یک ماه, ماه‌هاست, چند ماه, مدت‌هاست, more than a month]}
-        - {id: recent, label_fa: بله، ولی فقط از همین هفته, keywords: [از همین هفته, این چند روز, اخیرا, این هفته]}
+        - {id: month_plus, label_fa: دست‌کم یک ماه است که نگران حملهٔ بعدی هستم یا به علت حمله‌ها رفتارم تغییر کرده است, keywords: [یک ماه, ماه‌هاست, چند ماه, مدت‌هاست, more than a month]}
+        - {id: recent, label_fa: نگرانی یا تغییر رفتار ناشی از حمله‌ها فقط از همین هفته شروع شده است, keywords: [از همین هفته, این چند روز, اخیرا, این هفته]}
         - {id: no_worry, label_fa: نه، نگرانی خاصی ندارم, keywords: [نگران نیستم, نگرانی ندارم, نه نگران, not worried]}
         - {id: unknown, label_fa: نامشخص, keywords: []}
       likelihood:

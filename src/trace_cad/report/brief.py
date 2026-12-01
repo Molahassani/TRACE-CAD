@@ -15,7 +15,8 @@ BRIEF = (
     (
         "What to do now",
         "If you are confused now, become suddenly confused again, have chest pain or severe difficulty breathing, "
-        "or have fainted and have not fully recovered, call your local emergency service. Do not drive yourself.",
+        "or have fainted and have not fully recovered, call your local emergency service. Also call if you faint "
+        "while lying down or exercising. Do not drive yourself.",
         ("NHS-CONFUSION.s1", "NHS-FAINT.s1", "NHS-PALPITATIONS.s1"),
     ),
     (

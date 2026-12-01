@@ -194,6 +194,18 @@ def test_interpreter_requires_quotes(kb):
     assert "model failed" in interpret_with_model(broken, q, "هوشیار بودم").method
 
 
+def test_interpreter_sends_real_unknown_option_for_every_card(kb):
+    class Capture(FakeProvider):
+        def structured(self, role, system, payload, cls):
+            self.options = [part["unknown_option"] for part in payload["parts"]]
+            return Reading(parts=[], age_years=None)
+
+    provider = Capture()
+    for question in kb.questions:
+        interpret_with_model(provider, question, "")
+        assert all(option in {"unknown", "unsure"} for option in provider.options)
+
+
 def test_interpreter_age_must_appear_in_text(kb):
     q = kb.question("background")
     fake = FakeProvider(

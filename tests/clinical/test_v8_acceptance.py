@@ -47,7 +47,7 @@ def test_t01_initial_dsm_baseline():
 
 
 @pytest.mark.parametrize(
-    ("finding", "urgency"), [("ongoing_confusion", "emergency_now"), ("tloc_supine", "emergency_same_day")]
+    ("finding", "urgency"), [("ongoing_confusion", "emergency_now"), ("tloc_supine", "emergency_now")]
 )
 def test_t02_t03_existing_safety_information_stops_before_a_question(finding, urgency):
     result = report(finding)
@@ -203,7 +203,7 @@ def test_t24_t25_critic_and_rank_cannot_remove_emergency_action():
         return {"status": "completed", "flags": []}
 
     result = build_report(session, critic=mutate)
-    assert result["urgency"] == "emergency_same_day"
+    assert result["urgency"] == "emergency_now"
     assert claim(result, "P2-CARDIO-URGENT")["deadline_hours"] == 24
     assert claim(result, "P1-ECG")["action_status"] == "required_now"
 

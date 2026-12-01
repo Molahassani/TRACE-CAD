@@ -13,6 +13,14 @@
 
 disposition:
   # All matching reasons are retained. Highest urgency and shortest deadline win.
+  - id: DISP-HIGH-RISK-FAINT
+    level: emergency
+    urgency: emergency_now
+    max_hours: 0
+    label_fa: برای غش در حالت درازکش یا حین فعالیت همین حالا با اورژانس محلی تماس بگیرید
+    when: {any: [safety.tloc_supine, safety.tloc_exertion]}
+    rationale_fa: قطع واقعی هوشیاری در یکی از این دو وضعیت در راهنمای تریاژ عمومی NHS از نشانه‌های تماس فوری است. بیدار شدن شبانه با احساس غش به‌تنهایی این شرط را برقرار نمی‌کند.
+    evidence: [NHS-FAINT.s1]
   - id: DISP-INCOMPLETE-RECOVERY
     level: emergency
     urgency: emergency_now
@@ -184,7 +192,7 @@ disposition:
     max_hours: 24
     local_policy: true
     label_fa: امروز برای بررسی حضوری تماس بگیرید
-    when: {all: [cardiac_risk.risk=unknown]}
+    when: {any: [cardiac_risk.risk=unknown, cardiac_risk.risk=conflicting]}
     rationale_fa: با وجود احساس غش تکرارشونده، وضعیت عوامل خطر قلبی نامعلوم مانده است. زمان‌بندی تصمیم احتیاطی برای همین شرح حال است.
     evidence: [NICE-CG109.s1, NICE-CG109.s2, ESC-2018-SYNCOPE.s1]
   - id: DISP-UNSCREENED

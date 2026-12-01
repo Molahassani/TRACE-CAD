@@ -580,6 +580,7 @@
   title: "Fainting"
   publisher: NHS (UK) health A-Z
   year: 2024
+  updated: 2026
   kind: patient_information
   url: https://www.nhs.uk/symptoms/fainting/
   statements:
@@ -593,7 +594,7 @@
         or fainted during exercise or while lying down.
     - id: s2
       locator: "How to stop fainting"
-      verification: secondary
+      verification: page
       text: >-
         When you feel faint, lie down (ideally with legs raised) or sit with
         the head lowered until the feeling passes.

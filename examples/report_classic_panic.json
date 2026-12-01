@@ -1,8 +1,8 @@
 {
   "protocol": "trace-cad-nocturnal-v8-focused",
-  "software_version": "8.0.1",
-  "knowledge_base": "kb-9b57b76341de",
-  "generated_at": "2026-11-30T00:00:00+00:00",
+  "software_version": "8.0.2",
+  "knowledge_base": "kb-3ba7c643db76",
+  "generated_at": "2026-12-01T10:24:58+00:00",
   "research_only": true,
   "clinical_state_version": 1,
   "clinical_assessment": {
@@ -339,7 +339,7 @@
         "model_flags": []
       },
       "patient_summary_fa": "علت حملات شبانه هنوز نامشخص است؛ پانیک، علت جسمانی یا علل هم‌زمان در افتراق باقی می‌مانند.",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "CRASKE-2005.s1",
@@ -724,7 +724,7 @@
       },
       "criteria_state": "MET",
       "episode_id": "index",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "DSM5TR-PANIC.s1",
@@ -793,7 +793,7 @@
         "C": "unknown",
         "D": "unknown"
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "DSM5TR-PANIC.s2",
@@ -863,7 +863,7 @@
         "A:panic_features",
         "A:cardiac_risk"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -909,7 +909,7 @@
         }
       ],
       "name_en": "Nocturnal panic attacks",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "CRASKE-2005.s1",
@@ -1180,7 +1180,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -1224,7 +1224,7 @@
         }
       ],
       "name_en": "Cardiac arrhythmia (incl. channelopathy, pre-excitation)",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "ESC-2018-SYNCOPE.s1",
@@ -1474,7 +1474,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -1513,7 +1513,7 @@
         }
       ],
       "name_en": "Sleep-related breathing disorder (OSA; less often reflux/laryngospasm)",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "CRASKE-2005.s2",
@@ -1733,7 +1733,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -1772,7 +1772,7 @@
         }
       ],
       "name_en": "Nocturnal epileptic seizure",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "TINUPER-2016-SHE.s1",
@@ -2020,7 +2020,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "listed",
       "review": {
         "clinician": "pending",
@@ -2054,7 +2054,7 @@
         }
       ],
       "name_en": "Substance or medication related",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2022-ANXIETY.s1",
@@ -2239,7 +2239,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -2278,7 +2278,7 @@
         }
       ],
       "name_en": "Hyperthyroidism",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2022-ANXIETY.s1",
@@ -2526,7 +2526,7 @@
         "A:awareness",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -2560,7 +2560,7 @@
         }
       ],
       "name_en": "Nocturnal hypoglycaemia (insulin / secretagogue)",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "ADA-2026-HYPO.s1",
@@ -2744,7 +2744,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -2783,7 +2783,7 @@
         }
       ],
       "name_en": "Nightmares / dream-related arousal (nightmare disorder, PTSD)",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "CRASKE-2005.s2",
@@ -3017,7 +3017,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -3056,7 +3056,7 @@
         }
       ],
       "name_en": "Reflex or orthostatic (pre)syncope",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s7",
@@ -3289,7 +3289,7 @@
         "A:awakening",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -3328,7 +3328,7 @@
         }
       ],
       "name_en": "Benign paroxysmal positional vertigo",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAO-2017-BPPV.s1",
@@ -3534,7 +3534,7 @@
         "H1.near_loc",
         "A:panic_features"
       ],
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "status": "considered_less_likely",
       "review": {
         "clinician": "pending",
@@ -3563,7 +3563,7 @@
         }
       ],
       "name_en": "Anaemia as a contributor",
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2023-SYNCOPE.s2",
@@ -3643,7 +3643,7 @@
       "max_hours": 168,
       "local_policy": true,
       "matched_reasons": [],
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2022-ANXIETY.s2",
@@ -3709,7 +3709,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s1",
@@ -3792,7 +3792,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s2",
@@ -3875,7 +3875,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "ADA-2026-HYPO.s1",
@@ -3974,7 +3974,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s3",
@@ -4059,7 +4059,7 @@
       ],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s4",
@@ -4125,7 +4125,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AASM-2017-OSA.s1",
@@ -4226,7 +4226,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s6",
@@ -4342,7 +4342,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2022-ANXIETY.s1",
@@ -4424,7 +4424,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2022-ANXIETY.s1",
@@ -4506,7 +4506,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s7",
@@ -4586,7 +4586,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAO-2017-BPPV.s1",
@@ -4639,7 +4639,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG113.s1",
@@ -4720,7 +4720,7 @@
       "prerequisites": [],
       "deadline_hours": null,
       "deferred_by": null,
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s1",
@@ -4778,7 +4778,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NHS-CONFUSION.s1",
@@ -4802,7 +4802,7 @@
           "source_type": "patient_information",
           "source_url": "https://www.nhs.uk/symptoms/fainting/",
           "source_locator": "Immediate action required",
-          "source_version_year": 2024,
+          "source_version_year": 2026,
           "original_excerpt": null,
           "original_url": null,
           "target_population": null,
@@ -4852,14 +4852,14 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NHS-FAINT.s2",
           "source_type": "patient_information",
           "source_url": "https://www.nhs.uk/symptoms/fainting/",
           "source_locator": "How to stop fainting",
-          "source_version_year": 2024,
+          "source_version_year": 2026,
           "original_excerpt": null,
           "original_url": null,
           "target_population": null,
@@ -4908,7 +4908,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NHS-PALPITATIONS.s2",
@@ -4947,7 +4947,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NHS-PALPITATIONS.s2",
@@ -4987,7 +4987,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG113.s5",
@@ -5045,7 +5045,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2023-SYNCOPE.s2",
@@ -5119,7 +5119,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2017-SYNCOPE.s1",
@@ -5160,7 +5160,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s5",
@@ -5217,7 +5217,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG109.s5",
@@ -5257,7 +5257,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2023-SYNCOPE.s3",
@@ -5297,7 +5297,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AAFP-2023-SYNCOPE.s4",
@@ -5337,7 +5337,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "AASM-2017-OSA.s1",
@@ -5378,7 +5378,7 @@
         "clinician": "pending",
         "model_flags": []
       },
-      "rule_version": "kb-9b57b76341de",
+      "rule_version": "kb-3ba7c643db76",
       "evidence_cards": [
         {
           "ref": "NICE-CG113.s5",
@@ -5911,7 +5911,7 @@
     },
     {
       "claim_id": "DX-npa",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "CRASKE-2005.s1",
         "CRASKE-2005.s2",
@@ -5933,7 +5933,7 @@
     },
     {
       "claim_id": "DX-arrhythmia",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "ESC-2018-SYNCOPE.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -5954,7 +5954,7 @@
     },
     {
       "claim_id": "DX-sleep_breathing",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "CRASKE-2005.s2",
         "AASM-2017-OSA.s1",
@@ -5973,7 +5973,7 @@
     },
     {
       "claim_id": "DX-seizure",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "TINUPER-2016-SHE.s1",
         "NICE-CG109.s6",
@@ -5994,7 +5994,7 @@
     },
     {
       "claim_id": "DX-substance",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "NICE-CG113.s2",
@@ -6011,7 +6011,7 @@
     },
     {
       "claim_id": "DX-thyrotoxicosis",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "AAFP-2022-ANXIETY.s1",
         "AAFP-2022-ANXIETY.s3",
@@ -6032,7 +6032,7 @@
     },
     {
       "claim_id": "DX-hypoglycemia",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "ADA-2026-HYPO.s1",
         "ADA-2026-HYPO.s2",
@@ -6049,7 +6049,7 @@
     },
     {
       "claim_id": "DX-nightmare_ptsd",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "CRASKE-2005.s2",
         "AASM-2018-NIGHTMARE.s1",
@@ -6069,7 +6069,7 @@
     },
     {
       "claim_id": "DX-reflex_orthostatic",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "NICE-CG109.s7",
         "ESC-2018-SYNCOPE.s2",
@@ -6089,7 +6089,7 @@
     },
     {
       "claim_id": "DX-vestibular",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "AAO-2017-BPPV.s1",
         "NICE-CG109.s1",
@@ -6108,7 +6108,7 @@
     },
     {
       "claim_id": "DX-anemia",
-      "rule_id": "bayes-rank:kb-9b57b76341de",
+      "rule_id": "bayes-rank:kb-3ba7c643db76",
       "evidence": [
         "AAFP-2023-SYNCOPE.s2",
         "DSM5TR-PANIC.s1",
@@ -6791,7 +6791,7 @@
       "title": "Fainting",
       "publisher": "NHS (UK) health A-Z",
       "year": 2024,
-      "version_year": 2024,
+      "version_year": 2026,
       "kind": "patient_information",
       "url": "https://www.nhs.uk/symptoms/fainting/",
       "pmid": null,
@@ -6810,7 +6810,7 @@
           "ref": "NHS-FAINT.s2",
           "locator": "How to stop fainting",
           "text": "When you feel faint, lie down (ideally with legs raised) or sit with the head lowered until the feeling passes.",
-          "verification": "secondary",
+          "verification": "page",
           "original_excerpt": null,
           "original_url": null,
           "target_population": null
@@ -7256,9 +7256,9 @@
     "status": "pending_independent_review",
     "approved": false
   },
-  "clinical_fingerprint": "4ae28d8503d03fb47b9b251d4f1db9d09077d5b4c0130e23687654f4839b6024",
+  "clinical_fingerprint": "37c4cfc28f733bba476051d891148a5eda123e51a216fd67bd2a8db858ee9afc",
   "integrity": {
-    "sha256": "7d02e3e93eca91bb01dd0b541edfa36f2053f7e70abebeb6293cd5e949e50207",
+    "sha256": "55e0a5552f3ca7379927377a7781c3ac640082cb039d520705ea94ccb6d107ec",
     "references_verified": true,
     "semantic_support_verified": false,
     "clinical_validation": false

@@ -50,6 +50,15 @@ def _context(path: str | None) -> ClinicalContext:
     return ClinicalContext.model_validate_json(Path(path).read_bytes()) if path else ClinicalContext()
 
 
+def _finish_run(session, provider, critic, model, out) -> None:
+    report = build_report(session, model=model, critic=critic, provider=provider)
+    _write(report, out)
+    if provider and report["model_execution"]["status"] != "validated_reply_received":
+        raise SystemExit(
+            "The selected model returned no schema-enforced validated reply. See the saved model_execution status."
+        )
+
+
 def interview(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
     session = Session(planning_mode="focused", context=_context(args.context))
@@ -85,13 +94,11 @@ def interview(args) -> None:
                 break
             except AnswerError as exc:
                 print("پاسخ نامعتبر:", exc)
-    if any(event.get("level") == "emergency" for event in session.trace):
-        print(
-            "ارزیابی فوری پزشکی لازم است. اگر هنوز گیج هستید یا علامت خطر فعلی دارید، اکنون با اورژانس محلی تماس بگیرید.",
-            flush=True,
-        )
+    disposition = session.evaluate().disposition
+    if disposition.level == "emergency":
+        print(disposition.label_fa, flush=True)
         critic = None
-    _write(build_report(session, model=model, critic=critic, provider=provider), args.out)
+    _finish_run(session, provider, critic, model, args.out)
 
 
 def demo(args) -> None:
@@ -108,10 +115,7 @@ def demo(args) -> None:
         session.submit_labs(LabResults(**scripted.get("labs", {})))
     if session.evaluate().disposition.level == "emergency":
         critic = None
-    report = build_report(session, model=model, critic=critic, provider=provider)
-    _write(report, args.out)
-    if provider and report["model_execution"]["status"] != "validated_reply_received":
-        raise SystemExit("The selected model returned no validated reply. The report contains the rules-based result.")
+    _finish_run(session, provider, critic, model, args.out)
 
 
 def crawl(args) -> None:

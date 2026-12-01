@@ -23,7 +23,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ..engine.answers import Interpretation, age_band, interpret, validate
+from ..engine.answers import Interpretation, age_band, interpret, unknown_answer, validate
 from ..engine.case import VIGNETTE
 from ..engine.kb import Question
 from ..llm.base import Provider
@@ -128,6 +128,7 @@ def interpret_with_model(provider: Provider | None, question: Question, raw_text
     offline = interpret(question, raw_text)
     if provider is None:
         return offline
+    unknown = unknown_answer(question)
     payload = {
         "question_fa": question.text_fa,
         "parts": [
@@ -135,7 +136,7 @@ def interpret_with_model(provider: Provider | None, question: Question, raw_text
                 "part_id": p.id,
                 "kind": p.kind,
                 "options": {o.id: o.label_fa for o in p.options},
-                "unknown_option": p.unknown_option or (p.skip_update[0] if p.skip_update else None),
+                "unknown_option": unknown[p.id][0],
                 "none_option": p.none_option,
             }
             for p in question.parts
@@ -267,7 +268,7 @@ class Critic:
         for source in report.get("evidence", {}).values():
             for st in source["statements"].values():
                 evidence[st["ref"]] = st["text"]
-        statements = {}
+        statements: dict[str, str | None] = {}
         for claim in report["claims"]:
             for ref in claim["evidence"]:
                 statements.setdefault(ref, evidence.get(ref))

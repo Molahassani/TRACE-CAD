@@ -158,7 +158,12 @@ class ClinicalContext(ClinicalInput):
         values = [o.assertion for o in self.observations if o.finding == finding]
         # Diagnostic exclusions and medication clearance require clinician assessment.
         if finding in CLINICIAN_ASSESSMENTS:
-            values = [o.assertion for o in self.observations if o.finding == finding and o.source == "clinician"]
+            clinician_values = [
+                o.assertion for o in self.observations if o.finding == finding and o.source == "clinician"
+            ]
+            if finding == "ssri_contraindicated" and "absent" in clinician_values and "present" in values:
+                return FindingState.CONFLICTING
+            values = clinician_values
         return merge_findings(*values)
 
 
@@ -254,7 +259,9 @@ def panic_assessment(answers: Mapping[str, Mapping[str, tuple]], context: Clinic
     # A previous event alone cannot establish recurrence of full, unexpected panic attacks.
     if a == FindingState.PRESENT and not any(episode.criteria == CriteriaState.MET for episode in episodes):
         a = FindingState.UNKNOWN
-    b = merge_findings(context.state("worry_or_behavior_month"), "present" if "month_plus" in worry else "unknown")
+    # Denying worry alone leaves the behavioural-change alternative open.
+    worry_states = {"month_plus": "present", "recent": "absent", "conflicting": "conflicting"}
+    b = merge_findings(context.state("worry_or_behavior_month"), *(worry_states.get(w, "unknown") for w in worry))
     criteria = {
         "A": a,
         "B": b,

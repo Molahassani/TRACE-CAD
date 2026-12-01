@@ -116,6 +116,8 @@ def _actions(
             status, support = "deferred_for_safety", (*met, *F.supporting(disposition.when, facts))
         elif active:
             status, support = "required_now", met
+        elif medication and "safety.ssri_contraindicated" in facts:
+            status, support = "pending_assessment", ("safety.ssri_contraindicated",)
         elif medication or clues:
             status, support = "pending_assessment", clues or ("panic_disorder_established",)
         else:

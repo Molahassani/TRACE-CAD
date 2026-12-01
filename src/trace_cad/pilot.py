@@ -99,7 +99,7 @@ CARDIAC_CASES = (
         "supine_tloc",
         "tloc_supine",
         level="emergency",
-        urgency="emergency_same_day",
+        urgency="emergency_now",
         required=("P2-INPATIENT-ECG",),
         forbidden=MAIN_FORBIDDEN,
     ),

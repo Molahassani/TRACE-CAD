@@ -7,13 +7,46 @@ import pytest
 from trace_cad import __version__
 from trace_cad.cli import main
 from trace_cad.engine.answers import AnswerError, interpret, unknown_answer
-from trace_cad.engine.clinical import MEDICATION_CHECKS, ClinicalContext, ClinicalObservation
+from trace_cad.engine.clinical import MEDICATION_CHECKS, ClinicalContext, ClinicalObservation, panic_assessment
 from trace_cad.engine.labs import LabResults
 from trace_cad.engine.rules_eval import evaluate
 from trace_cad.engine.session import Session
 from trace_cad.pilot import context, run_anchoring_benchmark
 from trace_cad.report.builder import build_report, replay_report, technical_audit
 from trace_cad.report.verification import validate_assessments, validate_source_review
+
+
+@pytest.mark.parametrize(
+    ("worry", "existing", "state"),
+    [
+        ("recent", (), "absent"),
+        ("recent", ("worry_or_behavior_month",), "conflicting"),
+        ("conflicting", (), "conflicting"),
+        ("no_worry", (), "unknown"),
+        ("month_plus", (), "present"),
+    ],
+)
+def test_reported_duration_of_worry(worry, existing, state):
+    result = panic_assessment({"pattern_history": {"worry": (worry,)}}, context(*existing))
+    assert result["disorder_criteria"]["B"] == state
+
+
+def test_conflicting_cardiac_screen_keeps_same_day_contact():
+    session = Session()
+    session.submit(session.next_question(), {"state": "aware"})
+    session.submit(session.next_question(), {"risk": "conflicting"})
+    assert session.evaluate().disposition.id == "DISP-CARDIAC-UNKNOWN"
+
+
+def test_integrity_block_cannot_grant_clinical_validation():
+    from trace_cad.report.builder import ReportError
+
+    session = Session(context=context("ongoing_confusion"))
+    assert session.next_question() is None
+    result = build_report(session)
+    result["integrity"]["clinical_validation"] = True
+    with pytest.raises(ReportError, match="integrity assertion"):
+        technical_audit(result, session.kb)
 
 
 def _lab_report(data: dict, *existing: str) -> dict:
@@ -176,6 +209,11 @@ def test_medication_clearance_is_clinician_only_and_safety_deferment_is_shared()
     assert "P2-PANIC-MEDICATION" not in session.evaluate().active_plan
     session.record_existing_observation(patient_denial.model_copy(update={"source": "clinician"}))
     assert "P2-PANIC-MEDICATION" in session.evaluate().active_plan
+    disputed = Session(context=session.context)
+    disputed.record_existing_observation(patient_denial.model_copy(update={"assertion": "present"}))
+    decision = next(a for a in disputed.evaluate().actions if a.rule.id == "P2-PANIC-MEDICATION")
+    assert decision.status == "pending_assessment"
+    assert decision.support == ("safety.ssri_contraindicated",)
     emergency = context("ongoing_confusion").observations[0]
     session.record_existing_observation(emergency)
     outcome = session.evaluate()

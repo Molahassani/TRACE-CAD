@@ -15,7 +15,7 @@ from ..engine.answers import AnswerError, age_band, validate
 from ..engine.case import FINDINGS, HISTORY_FA, VIGNETTE
 from ..engine.clinical import ClinicalContext, ClinicalObservation
 from ..engine.kb import Part, Question, default_kb
-from ..engine.labs import LabResults
+from ..engine.labs import UNITS, LabResults
 from ..engine.session import Session
 from ..llm import providers
 from ..llm.base import LLMError
@@ -184,12 +184,11 @@ def interpret_free_text(qid: str) -> None:
         return
     reading = interpret_with_model(tc["provider"], question, text)
     for part in question.parts:
-        values = reading.answer.get(part.id)
-        if not values and st.session_state.get(_widget_key(qid, part)):
+        if part.id in st.session_state.get(f"draft:{qid}", {}):
             continue
+        values = reading.answer.get(part.id)
         if part.age_field:
-            if reading.age is not None:
-                st.session_state[f"age:{qid}"] = reading.age
+            st.session_state[f"age:{qid}"] = reading.age
             continue
         if part.kind == "single":
             st.session_state[_widget_key(qid, part)] = values[0] if values else None
@@ -407,11 +406,11 @@ def interview_tab() -> None:
         elif session.awaiting_labs:
             lab_form()
         else:
-            safety: dict = next((ev for ev in reversed(session.trace) if ev["event"] == "safety_check"), {})
-            if safety.get("level") == "emergency":
-                st.error(
-                    "مصاحبه به دلیل یافته پرخطر متوقف شد؛ ارزیابی فوری پزشکی لازم است. در علائم خطر فعلی با اورژانس محلی تماس بگیرید."
-                )
+            disposition = session.evaluate().disposition
+            if disposition.level == "emergency":
+                st.error(disposition.label_fa)
+                st.caption(disposition.rationale_fa)
+                st.markdown(refs_html(session.kb, disposition.evidence), unsafe_allow_html=True)
             else:
                 st.success("مرحله‌ی پرسش‌گری کامل شد. گزارش در زبانه‌ی «گزارش» آماده است.")
         if session.records:
@@ -435,31 +434,22 @@ def interview_tab() -> None:
 def lab_form() -> None:
     st.markdown("#### نتایج پنل آزمایش (CBC-diff، آهن، کبد، کلیه)")
     st.caption("آستانه‌ها عمومی بزرگسالان‌اند؛ خالی گذاشتن یعنی انجام نشده.")
-    fields = [
-        ("hb", "Hb (g/dL)"),
-        ("mcv", "MCV (fL)"),
-        ("wbc", "WBC (10⁹/L)"),
-        ("platelets", "PLT (10⁹/L)"),
-        ("neutrophils", "Neutrophils (10⁹/L)"),
-        ("lymphocytes", "Lymphocytes (10⁹/L)"),
-        ("monocytes", "Monocytes (10⁹/L)"),
-        ("eosinophils", "Eosinophils (10⁹/L)"),
-        ("basophils", "Basophils (10⁹/L)"),
-        ("serum_iron", "Iron (µg/dL)"),
-        ("tibc", "TIBC (µg/dL)"),
-        ("alp", "ALP (U/L)"),
-        ("albumin", "Albumin (g/dL)"),
-        ("urea", "Urea (mg/dL)"),
-        ("ferritin", "Ferritin (ng/mL)"),
-        ("tsat", "TSAT (%)"),
-        ("alt", "ALT (U/L)"),
-        ("ast", "AST (U/L)"),
-        ("bilirubin", "Bilirubin (mg/dL)"),
-        ("creatinine", "Creatinine (mg/dL)"),
-        ("egfr", "eGFR"),
-        ("sodium", "Na (mmol/L)"),
-        ("potassium", "K (mmol/L)"),
-    ]
+    panels = {
+        "شمارش سلول‌های خون و افتراق": (
+            "hb",
+            "mcv",
+            "wbc",
+            "platelets",
+            "neutrophils",
+            "lymphocytes",
+            "monocytes",
+            "eosinophils",
+            "basophils",
+        ),
+        "وضعیت آهن": ("ferritin", "serum_iron", "tibc", "tsat"),
+        "عملکرد کبد": ("alt", "ast", "alp", "albumin", "bilirubin"),
+        "عملکرد کلیه و الکترولیت‌ها": ("creatinine", "egfr", "urea", "sodium", "potassium"),
+    }
     with st.form("labs"):
         uploaded = st.file_uploader("نتایج ساختاریافتهٔ یک نمونه (JSON)", type=["json"], key="lab:structured")
         sex = st.radio(
@@ -468,13 +458,20 @@ def lab_form() -> None:
             horizontal=True,
             format_func={"unknown": "نامشخص", "female": "زن", "male": "مرد"}.get,
         )
-        cols = st.columns(4)
+        st.caption("نتایج یک نمونه را از فایل یا با ورود دستی ثبت کنید.")
         values: dict[str, Any] = {}
-        for i, (name, label) in enumerate(fields):
-            values[name] = cols[i % 4].number_input(label, value=None, key=f"lab:{name}", format="%.2f")
+        for title, analytes in panels.items():
+            with st.expander(title):
+                cols = st.columns(3)
+                for i, name in enumerate(analytes):
+                    label = f"{name.replace('_', ' ').upper()} ({UNITS[name]})"
+                    values[name] = cols[i % 3].number_input(label, value=None, key=f"lab:{name}", format="%.2f")
         if st.form_submit_button("ثبت آزمایش و ساخت گزارش", type="primary"):
             try:
                 if uploaded:
+                    if any(value is not None for value in values.values()) or sex != "unknown":
+                        st.error("هم فایل و هم اطلاعات دستی وارد شده است. برای ثبت، یکی از این دو را پاک کنید.")
+                        return
                     loaded = json.loads(uploaded.getvalue())
                     if not isinstance(loaded, dict):
                         raise ValueError("Expected a structured lab object")
@@ -552,6 +549,11 @@ def report_tab() -> None:
         for claim in claims:
             if claim["kind"] == "patient_advice":
                 st.write(claim["text"])
+        with st.expander("این توصیه‌ها بر چه اساسی داده شده‌اند؟"):
+            for claim in [disp, impression, *(c for c in claims if c["kind"] == "patient_advice")]:
+                st.write(claim.get("title") or claim["text"])
+                st.caption("یافته‌های پرونده · " + "، ".join(claim["observations"]))
+                st.markdown(refs_html(kb, claim["evidence"]), unsafe_allow_html=True)
         return
     claim_card(kb, impression, "rec")
     clinical = report["clinical_assessment"]
@@ -901,9 +903,10 @@ def main() -> None:
     with st.expander("روایت اصلی بیمار و منشأ شرح حال"):
         st.markdown(vignette_html(), unsafe_allow_html=True)
     st.markdown(
-        "<div class='tc-safety' role='note'><strong>در صورت علائم خطر فعلی</strong> "
-        "اگر گیجی ادامه دارد یا درد قفسهٔ سینه، تنگی نفس شدید یا تپش همراه با غش دارید، با اورژانس محلی تماس بگیرید."
-        + refs_html(default_kb(), ["NHS-CONFUSION.s1", "NHS-PALPITATIONS.s1"])
+        "<div class='tc-safety' role='note'><strong>چه زمانی همین حالا با اورژانس تماس بگیرید؟</strong> "
+        "اگر هنوز گیج هستید، درد قفسهٔ سینه، تنگی نفس شدید یا تپش همراه با غش دارید، یا در حالت درازکش یا حین فعالیت واقعاً بیهوش شدید، "
+        "با اورژانس محلی تماس بگیرید. خودتان رانندگی نکنید."
+        + refs_html(default_kb(), ["NHS-CONFUSION.s1", "NHS-FAINT.s1", "NHS-PALPITATIONS.s1"])
         + "</div>",
         unsafe_allow_html=True,
     )

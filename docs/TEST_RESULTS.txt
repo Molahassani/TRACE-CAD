@@ -1,3 +1,17 @@
+TRACE-CAD 8.0.2 | 2026-12-01 | Windows, Python 3.12.10
+
+194 tests passed, including clinical, provider-contract and Streamlit AppTest coverage.
+Ruff lint and format passed. Mypy passed on six changed application modules (silent imports).
+Live Streamlit 1.67.0: the one-question lab route accepted potassium 2.0 mmol/L and displayed the urgent electrolyte action.
+Knowledge base kb-3ba7c643db76: 33 sources, 70 statements, 11 hypotheses, 10 question cards, 22 plan rules.
+Clinical logic export matches the KB. All three example JSON reports passed technical audit and clinical replay.
+The wheel built successfully. The unpacked wheel reported version 8.0.2 and passed kb-check.
+Synthetic pilot, same 60 development fixtures for each policy: focused 0 undertriage, fixed 1 undertriage.
+Required-action recall: focused 100%, fixed 87.5%. No budget violations for either policy.
+The standalone Persian project report was opened in Edge. Its internal anchors and relative file links resolved.
+Live Haiku: missing ANTHROPIC_API_KEY. Live Gemma: default endpoint unavailable. No validated live model response.
+No independent clinical accuracy estimate or clinician-adjudicated score.
+
 TRACE-CAD 8.0.1 research release
 
 186 tests passed on Windows with Python 3.12, including Streamlit AppTest and four published-history replays.

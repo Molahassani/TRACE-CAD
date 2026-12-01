@@ -122,7 +122,7 @@
 **منابع:** `DSM5TR-PANIC.s2`, `CRASKE-2005.s1`
 
 - بخش `prior_attacks` (single): `daytime_too` بله، در طول روز هم حمله داشته‌ام · `night_before` قبلاً هم فقط شب‌ها داشته‌ام · `first_time` نه، فقط همین هفته · `unknown` نامشخص
-- بخش `worry` (single): `month_plus` بله، بیش از یک ماه است نگرانم/رفتارم عوض شده · `recent` بله، ولی فقط از همین هفته · `no_worry` نه، نگرانی خاصی ندارم · `unknown` نامشخص
+- بخش `worry` (single): `month_plus` دست‌کم یک ماه است که نگران حملهٔ بعدی هستم یا به علت حمله‌ها رفتارم تغییر کرده است · `recent` نگرانی یا تغییر رفتار ناشی از حمله‌ها فقط از همین هفته شروع شده است · `no_worry` نه، نگرانی خاصی ندارم · `unknown` نامشخص
 
 ### `dizziness_quality` — نوع سرگیجه
 
@@ -150,6 +150,7 @@
 
 | قاعده | سطح | مهلت به ساعت | مبنا | شرط | منابع |
 |---|---|---|---|---|---|
+| `DISP-HIGH-RISK-FAINT` | `emergency_now` · برای غش در حالت درازکش یا حین فعالیت همین حالا با اورژانس محلی تماس بگیرید | 0 | راهنما | هرکدام: `safety.tloc_supine`, `safety.tloc_exertion` | `NHS-FAINT.s1` |
 | `DISP-INCOMPLETE-RECOVERY` | `emergency_now` · همین حالا با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | هرکدام: `awareness.state=ongoing_confusion`, `cardiac_risk.risk=current_danger`, `safety.ongoing_confusion`, `safety.current_danger` | `NHS-CONFUSION.s1`, `NICE-CG109.s8`, `NHS-FAINT.s1`, `NHS-PALPITATIONS.s1` |
 | `DISP-ONGOING-SEIZURE` | `emergency_now` · همین حالا برای تشنج در جریان با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | همه: `safety.ongoing_seizure` | `NICE-NG217-EMERGENCY.s1`, `NHS-FAINT.s1` |
 | `DISP-SEVERE-HYPOGLYCEMIA` | `emergency_now` · همین حالا برای افت قند شدید گزارش‌شده کمک فوری پزشکی بگیرید | 0 | سیاست پرونده | همه: `safety.hypoglycemia_critical` | `ADA-2026-HYPO.s2`, `ENDO-2009-HYPO.s1` |
@@ -166,7 +167,7 @@
 | `DISP-RECOVERY-UNCERTAIN` | `prompt_in_person` · امروز برای ارزیابی حضوری اقدام کنید | 24 | سیاست پرونده | هرکدام: `awareness.state=unsure`, `awareness.state=conflicting`, `awareness.state=delayed_recovery`, `safety.delayed_recovery` | `NICE-CG109.s8`, `NICE-CG109.s6` |
 | `DISP-PROMPT` | `prompt_in_person` · ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | 48 | سیاست پرونده | هرکدام: `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `cardiac_risk.risk=structural`, `safety.ecg_abnormal`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su`, `safety.uses_insulin_or_sulfonylurea`, `safety.hypoglycemia_suspected`, `safety.acute_alcohol_withdrawal` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
 | `DISP-LAB-UNSCREENED` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `lab_route_selected` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
-| `DISP-CARDIAC-UNKNOWN` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `cardiac_risk.risk=unknown` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
+| `DISP-CARDIAC-UNKNOWN` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | هرکدام: `cardiac_risk.risk=unknown`, `cardiac_risk.risk=conflicting` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
 | `DISP-UNSCREENED` | `prompt_in_person` · امروز برای ارزیابی حضوری تماس بگیرید | 24 | سیاست پرونده | هیچ‌کدام: `asked:awareness` | `NICE-CG109.s1`, `NICE-CG109.s8` |
 | `DISP-SOON` | `routine_followup` · ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته) | 168 | سیاست پرونده | همیشه | `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
 
@@ -361,7 +362,7 @@ Bhattacharyya N et al. Otolaryngol Head Neck Surg 2017;156(3 Suppl):S1-S47, 2017
 NHS (UK) health A-Z, 2024
 
 - `NHS-FAINT.s1` (page) **Immediate action required** — Seek emergency help if someone who has fainted cannot be woken within one minute, has not recovered fully, has difficulty speaking or moving, has chest pain or palpitations, is not breathing, is seriously injured, has seizure-like jerking, or fainted during exercise or while lying down.
-- `NHS-FAINT.s2` (secondary) **How to stop fainting** — When you feel faint, lie down (ideally with legs raised) or sit with the head lowered until the feeling passes.
+- `NHS-FAINT.s2` (page) **How to stop fainting** — When you feel faint, lie down (ideally with legs raised) or sit with the head lowered until the feeling passes.
 
 ### `NHS-PALPITATIONS` — [Heart palpitations](https://www.nhs.uk/symptoms/heart-palpitations/)
 NHS (UK) health A-Z, 2024

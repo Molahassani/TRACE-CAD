@@ -647,6 +647,7 @@ def _verify(report: dict, kb: KnowledgeBase) -> None:
                     or item.get("ref") != ref
                     or item.get("locator") != statement.locator
                     or item.get("text") != statement.text
+                    or item.get("verification") != statement.verification
                     or item.get("original_excerpt") != statement.original_excerpt
                     or item.get("original_url") != statement.original_url
                     or item.get("target_population") != statement.target_population
@@ -660,6 +661,16 @@ def technical_audit(report: dict, kb: KnowledgeBase) -> None:
         raise ReportError("Knowledge-base version differs from the report")
     if checksum(report) != report.get("integrity", {}).get("sha256"):
         raise ReportError("Report checksum does not match")
+    # These attestations sit outside the checksummed body. Check their values explicitly.
+    if any(
+        report["integrity"].get(key) is not expected
+        for key, expected in {
+            "references_verified": True,
+            "semantic_support_verified": False,
+            "clinical_validation": False,
+        }.items()
+    ):
+        raise ReportError("Invalid technical or clinical integrity assertion")
     _verify(report, kb)
     claims = {claim["id"] for claim in report["claims"]}
     if len(claims) != len(report["claims"]):

@@ -1,4 +1,8 @@
-# TRACE-CAD 8.0.1 — Case-specific traceable clinical decision support
+# TRACE-CAD 8.0.2 — Case-specific traceable clinical decision support
+
+[گزارش جامع فارسی برای ارائه و داوری](docs/project-report.fa.html) شامل شرح حال، مسیر شرطی بیمار، نقشهٔ کد، شواهد و نتایج ممیزی است.
+
+برای بازسازی گزارش در محیط نصب‌شده، از ریشهٔ مخزن `python scripts/build_project_report.py` را اجرا کنید. سازنده سه نمونه را با پایگاه دانش جاری بازپخش می‌کند و دو راهبرد را روی مجموعهٔ مصنوعی اجرا می‌کند. [نتایج آزمون نسخه](docs/TEST_RESULTS.txt)
 
 > **Research / competition prototype; not a validated medical device.** This system cannot diagnose a patient or replace examination, ECG or professional judgement. In a real emergency, seek local emergency care without waiting for the software.
 
