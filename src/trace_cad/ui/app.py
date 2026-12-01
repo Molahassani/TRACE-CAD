@@ -174,7 +174,7 @@ def start() -> None:
     try:
         provider = providers.build(choice)
         uploaded = st.session_state.get("clinical_context")
-        context = ClinicalContext.model_validate_json(uploaded.getvalue()) if uploaded else ClinicalContext()
+        context = ClinicalContext.model_validate_json(uploaded.getvalue().decode("utf-8-sig")) if uploaded else ClinicalContext()
     except LLMError as exc:
         tc["error"] = f"مدل قابل استفاده نیست: {exc}"
         return

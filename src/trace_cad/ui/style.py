@@ -2,6 +2,8 @@
 
 CSS = """
 <style>
+@font-face { font-family: Vazirmatn; src: url("app/static/Vazirmatn[wght].woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+[data-testid="stMain"], [data-testid="stSidebar"], .tc-card, .tc-q, .tc-hero { font-family: Vazirmatn, Tahoma, sans-serif; }
 :root {
   --tc-ink: #14273c;
   --tc-muted: #4c6076;

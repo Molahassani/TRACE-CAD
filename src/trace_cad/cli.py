@@ -48,7 +48,7 @@ def _write(report: dict, out: str | None) -> None:
 
 
 def _context(path: str | None) -> ClinicalContext:
-    return ClinicalContext.model_validate_json(Path(path).read_bytes()) if path else ClinicalContext()
+    return ClinicalContext.model_validate_json(Path(path).read_text(encoding="utf-8-sig")) if path else ClinicalContext()
 
 
 def _finish_run(session, provider, critic, model, out) -> None:
@@ -108,7 +108,7 @@ def interview(args) -> None:
 
 def demo(args) -> None:
     provider, planner, critic, model = _agents(args.provider)
-    scripted = json.loads(Path(args.answers).read_text(encoding="utf-8")) if args.answers else {}
+    scripted = json.loads(Path(args.answers).read_text(encoding="utf-8-sig")) if args.answers else {}
     if not isinstance(scripted, dict):
         raise ValueError("Scripted answers must be a JSON object")
     context = _context(args.context) if args.context else ClinicalContext.model_validate(scripted.get("context", {}))
