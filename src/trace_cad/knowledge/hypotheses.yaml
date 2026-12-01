@@ -3,9 +3,9 @@
 # The engine treats these as competing "leading explanations" (they can
 # coexist in reality, e.g. panic with sleep apnoea; the report says so).
 #
-# prior    - heuristic starting weight for an adult presenting with THIS
-#            vignette (topic: approach to panic attack). Not derived from data.
-#            Shown to users only as qualitative tiers, never as a probability.
+# prior    - historical vignette comparator; not derived from patient data.
+#            Default runtime starts with neutral equal planning weights.
+#            Neither profile is a clinical probability.
 # severity - harm weight of missing it (0-1); drives weighted information gain
 #            so that dangerous causes are resolved first.
 # evidence - statement IDs that justify keeping it in the differential.

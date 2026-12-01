@@ -465,7 +465,7 @@ def run_anchoring_benchmark() -> dict:
         (SCENARIOS[9], "nightmare_ptsd"),
     )
     results, summary = [], {}
-    for prior in ("vignette", "uniform_comparator"):
+    for prior in ("vignette", "neutral"):
         for mode in ("focused", "fixed"):
             rows = []
             for scenario, alternative in contrast:
@@ -482,6 +482,7 @@ def run_anchoring_benchmark() -> dict:
                         "question_count": report["question_count"],
                         "display_first": diff[0]["hypothesis"],
                         "score_first": score_top,
+                        "evidence_supported_candidates": report["inference_assessment"]["supported_candidates"],
                         "display_top_three": [c["hypothesis"] for c in diff[:3]],
                         "alternative_action_found": set(scenario.required_actions) <= actions
                         if scenario.required_actions
@@ -498,6 +499,11 @@ def run_anchoring_benchmark() -> dict:
                 "non_panic_scenarios": len(other),
                 "panic_first_by_heuristic_score": sum(row["score_first"] == "npa" for row in other),
                 "panic_first_in_display": sum(row["display_first"] == "npa" for row in other),
+                "panic_only_evidence_supported": sum(row["evidence_supported_candidates"] == ["npa"] for row in other),
+                "alternative_evidence_supported": sum(
+                    row["expected_alternative"] in row["evidence_supported_candidates"] for row in other
+                ),
+                "panic_control_evidence_supported": "npa" in rows[0]["evidence_supported_candidates"],
                 "alternative_in_display_top_three": sum(
                     row["expected_alternative"] in row["display_top_three"] for row in other
                 ),

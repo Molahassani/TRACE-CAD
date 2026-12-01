@@ -21,7 +21,17 @@ from ..llm import providers
 from ..llm.base import LLMError
 from ..report.brief import patient_handout
 from ..report.builder import build_report, differential_preview
-from ..report.render import ACTION_FA, CRITERIA_FA, LEVEL_FA, STEP_FA, URGENCY_FA, fa_digits, to_html, to_markdown
+from ..report.render import (
+    ACTION_FA,
+    CRITERIA_FA,
+    LEVEL_FA,
+    STEP_FA,
+    URGENCY_FA,
+    compatibility_label,
+    fa_digits,
+    to_html,
+    to_markdown,
+)
 from .style import CSS
 
 MODELS = {
@@ -78,7 +88,7 @@ def mini_differential(session: Session, n: int = 5) -> None:
     rows = []
     for claim in differential_preview(session)[:n]:
         has_clue = claim["compatibility"] == "supporting_clues"
-        label = "سرنخ ثبت شده" if has_clue else "در دست بررسی"
+        label = compatibility_label(claim)
         marker = fa_digits(claim["rank"]) if has_clue else "·"
         rows.append(
             f'<div class="tc-dx"><div class="rank">{marker}</div>'
@@ -380,29 +390,30 @@ def interview_tab() -> None:
                     on_click=submit_answer,
                     args=(qid,),
                 )
-            with st.expander("چرا این سؤال؟ (منطق انتخاب)"):
-                st.write(question.rationale_fa)
-                st.markdown(refs_html(session.kb, question.evidence), unsafe_allow_html=True)
-                st.markdown(f"**قاعده‌ی انتخاب:** `{event['selection_rule']}` · **تصمیم:** `{event['decision']}`")
-                if event.get("model_reason"):
-                    st.caption(f"دلیل مدل: {event['model_reason']}")
-                st.dataframe(
-                    [
-                        {
-                            "سؤال": session.kb.question(c["question_id"]).short_fa,
-                            "اطلاعات (bit)": c["information_gain_bits"],
-                            "ارزش تصمیم": c["decision_value"],
-                            "مطلوبیت یک‌گام": c["utility"],
-                            "ارزش چندگامی": c.get("lookahead_value"),
-                            "افق برنامه‌ریزی": c.get("planning_horizon", 1),
-                            "ارزش تغییر فوریت": c.get("simulated_safety_change", 0),
-                            "ارزش تغییر اقدام": c.get("simulated_action_change", 0),
-                        }
-                        for c in event["candidates"]
-                    ],
-                    hide_index=True,
-                    width="stretch",
-                )
+            if st.session_state.get("report_audience") != "patient":
+                with st.expander("چرا این سؤال؟ (منطق انتخاب)"):
+                    st.write(question.rationale_fa)
+                    st.markdown(refs_html(session.kb, question.evidence), unsafe_allow_html=True)
+                    st.markdown(f"**قاعده‌ی انتخاب:** `{event['selection_rule']}` · **تصمیم:** `{event['decision']}`")
+                    if event.get("model_reason"):
+                        st.caption(f"دلیل مدل: {event['model_reason']}")
+                    st.dataframe(
+                        [
+                            {
+                                "سؤال": session.kb.question(c["question_id"]).short_fa,
+                                "اطلاعات (bit)": c["information_gain_bits"],
+                                "ارزش تصمیم": c["decision_value"],
+                                "مطلوبیت یک‌گام": c["utility"],
+                                "ارزش چندگامی": c.get("lookahead_value"),
+                                "افق برنامه‌ریزی": c.get("planning_horizon", 1),
+                                "ارزش تغییر فوریت": c.get("simulated_safety_change", 0),
+                                "ارزش تغییر اقدام": c.get("simulated_action_change", 0),
+                            }
+                            for c in event["candidates"]
+                        ],
+                        hide_index=True,
+                        width="stretch",
+                    )
         elif session.awaiting_labs:
             lab_form()
         else:
@@ -427,8 +438,12 @@ def interview_tab() -> None:
                         unsafe_allow_html=True,
                     )
     with side, st.container(border=True, key="live-differential"):
-        st.subheader("تشخیص‌های افتراقی")
-        mini_differential(session)
+        if st.session_state.get("report_audience") == "patient" and not session.finished:
+            st.subheader("ارزیابی در حال انجام")
+            st.caption("پس از تکمیل مصاحبه، نتیجه و اقدامات بعدی نمایش داده می‌شوند.")
+        else:
+            st.subheader("تشخیص‌های افتراقی")
+            mini_differential(session)
 
 
 def lab_form() -> None:
@@ -612,7 +627,7 @@ def report_tab() -> None:
     with st.expander("تشخیص‌های افتراقی و دلیل رتبه‌بندی"):
         for c in (c for c in claims if c["kind"] == "differential" and c["status"] == "listed"):
             differential_row(kb, c)
-    with st.expander("بررسی‌شده ولی کم‌احتمال"):
+    with st.expander("سایر افتراق‌های بدون اولویت؛ رد نشده‌اند"):
         for c in (c for c in claims if c["kind"] == "differential" and c["status"] != "listed"):
             differential_row(kb, c)
     with st.expander("ممیزی معنایی شواهد و اصلاح گزارش"):
@@ -635,6 +650,20 @@ def report_tab() -> None:
     with st.expander("تحلیل حساسیت وزن‌های تشخیصی"):
         sensitivity = report["ranking_sensitivity"]
         st.caption("این بازه‌ها حاصل تغییر فرضیات مدل‌اند؛ فاصله اطمینان یا احتمال واقعی نیستند.")
+        st.caption("رتبهٔ وزن برنامه‌ریزی از ترتیب بررسی بالینی و شواهد مستقل جداست.")
+        st.dataframe(
+            [
+                {
+                    "تشخیص": c["name_en"],
+                    "رتبه وزن": c["heuristic_score_rank"],
+                    "ترتیب بررسی": c["clinical_review_rank"],
+                    "شواهد": compatibility_label(c),
+                }
+                for c in claims
+                if c["kind"] == "differential"
+            ],
+            hide_index=True,
+        )
         st.dataframe(
             [
                 {"تشخیص": kb.hypothesis(h).name_fa, "بهترین رتبه": ranks[0], "ضعیف‌ترین رتبه": ranks[1]}
@@ -689,7 +718,7 @@ def differential_row(kb, c: dict) -> None:
     for m in c["movement"]:
         q = kb.question(m["observation"][2:])
         moves.append(f"{'▲' if m['direction'] == 'up' else '▼'} {q.short_fa}")
-    label = "سرنخ ثبت شده" if c.get("compatibility") == "supporting_clues" else "در دست بررسی"
+    label = compatibility_label(c)
     st.markdown(
         f"<div class='tc-dx'><div class='rank'>{fa_digits(c['rank'])}</div>"
         f"<div class='name'>{e(c['text'])} {chip}<div class='tc-muted'>{e(c['rationale'])}"

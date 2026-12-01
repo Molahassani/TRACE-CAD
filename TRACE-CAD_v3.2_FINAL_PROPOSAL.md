@@ -1,3 +1,5 @@
+> سند تاریخی طراحی اولیه (نه توصیف کد نسخه جاری). مرجع فعلی: [README](README.md)، [مدل استنباط](docs/INFERENCE_MODEL.md) و [اصلاحات 8.0.4](docs/PATCH_8.0.4.md).
+
 # پروپوزال نهایی و مشخصات فنی TRACE-CAD v3.2
 
 **Traceable, Risk-Aware, Neuro-Symbolic Agentic Clinical Decision Support for Panic-Like Episodes Under Limited Information**

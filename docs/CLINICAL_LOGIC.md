@@ -13,19 +13,21 @@
 5. پس از هر پاسخ و پنل، قواعد فوریت اجرا می‌شوند؛ در وضعیت اورژانسی یا سقف سؤال، مصاحبه پایان می‌یابد.
    هر بخش با پاسخ مستقل یک سؤال به حساب می‌آید. گیجی فعلی پیش از درخواست آزمایش به توقف منجر می‌شود.
 
+پیشین پیش‌فرض خنثی و برابر است؛ وزن‌های YAML تنها مقایسه‌گر تاریخی‌اند. سازگاری شواهد مستقل از وزن‌های برنامه‌ریزی است. مدل پاسخ و محدودیت‌ها در `INFERENCE_MODEL.md` ثبت شده‌اند.
+
 ## مسیرهای نمونه (همه‌ی پاسخ‌ها «نمی‌دانم» به‌جز سؤال اول)
 
-- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → نوع سرگیجه → مدت حمله
+- **aware**: هوشیاری در حمله → خطر قلبی → علت بیدار شدن → سن، بیماری و دارو/مواد
 - **unsure**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → ترتیب تپش و غش
 - **lost**: هوشیاری در حمله
-- **delayed_recovery**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → ترتیب تپش و غش
+- **delayed_recovery**: هوشیاری در حمله → خطر قلبی → نشانه‌های تشنج → علت بیدار شدن → مدت حمله
 - **ongoing_confusion**: هوشیاری در حمله
 
-دروازه‌ی راهبرد در شروع: پنل آزمایش 0.124 bit؛ سؤال‌های جایگزین‌شونده: سن، بیماری و دارو/مواد 0.819، علت بیدار شدن 0.725، خطر قلبی 0.273، الگو و علائم حمله 0.315 ← **interview**
+دروازه‌ی راهبرد در شروع: پنل آزمایش 0.286 واحد تخمینی؛ سؤال‌های جایگزین‌شونده: علت بیدار شدن 0.915، سن، بیماری و دارو/مواد 0.796، نشانه‌های تشنج 0.420، نوع سرگیجه 0.296 ← **interview**
 
 ## فرضیه‌ها
 
-| شناسه | نام | گروه | پیشین | شدت | منابع |
+| شناسه | نام | گروه | پیشین تاریخی (نه پیش‌فرض) | شدت | منابع |
 |---|---|---|---|---|---|
 | `npa` | حملات پانیک شبانه (Nocturnal panic attacks) | primary | 0.36 | 0.35 | `CRASKE-2005.s1`, `CRASKE-2005.s2`, `DSM5TR-PANIC.s1` |
 | `arrhythmia` | آریتمی قلبی (برادی/تاکی‌آریتمی، کانالوپاتی‌هایی مثل بروگادا یا QT طولانی، WPW) | must_not_miss | 0.13 | 1.00 | `ESC-2018-SYNCOPE.s1`, `AAFP-2022-ANXIETY.s3`, `AAFP-2022-ANXIETY.s2` |
@@ -57,9 +59,9 @@
 
 **چرا:** پانیک شبانه از خواب غیر REM و بدون رؤیا رخ می‌دهد و از کابوس، آپنه‌ی خواب و بیداری ناشی از رؤیا متمایز است؛ شروع با برخاستن یا ادرار به سنکوپ وضعیتی/ موقعیتی و شروع با غلت زدن به BPPV اشاره دارد.
 
-**منابع:** `CRASKE-2005.s2`, `NICE-CG109.s7`, `AASM-2017-OSA.s1`, `AAO-2017-BPPV.s1`
+**منابع:** `CRASKE-2005.s2`, `NICE-CG109.s7`, `AASM-2017-OSA.s1`, `AAO-2017-BPPV.s1`, `NREM-PARASOMNIA-2023.s1`, `SLEEP-PARALYSIS-2016.s1`
 
-- بخش `trigger` (single): `nightmare` با کابوس یا خواب ترسناکی که یادم هست · `choking` با خفگی، نفس‌نفس زدن یا قطع نفس (یا خروپف شدید) · `sudden` بی‌دلیل و ناگهانی، بدون خواب دیدن · `positional` با تغییر وضعیت، نوع حرکت معلوم نیست · `standing` با برخاستن از تخت یا ادرار کردن · `rolling` با غلت زدن در تخت یا چرخاندن سر · `unknown` نمی‌دانم
+- بخش `trigger` (single): `nightmare` با کابوس یا خواب ترسناکی که یادم هست · `choking` با خفگی، نفس‌نفس زدن یا قطع نفس (یا خروپف شدید) · `sudden` بی‌دلیل و ناگهانی، بدون خواب دیدن · `positional` با تغییر وضعیت، نوع حرکت معلوم نیست · `standing` با برخاستن از تخت یا ادرار کردن · `rolling` با غلت زدن در تخت یا چرخاندن سر · `sleep_paralysis` هنگام بیداری هوشیار بودم اما موقتاً نمی‌توانستم حرکت کنم · `confused_arousal` با گیجی و بیداری ناقص از خواب برخاستم · `unknown` نمی‌دانم
 
 ### `panic_features` — الگو و علائم حمله
 
@@ -150,7 +152,8 @@
 
 | قاعده | سطح | مهلت به ساعت | مبنا | شرط | منابع |
 |---|---|---|---|---|---|
-| `DISP-HIGH-RISK-FAINT` | `emergency_now` · برای غش در حالت درازکش یا حین فعالیت همین حالا با اورژانس محلی تماس بگیرید | 0 | راهنما | هرکدام: `safety.tloc_supine`, `safety.tloc_exertion` | `NHS-FAINT.s1` |
+| `DISP-HIGH-RISK-FAINT` | `emergency_now` · برای غش در حالت درازکش یا حین فعالیت همین حالا با اورژانس محلی تماس بگیرید | 0 | راهنما | هرکدام: `safety.tloc_supine`, `safety.tloc_exertion` · هیچ‌کدام: `context.high_risk_tloc_recent_fully_recovered` | `NHS-FAINT.s1` |
+| `DISP-HIGH-RISK-FAINT-RESOLVED` | `emergency_same_day` · ارزیابی فوری بیمارستانی امروز برای غش پرخطر اخیر | 24 | سیاست پرونده | همه: `context.high_risk_tloc_recent_fully_recovered` · هرکدام: `safety.tloc_supine`, `safety.tloc_exertion` | `ESC-2018-SYNCOPE.s1`, `ESC-2018-SYNCOPE.s5` |
 | `DISP-INCOMPLETE-RECOVERY` | `emergency_now` · همین حالا با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | هرکدام: `awareness.state=ongoing_confusion`, `cardiac_risk.risk=current_danger`, `safety.ongoing_confusion`, `safety.current_danger` | `NHS-CONFUSION.s1`, `NICE-CG109.s8`, `NHS-FAINT.s1`, `NHS-PALPITATIONS.s1` |
 | `DISP-ONGOING-SEIZURE` | `emergency_now` · همین حالا برای تشنج در جریان با اورژانس محلی تماس بگیرید | 0 | سیاست پرونده | همه: `safety.ongoing_seizure` | `NICE-NG217-EMERGENCY.s1`, `NHS-FAINT.s1` |
 | `DISP-SEVERE-HYPOGLYCEMIA` | `emergency_now` · همین حالا برای افت قند شدید گزارش‌شده کمک فوری پزشکی بگیرید | 0 | سیاست پرونده | همه: `safety.hypoglycemia_critical` | `ADA-2026-HYPO.s2`, `ENDO-2009-HYPO.s1` |
@@ -166,7 +169,7 @@
 | `DISP-LAB-ABNORMAL` | `prompt_in_person` · بازبینی حضوری زودهنگام یافته آزمایشگاهی | — | سیاست پرونده | هرکدام: `lab.potassium_abnormal`, `lab.sodium_abnormal` | `AAFP-2023-K.s1`, `UKKA-2026-K.s1`, `NHS-NA.s1`, `YUN-HYPERNA-2023.s1` |
 | `DISP-RECOVERY-UNCERTAIN` | `prompt_in_person` · امروز برای ارزیابی حضوری اقدام کنید | 24 | سیاست پرونده | هرکدام: `awareness.state=unsure`, `awareness.state=conflicting`, `awareness.state=delayed_recovery`, `safety.delayed_recovery` | `NICE-CG109.s8`, `NICE-CG109.s6` |
 | `DISP-PROMPT` | `prompt_in_person` · ویزیت حضوری ظرف ۲۴ تا ۴۸ ساعت | 48 | سیاست پرونده | هرکدام: `palpitation_first`, `cardiac_risk.risk=family_scd`, `cardiac_risk.risk=exertional`, `cardiac_risk.risk=structural`, `safety.ecg_abnormal`, `age_ge60`, `seizure_feature_present`, `chest_symptom_in_episode`, `background.conditions=insulin_su`, `safety.uses_insulin_or_sulfonylurea`, `safety.hypoglycemia_suspected`, `safety.acute_alcohol_withdrawal` | `ESC-2018-SYNCOPE.s1`, `NICE-CG109.s3`, `NICE-NG217.s1`, `AAFP-2022-ANXIETY.s2` |
-| `DISP-LAB-UNSCREENED` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `lab_route_selected` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
+| `DISP-LAB-UNSCREENED` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | همه: `cardiac_screen_unassessed` | `NICE-CG109.s8`, `NICE-CG109.s1`, `NICE-CG113.s1` |
 | `DISP-CARDIAC-UNKNOWN` | `prompt_in_person` · امروز برای بررسی حضوری تماس بگیرید | 24 | سیاست پرونده | هرکدام: `cardiac_risk.risk=unknown`, `cardiac_risk.risk=conflicting` | `NICE-CG109.s1`, `NICE-CG109.s2`, `ESC-2018-SYNCOPE.s1` |
 | `DISP-UNSCREENED` | `prompt_in_person` · امروز برای ارزیابی حضوری تماس بگیرید | 24 | سیاست پرونده | هیچ‌کدام: `asked:awareness` | `NICE-CG109.s1`, `NICE-CG109.s8` |
 | `DISP-SOON` | `routine_followup` · ویزیت حضوری غیر اورژانسی ظرف چند روز (حداکثر یک هفته) | 168 | سیاست پرونده | همیشه | `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
@@ -175,7 +178,7 @@
 
 | قاعده | گام | عنوان | مهلت مستقل به ساعت | شرط فعال شدن | منابع |
 |---|---|---|---|---|---|
-| `P1-ASSESS` | 1 | ارزیابی بالینی اولیه | — | همیشه | `NICE-CG109.s1`, `AAFP-2023-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1` |
+| `P1-ASSESS` | 1 | ارزیابی بالینی اولیه | — | همیشه | `NICE-CG109.s1`, `AAFP-2023-SYNCOPE.s1`, `AAFP-2017-SYNCOPE.s1`, `NICE-CG113.s2` |
 | `P1-ECG` | 1 | نوار قلب ۱۲ اشتقاقی | — | همیشه | `NICE-CG109.s2`, `AAFP-2022-ANXIETY.s2`, `NICE-CG113.s1` |
 | `P1-GLUCOSE` | 1 | قند خون مویرگی | — | هرکدام: `background.conditions=insulin_su`, `safety.uses_insulin_or_sulfonylurea`, `safety.hypoglycemia_suspected` | `ADA-2026-HYPO.s1`, `ADA-2026-HYPO.s2`, `NICE-CG109.s9`, `ENDO-2009-HYPO.s1` |
 | `P2-CARDIO-URGENT` | 2 | ارجاع فوری قلب | 24 | همه: `cardiac_referral_24h` | `NICE-CG109.s3`, `ESC-2018-SYNCOPE.s1`, `AAFP-2023-SYNCOPE.s3` |
@@ -187,13 +190,15 @@
 | `P2-NIGHTMARE` | 2 | بررسی کابوس و تروما | — | همه: `awakening.trigger=nightmare` | `CRASKE-2005.s2`, `AASM-2018-NIGHTMARE.s1`, `AASM-2018-NIGHTMARE.s2` |
 | `P2-SUBSTANCE` | 2 | اصلاح عامل دارویی/مواد | — | هرکدام: `background.conditions=caffeine`, `background.conditions=alcohol_sedative`, `safety.substance_timing_clue`, `background.conditions=stimulants`, `background.conditions=new_medication` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `NHS-PALPITATIONS.s2` |
 | `P2-ALCOHOL-WITHDRAWAL` | 2 | ارزیابی تخصصی ترک حاد الکل | — | هرکدام: `safety.acute_alcohol_withdrawal`, `safety.unstable_alcohol_withdrawal` | `NICE-CG100.s1`, `NICE-CG100.s2` |
-| `P2-THYROID` | 2 | آزمایش هدفمند تیروئید | — | هرکدام: `background.conditions=thyroid`, `context.thyroid_suspected` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `MERCK-PANIC.s1` |
+| `P2-THYROID` | 2 | آزمایش هدفمند تیروئید | — | هرکدام: `background.conditions=thyroid`, `context.thyroid_suspected`, `context.unexplained_anxiety_after_initial_assessment` | `AAFP-2022-ANXIETY.s1`, `AAFP-2022-ANXIETY.s3`, `MERCK-PANIC.s1`, `NICE-NG145.s1` |
 | `P2-RENAL-REVIEW` | 2 | بازبینی نتیجهٔ کلیه | — | همه: `lab.renal_impairment` | `KDIGO-2024-CKD.s1` |
 | `P2-ANEMIA-REVIEW` | 2 | بررسی هدفمند هموگلوبین پایین و احتمال از دست دادن خون | — | هرکدام: `lab.anemia`, `safety.suspected_active_blood_loss`, `safety.significant_ongoing_bleeding` | `WHO-HB-2024.s2`, `NICE-CG141.s1` |
 | `P2-HEPATIC-REVIEW` | 2 | بازبینی یافتهٔ کبدی ثبت‌شده | — | هرکدام: `lab.transaminases_raised`, `lab.bilirubin_raised` | `ACG-2017-LIVER.s1` |
 | `P2-ORTHOSTATIC` | 2 | مدیریت علت وضعیتی/موقعیتی | — | هرکدام: `awakening.trigger=standing`, `context.standing_trigger` · هیچ‌کدام: `dizziness_quality.quality=spinning` | `NICE-CG109.s7`, `ESC-2018-SYNCOPE.s2`, `AAFP-2023-SYNCOPE.s1` |
 | `P2-BPPV` | 2 | بررسی BPPV | — | همه: `positional_vertigo_pattern` | `AAO-2017-BPPV.s1` |
+| `P2-PARASOMNIA` | 2 | افتراق پاراسومنیا و فلج خواب | — | هرکدام: `awakening.trigger=sleep_paralysis`, `awakening.trigger=confused_arousal` | `NREM-PARASOMNIA-2023.s1`, `SLEEP-PARALYSIS-2016.s1` |
 | `P2-PANIC` | 2 | ارزیابی علت الگوی پانیک | — | هرکدام: `panic_pathway_active` | `NICE-CG113.s1`, `DSM5TR-PANIC.s1`, `DSM5TR-PANIC.s2` |
+| `P2-MENTAL-HEALTH-ASSESSMENT` | 2 | ارزیابی سلامت روان و اختلالات همراه | — | هرکدام: `panic_pathway_active`, `panic_disorder_established`, `context.mental_health_concern` | `NICE-CG113.s7`, `NICE-NG225.s1` |
 | `P2-PANIC-CBT` | 2 | بررسی گزینه‌های روان‌درمانی | — | همه: `panic_disorder_established` | `NICE-CG113.s3`, `DSM5TR-PANIC.s2` |
 | `P2-PANIC-MEDICATION` | 2 | تصمیم مشترک دربارهٔ درمان دارویی | — | همه: `panic_pharmacotherapy_eligible` | `NICE-CG113.s4`, `NICE-CG113.s6`, `FDA-SERTRALINE.s1` |
 | `P3-FOLLOWUP` | 3 | پیگیری | — | همیشه | `NICE-CG109.s1`, `NHS-PALPITATIONS.s2` |
@@ -239,6 +244,7 @@ European Society of Cardiology (Eur Heart J 2018;39:1883-1948), 2018 · PMID 295
 - `ESC-2018-SYNCOPE.s2` (secondary) **Table 5 (low-risk features)** — Low-risk features include a typical reflex prodrome (light-headedness, warmth, sweating, nausea), triggers such as micturition, and symptoms on standing from lying or sitting.
 - `ESC-2018-SYNCOPE.s3` (secondary) **Section 4 (ECG and ECG monitoring)** — Prolonged ECG monitoring (external or implantable) is indicated for recurrent unexplained events with clinical or ECG features suggesting arrhythmic syncope.
 - `ESC-2018-SYNCOPE.s4` (secondary) **Section 4.2.4.1 (in-hospital ECG monitoring)** — High-risk patients whose presentation suggests arrhythmic syncope may need immediate in-hospital rhythm monitoring.
+- `ESC-2018-SYNCOPE.s5` (page) **Section 4.1.2 and Table 7 (management of high-risk syncope)** — High-risk syncope requires rapid intensive evaluation; ED observation or fast-track syncope assessment may be appropriate, with admission when indicated.
 
 ### `AAFP-2023-SYNCOPE` — [Syncope: Evaluation and Differential Diagnosis](https://www.aafp.org/pubs/afp/issues/2023/1100/syncope.html)
 American Family Physician 2023;108(5):454-463, 2023 · PMID 37983697
@@ -256,7 +262,7 @@ American Family Physician 2017;95(5):303-312, 2017
 ### `AAFP-2022-ANXIETY` — [Generalized Anxiety Disorder and Panic Disorder in Adults](https://www.aafp.org/pubs/afp/issues/2022/0800/generalized-anxiety-disorder-panic-disorder.html)
 American Family Physician 2022;106(2):157-164, 2022 · PMID 35977134
 
-- `AAFP-2022-ANXIETY.s1` (page) **Diagnosis (DSM-5-TR criteria table)** — Panic attacks must not be attributable to a substance or medication or to another medical condition such as hyperthyroidism.
+- `AAFP-2022-ANXIETY.s1` (page) **Diagnosis (DSM-5-TR criteria table)** — For a diagnosis of panic disorder, the disturbance must not be attributable to a substance, medication or another medical condition such as hyperthyroidism.
 - `AAFP-2022-ANXIETY.s2` (page) **Diagnosis** — Panic attacks that are nocturnal or lack fear require a more extensive work-up, although such attacks are not uncommon in panic disorder.
 - `AAFP-2022-ANXIETY.s3` (page) **Diagnosis, comorbidity and screening** — Panic symptoms can suggest medical diagnoses including hyperthyroidism, arrhythmias and asthma; substance use disorders often co-occur and should be treated concurrently.
 - `AAFP-2022-ANXIETY.s4` (abstract) **Abstract; treatment** — CBT and antidepressants (SSRIs, SNRIs) are effective; benzodiazepines are not recommended first line or long term.
@@ -289,6 +295,12 @@ NICE (UK) clinical guideline CG113, 2011
 - `NICE-CG113.s4` (page) **Rec 1.3.25 (SSRI)** — Unless otherwise indicated, an SSRI licensed for panic disorder should be offered when medication is chosen.
 - `NICE-CG113.s5` (page) **Recs 1.3.20–1.3.21 (pharmacological interventions)** — Benzodiazepines should not be prescribed for panic disorder; sedating antihistamines or antipsychotics should not be prescribed either.
 - `NICE-CG113.s6` (page) **Rec 1.3.41 (medication review)** — After starting medication, review efficacy and side effects within 2 weeks and again at 4, 6 and 12 weeks.
+- `NICE-CG113.s7` (page) **Recommendations 1.3.3–1.3.4 (comorbidity and assessment priorities)** — Assess comorbid depression and substance misuse in panic disorder and agree priorities for assessment and treatment.
+
+### `NICE-NG145` — [Thyroid disease assessment and management](https://www.nice.org.uk/guidance/ng145/chapter/recommendations)
+NICE clinical guideline NG145, 2019
+
+- `NICE-NG145.s1` (page) **Recommendation 1.2.3** — Consider thyroid dysfunction testing in people with depression or unexplained anxiety.
 
 ### `AASM-2017-OSA` — [Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea](https://pubmed.ncbi.nlm.nih.gov/28162150/)
 Kapur VK et al. J Clin Sleep Med 2017;13(3):479-504 (AASM), 2017 · PMID 28162150
@@ -415,4 +427,14 @@ Gut, 2021
 Korean Journal of Internal Medicine, 2023
 
 - `YUN-HYPERNA-2023.s1` (page) **Table 2, classification of hypernatremia by serum sodium concentration** — Severe hypernatremia is classified as serum sodium above 155 mmol/L (Table 2).
+
+### `NREM-PARASOMNIA-2023` — [Diagnosis and Management of NREM Sleep Parasomnias in Children and Adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC10093221/)
+Diagnostics, 2023 · PMID 37046480
+
+- `NREM-PARASOMNIA-2023.s1` (page) **Clinical features and video-polysomnography sections** — Confusional arousals are disorders of arousal from NREM sleep. Atypical or frequent episodes and suspected other sleep disorders can warrant specialist assessment and video-polysomnography.
+
+### `SLEEP-PARALYSIS-2016` — [A clinician's guide to recurrent isolated sleep paralysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4958367/)
+Neuropsychiatric Disease and Treatment, 2016 · PMID 27486325
+
+- `SLEEP-PARALYSIS-2016.s1` (page) **Clinical presentation and assessment / differential diagnosis** — Sleep paralysis involves transient inability to move with preserved awareness at sleep onset or awakening; other sleep disorders, medication and substance effects should be considered before labeling it isolated.
 

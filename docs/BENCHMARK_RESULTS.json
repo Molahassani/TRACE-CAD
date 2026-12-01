@@ -33,7 +33,7 @@
       "top3": [
         "npa",
         "arrhythmia",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -106,7 +106,7 @@
       "top3": [
         "arrhythmia",
         "npa",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -232,8 +232,8 @@
       "expected_disposition": "prompt",
       "top3": [
         "arrhythmia",
-        "sleep_breathing",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -251,8 +251,7 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "palpitation_onset",
-        "duration"
+        "background"
       ],
       "question_count": 5,
       "disposition": "soon",
@@ -260,7 +259,7 @@
       "top3": [
         "nightmare_ptsd",
         "sleep_breathing",
-        "arrhythmia"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -286,7 +285,7 @@
       "top3": [
         "npa",
         "arrhythmia",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -359,7 +358,7 @@
       "top3": [
         "arrhythmia",
         "npa",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -477,15 +476,15 @@
         "cardiac_risk",
         "seizure_signs",
         "awakening",
-        "duration"
+        "dizziness_quality"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
         "arrhythmia",
-        "sleep_breathing",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -511,7 +510,7 @@
       "top3": [
         "nightmare_ptsd",
         "sleep_breathing",
-        "arrhythmia"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -537,7 +536,7 @@
       "top3": [
         "npa",
         "arrhythmia",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],
@@ -610,7 +609,7 @@
       "top3": [
         "arrhythmia",
         "npa",
-        "sleep_breathing"
+        "seizure"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -728,15 +727,15 @@
         "cardiac_risk",
         "seizure_signs",
         "awakening",
-        "palpitation_onset"
+        "duration"
       ],
       "question_count": 5,
       "disposition": "prompt",
       "expected_disposition": "prompt",
       "top3": [
         "arrhythmia",
-        "sleep_breathing",
-        "seizure"
+        "seizure",
+        "sleep_breathing"
       ],
       "diagnosis_hit": null,
       "missing_actions": [],
@@ -754,8 +753,7 @@
         "awareness",
         "cardiac_risk",
         "awakening",
-        "seizure_signs",
-        "duration"
+        "background"
       ],
       "question_count": 5,
       "disposition": "soon",
@@ -763,7 +761,7 @@
       "top3": [
         "nightmare_ptsd",
         "sleep_breathing",
-        "arrhythmia"
+        "seizure"
       ],
       "diagnosis_hit": true,
       "missing_actions": [],

@@ -1,3 +1,37 @@
+TRACE-CAD 8.0.4 | Inference maintenance | Linux, Python 3.13.5
+
+216 passed, 3 skipped in 15.98s; no failed tests. 14 additional regression cases versus 8.0.3. Three legacy assertions adapted to the changed mathematical contracts; all prior safety invariant checks retained.
+KB kb-9d4113ef1647: 36 sources, 75 statements, 11 weighted hypotheses, 10 question cards, 24 plan rules. Clinical rules and evidence unchanged.
+Prediction/update equality, normalized mass, total-expectation invariant, exact one-step loss and budget checks passed. Conditional forecast excludes unknown/unmodeled responses; actual safety remains deterministic.
+Benchmark: focused, greedy and adaptive each 10/10; synthetic development fixtures only.
+60-case pilot: focused 0 undertriage, fixed 1; focused required-action recall 100%, fixed 87.5%; zero budget violations and zero overtriage in both relative to fixture labels.
+Anchoring: new default neutral/focused 5/9 panic first by heuristic weight (old default 8/9; old neutral comparator 6/9); 2/9 panic first in clinical display; 9/9 expected alternative among display top three and among evidence-supported candidates; 0/9 panic-only evidence-supported cases. Not independent diagnostic accuracy. Historical prior still 8/9 by score; residual anchoring and empirical calibration remain unresolved.
+Calibration tool tested with synthetic unit fixtures only; no independent dataset, no fitted clinical runtime parameter, no clinical validation.
+Clinical logic regenerated and synchronized. All three regenerated JSON reports passed technical audit and clinical replay. compileall: PASS. Wheel build: PASS; unpacked wheel version 8.0.4 and kb-check PASS.
+Live provider success NOT verified; Streamlit and Ruff unavailable, package installation attempted unsuccessfully. Browser tests/lint/format not independently verified. No official contest score or independent medical approval.
+See PATCH_8.0.4.md, INFERENCE_MODEL.md and CALIBRATION_PROTOCOL.md.
+
+--- Historical 8.0.3 and earlier results ---
+
+TRACE-CAD 8.0.3 | Maintenance patch | Linux, Python 3.13.5
+
+Independent rerun of the submitted 8.0.2 source before changes: 191 passed, 3 skipped.
+Patched 8.0.3: 202 passed, 3 skipped (Streamlit unavailable); 11 added regression cases.
+Ruff and Streamlit were unavailable in this environment; installing them failed because packages were unavailable. Lint, formatting and live browser rendering were NOT independently verified.
+Knowledge base kb-ca82f8db4741: 36 sources, 75 statements, 11 weighted hypotheses, 10 question cards, 24 plan rules. Two additional sleep alternatives are represented without invented priors as conditional clinical branches.
+KB validation and regenerated clinical logic: PASS. compileall: PASS.
+All three regenerated example reports: technical audit PASS, clinical replay PASS.
+Benchmark: focused 10/10, greedy 10/10, adaptive 10/10 (synthetic development fixtures only).
+Synthetic pilot (60 cases per policy): focused 0 undertriage, fixed 1 undertriage; focused required-action recall 100%, fixed 87.5%; zero budget violations and zero overtriage in both, relative to fixture labels only.
+Anti-anchoring: vignette/focused 8/9 alternate cases with panic first by heuristic score, 2/9 first in clinical display, 9/9 expected alternative among display top three. Anchoring is NOT resolved.
+Uniform comparator: 6/9 panic first by score, 2/9 in display; not calibrated or validated.
+Wheel build: PASS (pip wheel --no-deps --no-build-isolation).
+Model readiness script: offline example correctly rejected; no live provider call in this environment. Original 8.0.2 runs/haiku_demo.json contains HTTP 401 and no_validated_reply. No claim of successful Haiku/Gemma execution.
+No independent clinical validation, formal contest score, or official rubric available.
+See PATCH_8.0.3.md for scope, deferred work, references and commands.
+
+--- Historical results (as supplied; not rerun here) ---
+
 TRACE-CAD 8.0.2 | 2026-12-01 | Windows, Python 3.12.10
 
 194 tests passed, including clinical, provider-contract and Streamlit AppTest coverage.
@@ -57,3 +91,180 @@ kb-doc synchronization: PASS
 wheel build (pip wheel --no-deps --no-build-isolation): PASS
 wheel smoke (unpacked wheel, kb-check): PASS
 Streamlit, Ruff, mypy not installed; UI AppTest skipped, lint/format/type checks not executed. No live model or crawler run.
+TRACE-CAD v8.0.4 - Final Windows Validation
+Date: 2026-12-01
+
+Environment:
+  OS: Windows
+  Python: 3.12
+  Virtual environment: .venv
+
+Software validation:
+  Pytest: 219 passed
+  Failed: 0
+  Skipped: 0
+  Duration: 57.86 seconds
+
+Quality checks:
+  Ruff lint: PASS
+  Code formatting: PASS
+  Knowledge base validation: PASS
+  Technical trace audit: PASS
+  Clinical replay: PASS
+  Streamlit server startup: PASS
+
+Knowledge base:
+  Version: kb-9d4113ef1647
+  Sources: 36
+  Statements: 75
+  Hypotheses: 11
+  Question cards: 10
+  Plan rules: 24
+
+Outstanding validation:
+  Live Haiku/Gemma execution: Pending
+  Independent clinical validation: Pending
+  Empirical calibration: Pending
+
+Software tests do not establish clinical validity.TRACE-CAD v8.0.4 - Final Windows Validation
+Date: 2026-12-01
+
+Environment:
+  OS: Windows
+  Python: 3.12
+  Virtual environment: .venv
+
+Software validation:
+  Pytest: 219 passed
+  Failed: 0
+  Skipped: 0
+  Duration: 57.86 seconds
+
+Quality checks:
+  Ruff lint: PASS
+  Code formatting: PASS
+  Knowledge base validation: PASS
+  Technical trace audit: PASS
+  Clinical replay: PASS
+  Streamlit server startup: PASS
+
+Knowledge base:
+  Version: kb-9d4113ef1647
+  Sources: 36
+  Statements: 75
+  Hypotheses: 11
+  Question cards: 10
+  Plan rules: 24
+
+Outstanding validation:
+  Live Haiku/Gemma execution: Pending
+  Independent clinical validation: Pending
+  Empirical calibration: Pending
+
+Software tests do not establish clinical validity.TRACE-CAD v8.0.4 - Final Windows Validation
+Date: 2026-12-01
+
+Environment:
+  OS: Windows
+  Python: 3.12
+  Virtual environment: .venv
+
+Software validation:
+  Pytest: 219 passed
+  Failed: 0
+  Skipped: 0
+  Duration: 57.86 seconds
+
+Quality checks:
+  Ruff lint: PASS
+  Code formatting: PASS
+  Knowledge base validation: PASS
+  Technical trace audit: PASS
+  Clinical replay: PASS
+  Streamlit server startup: PASS
+
+Knowledge base:
+  Version: kb-9d4113ef1647
+  Sources: 36
+  Statements: 75
+  Hypotheses: 11
+  Question cards: 10
+  Plan rules: 24
+
+Outstanding validation:
+  Live Haiku/Gemma execution: Pending
+  Independent clinical validation: Pending
+  Empirical calibration: Pending
+
+Software tests do not establish clinical validity.TRACE-CAD v8.0.4 - Final Windows Validation
+Date: 2026-12-01
+
+Environment:
+  OS: Windows
+  Python: 3.12
+  Virtual environment: .venv
+
+Software validation:
+  Pytest: 219 passed
+  Failed: 0
+  Skipped: 0
+  Duration: 57.86 seconds
+
+Quality checks:
+  Ruff lint: PASS
+  Code formatting: PASS
+  Knowledge base validation: PASS
+  Technical trace audit: PASS
+  Clinical replay: PASS
+  Streamlit server startup: PASS
+
+Knowledge base:
+  Version: kb-9d4113ef1647
+  Sources: 36
+  Statements: 75
+  Hypotheses: 11
+  Question cards: 10
+  Plan rules: 24
+
+Outstanding validation:
+  Live Haiku/Gemma execution: Pending
+  Independent clinical validation: Pending
+  Empirical calibration: Pending
+
+Software tests do not establish clinical validity.
+TRACE-CAD v8.0.4 - Final Windows Validation
+Date: 2026-12-01
+
+Environment:
+  OS: Windows
+  Python: 3.12
+  Virtual environment: .venv
+
+Software validation:
+  Pytest: 219 passed
+  Failed: 0
+  Skipped: 0
+  Duration: 57.86 seconds
+
+Quality checks:
+  Ruff lint: PASS
+  Code formatting: PASS
+  Knowledge base validation: PASS
+  Technical trace audit: PASS
+  Clinical replay: PASS
+  Streamlit server startup: PASS
+
+Knowledge base:
+  Version: kb-9d4113ef1647
+  Sources: 36
+  Statements: 75
+  Hypotheses: 11
+  Question cards: 10
+  Plan rules: 24
+
+Outstanding validation:
+  Live Haiku/Gemma execution: Pending
+  Independent clinical validation: Pending
+  Empirical calibration: Pending
+
+Software tests do not establish clinical validity.

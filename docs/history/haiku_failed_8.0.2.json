@@ -1,0 +1,6 @@
+{
+  "historical_release": "8.0.2",
+  "status": "no_validated_reply",
+  "validated_live_calls": 0,
+  "note": "Prior supplied run reported HTTP 401; no successful live model execution. This is a historical summary, not a current run."
+}

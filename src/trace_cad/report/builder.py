@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from .. import __version__
-from ..engine import bayes, rules_eval
+from ..engine import bayes, differential, rules_eval
 from ..engine import facts as F
 from ..engine.case import FINDINGS, HISTORY_FA, VIGNETTE
 from ..engine.clinical import CriteriaState
@@ -54,7 +54,8 @@ BASE_FACT_FINDING = {
 LIMITATIONS_FA = [
     "پاسخ «نمی‌دانم» یا سؤالِ پرسیده‌نشده به معنی نبودِ آن علامت نیست.",
     "معاینه، علائم حیاتی و ECG هنوز در دسترس نیست؛ هیچ تشخیصی پیش از آن قطعی نیست.",
-    "احتمالات داخلی از جداول درست‌نمایی تخمینی (فرضیات تنظیم‌نشده؛ نه نظر خبره مستند) محاسبه شده‌اند، نه از داده‌ی بیماران؛ فقط برای رتبه‌بندی استفاده می‌شوند.",
+    "وزن‌های داخلی از مدل تخمینی پاسخ و پیشین خنثی پیش‌فرض به دست می‌آیند؛ احتمال بیماری یا معیار رد تشخیص نیستند و کالیبره نشده‌اند.",
+    "سرنخ‌ها، عوامل خطر و مخالفت با معیارها مستقل از وزن‌های برنامه‌ریزی ثبت می‌شوند؛ وجود چند علت هم‌زمان ممکن است. ترتیب نمایش اولویت بررسی است، نه احتمال بیماری.",
     "شواهد عمدتاً مربوط به بزرگسالان است؛ اگر بیمار زیر ۱۸ سال باشد مسیر باید بازبینی شود.",
     "این گزارش یک نمونه‌ی پژوهشی است، نه تشخیص پزشکی؛ قواعد و منابع هنوز توسط پزشک مستقل داوری نشده‌اند.",
 ]
@@ -128,7 +129,7 @@ class _Tracer:
             return [BASE_FACT_FINDING[token]]
         if token.startswith("lab.") or token == "lab_route_selected":
             return ["L:panel", *self.lab_sources.get(token, ())]
-        if token.startswith(("H1.", "A:", "C:", "E:")):
+        if token.startswith(("H1.", "A:", "C:", "E:", "M:")):
             return [token]
         qid = token.split(".", 1)[0].split(":")[-1]
         if qid in self.answered and not token.startswith(("top:", "tier:")):
@@ -150,6 +151,14 @@ def _observations(kb: KnowledgeBase, session: Session) -> dict[str, Any]:
     for f in FINDINGS:
         start, end = f.span
         obs[f.id] = {"type": "vignette_finding", "label_fa": f.label_fa, "quote": f.quote, "span": [start, end]}
+    if (
+        "cardiac_risk" not in session.answers
+        and session.context.state("cardiac_history_screen_complete").value != "present"
+    ):
+        obs["M:cardiac_screen"] = {
+            "type": "missing_information",
+            "text": "غربال سابقه قلبی تکمیل نشده است؛ نبود اطلاعات به معنی نبود خطر نیست.",
+        }
     for record in session.records:
         question = kb.question(record.question_id)
         labels = {}
@@ -203,6 +212,7 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
         "vestibular": ("P2-BPPV",),
         "anemia": ("P2-ANEMIA-REVIEW",),
     }
+    compatibility = differential.assess(kb.hypothesis_ids, outcome.facts)
     order = bayes.ranked(session.posterior)
     score_rank = {hid: position for position, (hid, _) in enumerate(order, 1)}
     priority = {hid: i for i, hid in enumerate(("arrhythmia", "seizure", "sleep_breathing"))}
@@ -222,6 +232,9 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
     order.sort(key=review_order)
     for rank, (hid, p) in enumerate(order, start=1):
         h = kb.hypothesis(hid)
+        fit = compatibility[hid]
+        fit_tokens = (*fit.clues, *fit.risk_factors, *fit.opposing)
+        fit_observations = tracer.observations(fit_tokens) if fit_tokens else []
         movement: list[dict[str, Any]] = []
         for record in session.records:
             before, after = record.posterior_before[hid], record.posterior_after[hid]
@@ -250,25 +263,47 @@ def _differential(kb: KnowledgeBase, session: Session, outcome: rules_eval.Outco
                 h.name_fa,
                 h.basis_fa,
                 evidence,
-                HYPOTHESIS_FINDINGS[hid] + [m["observation"] for m in movement] + support_observations,
-                rule_id=f"bayes-rank:{kb.version}",
+                HYPOTHESIS_FINDINGS[hid]
+                + [m["observation"] for m in movement]
+                + support_observations
+                + fit_observations,
+                rule_id=differential.MODEL_ID,
                 status="listed"
-                if (active or t != "unlikely" or hid in ALWAYS_LISTED or h.group == "must_not_miss")
+                if (fit.supported or active or t != "unlikely" or hid in ALWAYS_LISTED or h.group == "must_not_miss")
                 else "considered_less_likely",
                 extra={
                     "hypothesis": hid,
                     "rank": rank,
                     "heuristic_score_rank": score_rank[hid],
+                    "clinical_review_rank": rank,
+                    "ranking_policy_id": "RANK-CLINICAL-REVIEW-V1",
+                    "clinical_review_priority": review_order((hid, p)),
+                    "score_calibrated": False,
+                    "weight_is_clinical_probability": False,
+                    "planning_weight": p,
+                    "compatibility_policy_id": differential.MODEL_ID,
+                    "evidence_compatibility": fit.status,
+                    "evidence_supported": fit.supported,
+                    "clinical_role": fit.role,
+                    "compatibility_clues": list(fit.clues),
+                    "compatibility_risk_factors": list(fit.risk_factors),
+                    "compatibility_opposing_clues": list(fit.opposing),
+                    "compatibility_observations": fit_observations,
+                    "compatibility_trace": [
+                        {"fact": token, "observations": tracer.observations([token])} for token in fit_tokens
+                    ],
+                    "planning_model_id": bayes.MODEL_ID,
+                    "clinical_priority_is_probability": False,
                     "tier": t,
                     "tier_fa": bayes.TIER_FA[t],
                     "group": h.group,
-                    "compatibility": "supporting_clues"
-                    if active or (hid == "npa" and panic_supported)
-                    else "unresolved",
+                    "compatibility": "supporting_clues" if fit.supported else "unresolved",
                     "urgency": "safety_priority" if h.group == "must_not_miss" else "depends_on_findings",
                     "evidence_confidence": "unvalidated",
-                    "supporting_findings": support_observations,
-                    "opposing_findings": [],
+                    "supporting_findings": tracer.observations((*fit.clues, *fit.risk_factors))
+                    if fit.clues or fit.risk_factors
+                    else [],
+                    "opposing_findings": tracer.observations(fit.opposing) if fit.opposing else [],
                     "unresolved_findings": ["etiology_not_confirmed"],
                     "triggered_actions": [rule.id for rule in active],
                     "movement": movement,
@@ -373,6 +408,10 @@ def _diagnostic_statements(kb: KnowledgeBase, session: Session, facts: F.FactSet
         parts = ["سرنخ تنفسی ثبت‌شده، ارزیابی اختلال تنفس در خواب را ایجاب می‌کند. علت رویداد هنوز نیاز به بررسی دارد."]
     elif has("seizure_feature_present"):
         parts = ["شرح رویداد به بررسی علت عصبی و مقایسه با علت‌های قلبی یا خواب نیاز دارد."]
+    elif has("awakening.trigger=sleep_paralysis"):
+        parts = ["ناتوانی گذرای حرکت همراه هوشیاری هنگام بیداری، فلج خواب را در افتراق قرار می‌دهد؛ علت هنوز قطعی نیست."]
+    elif has("awakening.trigger=confused_arousal"):
+        parts = ["بیداری ناقص همراه گیجی، پاراسومنیا را در افتراق قرار می‌دهد؛ تشنج و سایر علت‌ها هنوز باید بررسی شوند."]
     elif disorder == CriteriaState.MET:
         parts = ["معیارهای اختلال پانیک در داده‌های تأییدشده برقرارند. یافته‌های جسمانی مرتبط مستقلاً بررسی می‌شوند."]
     else:
@@ -380,20 +419,16 @@ def _diagnostic_statements(kb: KnowledgeBase, session: Session, facts: F.FactSet
     patient_summary = parts[0]
     if must:
         parts.append("باید رد شود: " + "؛ ".join(d["text"] for d in must) + ".")
-    if others:
-        parts.append("سایر افتراق‌ها: " + "؛ ".join(f"{d['text']} ({d['tier_fa']})" for d in others) + ".")
-    lowered = []
-    for d in diff:
-        downs = [m for m in d["movement"] if m["direction"] == "down"]
-        if d["status"] == "considered_less_likely" and downs:
-            strongest = min(downs, key=lambda m: m["ratio"])
-            question = kb.question(strongest["observation"][2:])
-            lowered.append(f"{d['text'].split(' (')[0]} (با پاسخ «{question.short_fa}»)")
-    if lowered:
-        parts.append("بررسی و کم‌احتمال شد: " + "؛ ".join(lowered[:5]) + ".")
-    strong = [d["hypothesis"] for d in listed if d["tier"] in ("moderate", "high")]
-    if "npa" in strong and len(strong) > 1:
-        parts.append("این علل می‌توانند هم‌زمان با پانیک وجود داشته باشند (مثلاً پانیک همراه آپنه‌ی خواب).")
+    supported = [d for d in diff if d["evidence_supported"]]
+    if supported:
+        parts.append(
+            "افتراق‌های دارای سرنخ یا عامل خطر ثبت‌شده (نه تشخیص قطعی): " + "؛ ".join(d["text"] for d in supported) + "."
+        )
+    if len(supported) > 1:
+        parts.append("این موارد می‌توانند هم‌زمان وجود داشته باشند؛ رتبهٔ عددی به معنای اثبات علت نیست.")
+    unresolved = [d for d in others if d not in supported]
+    if unresolved:
+        parts.append("سایر افتراق‌های حل‌نشده: " + "؛ ".join(d["text"] for d in unresolved) + ".")
     out.insert(
         0,
         _claim(
@@ -405,8 +440,10 @@ def _diagnostic_statements(kb: KnowledgeBase, session: Session, facts: F.FactSet
                 dict.fromkeys(
                     [
                         *top["evidence"],
-                        *(ref for d in must + others for ref in d["evidence"]),
+                        *(ref for d in must + others + supported for ref in d["evidence"]),
                         *(["AASM-2017-OSA.s1"] if has("sleep_breathing_clue") else []),
+                        *(["SLEEP-PARALYSIS-2016.s1"] if has("awakening.trigger=sleep_paralysis") else []),
+                        *(["NREM-PARASOMNIA-2023.s1"] if has("awakening.trigger=confused_arousal") else []),
                         "NHS-CONFUSION.s1",
                         "NICE-CG109.s8",
                         "AAFP-2022-ANXIETY.s2",
@@ -540,8 +577,19 @@ def _lab_claims(session: Session) -> list[dict]:
     if session.labs is None:
         return []
     findings = session.labs.findings()
+    limitation = _claim(
+        "LAB-PANEL-LIMITATIONS",
+        "lab_finding",
+        "این پنل جایگزین ECG، قند خون هنگام علائم یا آزمایش هدفمند TSH نیست و آریتمی، تشنج، آپنه خواب یا علت پانیک را رد یا تأیید نمی‌کند.",
+        "آزمایش‌های هدفمند بر اساس شرح حال، معاینه و یافته‌های اولیه انتخاب می‌شوند؛ زمان نمونه‌گیری و محدوده مرجع باید بازبینی شوند.",
+        ["AAFP-2023-SYNCOPE.s2", "NICE-CG109.s9", "NICE-NG145.s1"],
+        ["L:panel"],
+        rule_id="lab-thresholds",
+        status="observed",
+    )
     if not findings:
         return [
+            limitation,
             _claim(
                 "LAB-NORMAL",
                 "lab_finding",
@@ -551,7 +599,7 @@ def _lab_claims(session: Session) -> list[dict]:
                 ["L:panel"],
                 rule_id="lab-thresholds",
                 status="observed",
-            )
+            ),
         ]
     return [
         _claim(
@@ -578,7 +626,7 @@ def _lab_claims(session: Session) -> list[dict]:
             extra={"lab_category": f.category, "analytes": list(f.analytes), "severity": f.severity},
         )
         for f in findings
-    ]
+    ] + [limitation]
 
 
 def _evidence_section(kb: KnowledgeBase, cited: set[str]) -> dict:
@@ -623,11 +671,16 @@ def _verify(report: dict, kb: KnowledgeBase) -> None:
             "impression-from-ranking",
             "lab-thresholds",
             f"bayes-rank:{kb.version}",
+            differential.MODEL_ID,
         }
     )
     for claim in report["claims"]:
         if claim["rule_id"] not in rule_ids or not claim["observations"]:
             raise ReportError(f"{claim['id']} has an unknown rule ID or lacks observations")
+        if any(
+            not set(row["observations"]) <= set(claim["observations"]) for row in claim.get("compatibility_trace", [])
+        ):
+            raise ReportError(f"{claim['id']} has unresolved compatibility trace")
         if not claim["evidence"]:
             raise ReportError(f"{claim['id']} has no evidence")
         missing = set(claim["evidence"]) - refs
@@ -686,7 +739,14 @@ def _clinical_fingerprint(report: dict) -> str:
     claims = [{key: value for key, value in claim.items() if key != "review"} for claim in report["claims"]]
     content = {
         key: report[key]
-        for key in ("knowledge_base", "observations", "urgency", "clinical_assessment", "derived_facts")
+        for key in (
+            "knowledge_base",
+            "observations",
+            "urgency",
+            "clinical_assessment",
+            "derived_facts",
+            "inference_assessment",
+        )
     }
     content["claims"] = claims
     content["safety_trace"] = [
@@ -754,6 +814,7 @@ def build_report(
         "observations": _observations(kb, session),
         "session_inputs": {
             "prior_profile": session.prior_profile,
+            "inference_model": bayes.MODEL_ID,
             "context": session.context.model_dump(mode="json"),
             "labs": session.labs.values()
             | {"observations": [row.model_dump(mode="json") for row in session.labs.observations]}
@@ -767,6 +828,16 @@ def build_report(
         "limitations_fa": LIMITATIONS_FA,
         "trace": deepcopy(session.trace),
         "ranking_sensitivity": bayes.sensitivity(session),
+        "inference_assessment": {
+            "model_id": bayes.MODEL_ID,
+            "prior_profile": session.prior_profile,
+            "calibrated": False,
+            "planning_weights_are_disease_probabilities": False,
+            "planning_top_candidates": bayes.top_candidates(session.posterior),
+            "compatibility_policy_id": differential.MODEL_ID,
+            "supported_candidates": sorted(d["hypothesis"] for d in diff if d["evidence_supported"]),
+            "etiology_confirmed_by_ranking": False,
+        },
         "finding_status": finding_status(session),
         "lab_screening_unvalidated": [f.__dict__ for f in session.labs.findings()] if session.labs else [],
         "question_budget_semantics": "one question per independently answered part",
@@ -888,6 +959,8 @@ def replay_report(report: dict, kb: KnowledgeBase) -> dict:
     from ..engine.clinical import ClinicalContext
 
     technical_audit(report, kb)
+    if report.get("session_inputs", {}).get("inference_model") != bayes.MODEL_ID:
+        raise ReportError("Inference model differs; replay with the matching historical release")
     events = report["trace"]
     additions = [event for event in events if event["event"] == "clinical_observation_recorded"]
     inputs = report["session_inputs"]

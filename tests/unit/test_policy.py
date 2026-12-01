@@ -53,6 +53,7 @@ def test_bayes_update_direction(kb):
     q = kb.question("awakening")
     after = bayes.update(d, bayes.answer_factors(q, {"trigger": ("choking",)}, d))
     assert after["sleep_breathing"] > 2 * d["sleep_breathing"]
-    assert after["npa"] < d["npa"]
+    # Direction of comparative evidence is invariant to the neutral starting mix.
+    assert after["sleep_breathing"] / after["npa"] > d["sleep_breathing"] / d["npa"]
     unknown = bayes.answer_factors(kb.question("duration"), {"length": ("unknown",)}, d)
     assert unknown is None

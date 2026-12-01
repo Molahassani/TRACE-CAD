@@ -51,23 +51,21 @@ class Session:
     gate: dict | None = None
     planning_mode: str = "focused"
     context: ClinicalContext = field(default_factory=ClinicalContext)
-    prior_profile: str = "vignette"
+    prior_profile: str = bayes.DEFAULT_PRIOR
 
     def __post_init__(self) -> None:
         if self.planning_mode not in ("focused", "adaptive", "greedy", "fixed"):
             raise ValueError("Invalid planning mode")
-        if self.prior_profile not in {"vignette", "uniform_comparator"}:
+        if self.prior_profile not in bayes.PRIOR_PROFILES:
             raise ValueError("Invalid prior profile")
         if not self.posterior:
-            self.posterior = (
-                dict.fromkeys(self.kb.hypothesis_ids, 1 / len(self.kb.hypotheses))
-                if self.prior_profile == "uniform_comparator"
-                else bayes.prior(self.kb)
-            )
+            self.posterior = bayes.prior(self.kb, self.prior_profile)
         if self.strategy not in ("interview", "lab"):
             raise ValueError("strategy must be 'interview' or 'lab'")
         decision = policy.strategy_gate(self.kb, self.posterior)
         self.gate = decision.as_dict()
+        self.gate["prior_profile"] = self.prior_profile
+        self.gate["inference_model"] = bayes.MODEL_ID
         self.gate["applied"] = self.strategy
         self.gate["override"] = self.strategy != decision.chosen
         self._log("strategy_gate", **self.gate)
@@ -240,6 +238,8 @@ class Session:
             raw_text=raw_text,
             interpretation=interpretation,
             top_after=[hid for hid, _ in bayes.ranked(self.posterior)[:3]],
+            score_factors=factors,
+            inference_model=bayes.MODEL_ID,
         )
         if self._check_safety(outcome) == "emergency":
             self._finish("safety_stop")

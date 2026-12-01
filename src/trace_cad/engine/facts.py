@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
-from .bayes import TIER_ORDER, tier
+from .bayes import TIER_ORDER, tier, top_candidates
 from .case import BASE_FACTS
 from .clinical import ClinicalContext, CriteriaState, FindingState, merge_findings, panic_assessment
 from .kb import Condition, KnowledgeBase
@@ -74,6 +74,8 @@ def build(
         if value == FindingState.PRESENT:
             facts.derive(f"context.{key}", observations)
     has = facts.__contains__
+    if "awareness" in answers and "cardiac_risk" not in answers and not has("context.cardiac_history_screen_complete"):
+        facts.derive("cardiac_screen_unassessed", ["H1.near_loc", "M:cardiac_screen"])
     anemia_risks = [
         token
         for token in (
@@ -198,8 +200,9 @@ def build(
     if facts.clinical["pharmacotherapy_eligibility"] == CriteriaState.MET:
         facts.derive("panic_pharmacotherapy_eligible", facts.derivations["panic_disorder_established"])
 
-    top = max(posterior, key=posterior.get)
-    facts.tokens.add(f"top:{top}")
+    leaders = top_candidates(posterior)
+    if len(leaders) == 1:
+        facts.tokens.add(f"top:{leaders[0]}")
     for h, p in posterior.items():
         facts.tokens.add(f"tier:{h}={tier(p)}")
     if (
@@ -213,6 +216,8 @@ def build(
                 "palpitation_first",
                 "seizure_feature_present",
                 "sleep_breathing_clue",
+                "awakening.trigger=sleep_paralysis",
+                "awakening.trigger=confused_arousal",
                 "tloc_reported",
                 "safety.ecg_abnormal",
                 "safety.current_danger",

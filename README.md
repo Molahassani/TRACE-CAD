@@ -1,4 +1,4 @@
-# TRACE-CAD 8.0.2 — Case-specific traceable clinical decision support
+# TRACE-CAD 8.0.4 — Case-specific traceable clinical decision support
 
 [گزارش جامع فارسی برای ارائه و داوری](docs/project-report.fa.html) شامل شرح حال، مسیر شرطی بیمار، نقشهٔ کد، شواهد و نتایج ممیزی است.
 
@@ -66,10 +66,11 @@ flowchart TD
     P --> L[Constrained Planner]
     L --> Q[Question + structured or free-text response]
     Q --> I[Interpreter proposal + human confirmation]
-    I --> R[Update heuristic weights and rules]
+    I --> R[Shared report model + deterministic clinical rules]
     R --> E{Emergency or finished?}
     E -- No --> S
-    E -- Yes --> C[Traceable report + sensitivity analysis]
+    E -- Yes --> D[Independent evidence compatibility]
+    D --> C[Traceable report + sensitivity analysis]
     C --> A[Advisory critic + evidence verifier + annotation revision]
     A --> O[JSON / Markdown / HTML]
     X[Multi-source crawler + optional PMC full text] --> H[Human evidence review]
@@ -88,10 +89,20 @@ flowchart TD
 
 See [AUDIT.md](AUDIT.md), [Clinical logic](docs/CLINICAL_LOGIC.md), [Review protocol](docs/REVIEW_PROTOCOL.md). No formal clinician validation, calibrated likelihoods, clinical EVSI, judge rubric or validated diagnostic accuracy is claimed. No autonomous changes to medical rules. Some lab thresholds are general screening heuristics; extra raw panel values require local reference ranges and clinical interpretation. The current safety stop is deliberately conservative for this vignette, not a general syncope disposition guideline.
 
-This source archive excludes `.git`, build artifacts and caches. To retain your history, copy the source changes into your existing checkout, then inspect `git diff`, run tests, and commit. Choose an appropriate licence before public distribution. Never commit patient data, API keys or literature cache.
+For repository maintenance and release steps see [GitHub handoff](docs/GITHUB_HANDOFF.md). Choose an appropriate licence before public distribution. Never commit patient data, API keys or literature cache.
 
 ### Planning and evaluation
 
 The default patient workflow counts each independently answered part, and stops immediately for ongoing confusion. The displayed English handout uses the initial history only. In the report tab a clinician can record a diagnosis grade (−2 to +2), action credit (0 to 10), and an explicit deduction for unnecessary actions, with claim IDs and a written rationale. The form exports separately against the report checksum. No grade is assigned before review. The report field `model_execution` records successful structured replies and failed calls. A selected model name alone is insufficient evidence of a model run.
 
 All planning modes charge each independent answer. The default focused planner compares feasible questions using a bounded forecast of ranking, safety and action changes. Mandatory safety screens run first. The 60-scenario development pilot compares focused and fixed planning. Optional `pilot --provider haiku --provider gemma` adds the assisted workflows and raw models given the same observed input from each assisted interview. The anti-anchoring comparison keeps heuristic scores distinct from visible clinical priorities. Clinical adjudication and validation require independent data and reviewers. See the [research release audit](docs/V8_ACCEPTANCE.md).
+
+
+### Inference maintenance 8.0.4
+
+- Default neutral prior; historical vignette prior retained only for comparison. No disease probability is claimed.
+- Shared normalized reported-answer model; exact one-step forecast, bounded selective continuation and deterministic safety overrides. Unknown/conflicting answers remain neutral.
+- Independent, non-exclusive evidence compatibility with explicit risk factors, observed clues and opposing criteria; not derived from the display rank.
+- Offline calibration evaluator (not deployed); development/held-out patient-disjoint splits and explicit single-leading-explanation target.
+
+See [inference specification](docs/INFERENCE_MODEL.md), [8.0.4 change log](docs/PATCH_8.0.4.md), [calibration protocol](docs/CALIBRATION_PROTOCOL.md), [test results](docs/TEST_RESULTS.txt), and [historical 8.0.3 patch](docs/PATCH_8.0.3.md). The raw heuristic remains imperfect and calibration is pending independent data. Earlier acceptance reports are historical; no live provider success is recorded.

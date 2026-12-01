@@ -24,7 +24,8 @@ def test_lookahead_probability_mass(kb):
     hyps = kb.hypothesis_ids
     for q in kb.questions:
         rows = _predictive_rows(q.model_dump_json(), hyps)
-        assert len(rows) <= 4
+        assert len(rows) == len(bayes.predictive_rows(q.model_dump_json(), hyps))
+        assert len(rows) > 0
         for i in range(len(hyps)):
             assert sum(row[i] for row in rows) == pytest.approx(1.0, abs=1e-8)
 

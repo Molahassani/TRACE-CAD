@@ -34,7 +34,15 @@ DERIVED_QUESTIONS = {
     "palpitation_first": "cardiac_risk",
 }
 UNINFORMATIVE = {"unknown", "unsure", "conflicting"}
-SAFETY_DEFERRED = {"P2-AMBULATORY-ECG", "P2-PANIC", "P2-PANIC-CBT", "P2-PANIC-MEDICATION", "P3-FOLLOWUP"}
+SAFETY_DEFERRED = {
+    "P2-AMBULATORY-ECG",
+    "P2-PANIC",
+    "P2-PANIC-CBT",
+    "P2-PANIC-MEDICATION",
+    "P2-MENTAL-HEALTH-ASSESSMENT",
+    "P2-PARASOMNIA",
+    "P3-FOLLOWUP",
+}
 RHYTHM_CLUES = (
     "tloc_reported",
     "palpitation_first",
@@ -114,6 +122,9 @@ def _actions(
             status, support = "contraindicated", ("context.ssri_contraindicated",)
         elif disposition.level == "emergency" and rule.id in SAFETY_DEFERRED:
             status, support = "deferred_for_safety", (*met, *F.supporting(disposition.when, facts))
+        elif rule.id == "P2-THYROID" and met == ("context.unexplained_anxiety_after_initial_assessment",):
+            # NG145 recommends considering testing, not automatic ordering.
+            status, support = "pending_assessment", met
         elif active:
             status, support = "required_now", met
         elif medication and "safety.ssri_contraindicated" in facts:

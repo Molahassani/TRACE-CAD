@@ -139,6 +139,12 @@
       verification: secondary
       text: High-risk patients whose presentation suggests arrhythmic syncope may need immediate in-hospital rhythm monitoring.
 
+    - id: s5
+      locator: Section 4.1.2 and Table 7 (management of high-risk syncope)
+      verification: page
+      original_url: https://academic.oup.com/eurheartj/article/39/21/1883/4939241
+      text: High-risk syncope requires rapid intensive evaluation; ED observation or fast-track syncope assessment may be appropriate, with admission when indicated.
+
 - id: AAFP-2023-SYNCOPE
   title: "Syncope: Evaluation and Differential Diagnosis"
   publisher: American Family Physician 2023;108(5):454-463
@@ -201,8 +207,7 @@
       locator: "Diagnosis (DSM-5-TR criteria table)"
       verification: page
       text: >-
-        Panic attacks must not be attributable to a substance or medication or
-        to another medical condition such as hyperthyroidism.
+        For a diagnosis of panic disorder, the disturbance must not be attributable to a substance, medication or another medical condition such as hyperthyroidism.
     - id: s2
       locator: "Diagnosis"
       verification: page
@@ -345,6 +350,25 @@
       text: >-
         After starting medication, review efficacy and side effects within 2
         weeks and again at 4, 6 and 12 weeks.
+
+    - id: s7
+      locator: Recommendations 1.3.3–1.3.4 (comorbidity and assessment priorities)
+      verification: page
+      text: Assess comorbid depression and substance misuse in panic disorder and agree priorities for assessment and treatment.
+
+- id: NICE-NG145
+  title: Thyroid disease assessment and management
+  publisher: NICE clinical guideline NG145
+  year: 2019
+  updated: 2023
+  kind: guideline
+  url: https://www.nice.org.uk/guidance/ng145/chapter/recommendations
+  statements:
+    - id: s1
+      locator: Recommendation 1.2.3
+      verification: page
+      recommendation_strength: consider
+      text: Consider thyroid dysfunction testing in people with depression or unexplained anxiety.
 
 - id: AASM-2017-OSA
   title: "Clinical Practice Guideline for Diagnostic Testing for Adult Obstructive Sleep Apnea"
@@ -739,3 +763,29 @@
       locator: Table 2, classification of hypernatremia by serum sodium concentration
       verification: page
       text: Severe hypernatremia is classified as serum sodium above 155 mmol/L (Table 2).
+
+- id: NREM-PARASOMNIA-2023
+  title: Diagnosis and Management of NREM Sleep Parasomnias in Children and Adults
+  publisher: Diagnostics
+  year: 2023
+  kind: review
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10093221/
+  pmid: "37046480"
+  statements:
+    - id: s1
+      locator: Clinical features and video-polysomnography sections
+      verification: page
+      text: Confusional arousals are disorders of arousal from NREM sleep. Atypical or frequent episodes and suspected other sleep disorders can warrant specialist assessment and video-polysomnography.
+
+- id: SLEEP-PARALYSIS-2016
+  title: A clinician's guide to recurrent isolated sleep paralysis
+  publisher: Neuropsychiatric Disease and Treatment
+  year: 2016
+  kind: review
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4958367/
+  pmid: "27486325"
+  statements:
+    - id: s1
+      locator: Clinical presentation and assessment / differential diagnosis
+      verification: page
+      text: Sleep paralysis involves transient inability to move with preserved awareness at sleep onset or awakening; other sleep disorders, medication and substance effects should be considered before labeling it isolated.

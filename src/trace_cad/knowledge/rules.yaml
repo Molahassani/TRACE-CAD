@@ -18,9 +18,23 @@ disposition:
     urgency: emergency_now
     max_hours: 0
     label_fa: برای غش در حالت درازکش یا حین فعالیت همین حالا با اورژانس محلی تماس بگیرید
-    when: {any: [safety.tloc_supine, safety.tloc_exertion]}
+    when:
+      any: [safety.tloc_supine, safety.tloc_exertion]
+      none: [context.high_risk_tloc_recent_fully_recovered]
     rationale_fa: قطع واقعی هوشیاری در یکی از این دو وضعیت در راهنمای تریاژ عمومی NHS از نشانه‌های تماس فوری است. بیدار شدن شبانه با احساس غش به‌تنهایی این شرط را برقرار نمی‌کند.
     evidence: [NHS-FAINT.s1]
+  - id: DISP-HIGH-RISK-FAINT-RESOLVED
+    level: emergency
+    urgency: emergency_same_day
+    max_hours: 24
+    local_policy: true
+    label_fa: ارزیابی فوری بیمارستانی امروز برای غش پرخطر اخیر
+    when:
+      all: [context.high_risk_tloc_recent_fully_recovered]
+      any: [safety.tloc_supine, safety.tloc_exertion]
+    rationale_fa: >-
+      پزشک بهبود کامل پس از رویداد اخیر را ثبت کرده است. غش حین فعالیت یا درازکش همچنان پرخطر است؛ ارزیابی فوری همان روز سیاست احتیاطی این پرونده است. با علائم خطر فعلی، مسیر تماس فوری مقدم است.
+    evidence: [ESC-2018-SYNCOPE.s1, ESC-2018-SYNCOPE.s5]
   - id: DISP-INCOMPLETE-RECOVERY
     level: emergency
     urgency: emergency_now
@@ -183,8 +197,8 @@ disposition:
     max_hours: 24
     local_policy: true
     label_fa: امروز برای بررسی حضوری تماس بگیرید
-    when: {all: [lab_route_selected]}
-    rationale_fa: در مسیر تک‌سؤالی سابقهٔ قلبی هنوز بررسی نشده است. نتیجهٔ پنل علت حمله و گیجی را تعیین نمی‌کند. زمان‌بندی با توجه به تکرار حملات انتخاب شده است.
+    when: {all: [cardiac_screen_unassessed]}
+    rationale_fa: سابقهٔ قلبی هنوز بررسی نشده است. پاسخ‌های فعلی یا نتیجهٔ پنل علت حمله و گیجی را تعیین نمی‌کنند. زمان‌بندی با توجه به تکرار حملات انتخاب شده است.
     evidence: [NICE-CG109.s8, NICE-CG109.s1, NICE-CG113.s1]
   - id: DISP-CARDIAC-UNKNOWN
     level: prompt
@@ -222,12 +236,12 @@ plan:
     title_fa: ارزیابی بالینی اولیه
     text_fa: >-
       شرح حال تکمیلی (در صورت امکان از همسر/هم‌اتاقی به‌عنوان شاهد)، علائم حیاتی
-      و در صورت تناسب بالینی فشار خون خوابیده و ایستاده، معاینه‌ی قلبی‌عروقی (سوفل، علائم نارسایی
+      بازبینی سن، بیماری‌های زمینه‌ای، داروها، مواد و قطع اخیر آنها، و در صورت تناسب بالینی فشار خون خوابیده و ایستاده، معاینه‌ی قلبی‌عروقی (سوفل، علائم نارسایی
       قلب) و عصبی.
     rationale_fa: >-
       ارزیابی اولیه‌ی هر احساس غش/اختلال هوشیاری شامل شرح حال شاهد، علائم حیاتی،
       فشار وضعیتی و معاینه است؛ پرسنکوپ مثل سنکوپ ارزیابی می‌شود.
-    evidence: [NICE-CG109.s1, AAFP-2023-SYNCOPE.s1, AAFP-2017-SYNCOPE.s1]
+    evidence: [NICE-CG109.s1, AAFP-2023-SYNCOPE.s1, AAFP-2017-SYNCOPE.s1, NICE-CG113.s2]
     when: {}
   - id: P1-ECG
     step: 1
@@ -351,12 +365,12 @@ plan:
     step: 2
     title_fa: آزمایش هدفمند تیروئید
     text_fa: >-
-      بررسی TSH و در صورت اندیکاسیون T4 آزاد با توجه به سابقه تیروئید، معاینه و داروها.
+      بررسی TSH و در صورت اندیکاسیون T4 آزاد با توجه به سابقه تیروئید، معاینه و داروها؛ در اضطراب بدون علت مشخص پس از ارزیابی اولیه نیز آزمایش تیروئید مدنظر قرار گیرد.
     rationale_fa: پرکاری تیروئید از تقلیدکننده‌های شناخته‌شده‌ی پانیک است و معیار تشخیص، رد علت طبی را لازم دارد.
-    evidence: [AAFP-2022-ANXIETY.s1, AAFP-2022-ANXIETY.s3, MERCK-PANIC.s1]
+    evidence: [AAFP-2022-ANXIETY.s1, AAFP-2022-ANXIETY.s3, MERCK-PANIC.s1, NICE-NG145.s1]
     when:
-      any: [background.conditions=thyroid, context.thyroid_suspected]
-    branch_fa: اگر سابقه یا علائم پرکاری تیروئید (کاهش وزن، عدم تحمل گرما، لرزش) وجود دارد ← TSH.
+      any: [background.conditions=thyroid, context.thyroid_suspected, context.unexplained_anxiety_after_initial_assessment]
+    branch_fa: اگر سابقه یا علائم بیماری تیروئید وجود دارد یا اضطراب پس از ارزیابی اولیه بدون علت روشن می‌ماند ← بررسی هدفمند تیروئید مدنظر قرار گیرد.
   - id: P2-RENAL-REVIEW
     step: 2
     title_fa: بازبینی نتیجهٔ کلیه
@@ -400,6 +414,14 @@ plan:
     evidence: [AAO-2017-BPPV.s1]
     when: {all: [positional_vertigo_pattern]}
     branch_fa: اگر سرگیجه چرخشی و با غلت زدن است ← دیکس-هالپایک و مانور Epley.
+  - id: P2-PARASOMNIA
+    step: 2
+    title_fa: افتراق پاراسومنیا و فلج خواب
+    text_fa: ویژگی‌های بیداری، یادآوری، مدت، توانایی حرکت، علائم روزانه و شرح شاهد را بررسی کنید؛ بیداری همراه گیجی و فلج خواب تشخیص‌های احتمالی‌اند، نه قطعی. در الگوی غیرمعمول یا شک به تشنج یا سایر اختلالات خواب، ارزیابی تخصصی و تست هدفمند مدنظر است.
+    rationale_fa: بیداری ناقص همراه گیجی با پاراسومنیا سازگار است و ناتوانی گذرای حرکت همراه آگاهی می‌تواند با فلج خواب سازگار باشد؛ علل مهم دیگر باید بررسی شوند.
+    evidence: [NREM-PARASOMNIA-2023.s1, SLEEP-PARALYSIS-2016.s1]
+    when: {any: [awakening.trigger=sleep_paralysis, awakening.trigger=confused_arousal]}
+    branch_fa: اگر بیداری ناقص همراه گیجی یا ناتوانی موقت حرکت هنگام بیداری مطرح باشد، پاراسومنیا یا فلج خواب بررسی شود.
   - id: P2-PANIC
     step: 2
     title_fa: ارزیابی علت الگوی پانیک
@@ -410,6 +432,14 @@ plan:
     evidence: [NICE-CG113.s1, DSM5TR-PANIC.s1, DSM5TR-PANIC.s2]
     when: {any: [panic_pathway_active]}
     branch_fa: پس از تکمیل معیارهای علامتی، علت جسمانی، دارویی و روان‌پزشکی در ارزیابی حضوری بررسی شود.
+  - id: P2-MENTAL-HEALTH-ASSESSMENT
+    step: 2
+    title_fa: ارزیابی سلامت روان و اختلالات همراه
+    text_fa: در ویزیت، شدت علائم و تأثیر بر عملکرد، افسردگی، مصرف مواد و در صورت نگرانی بالینی خطر خودآسیبی را مستقیماً بررسی کنید. ابزار استاندارد مناسب در صورت نیاز مکمل ارزیابی بالینی است.
+    rationale_fa: اختلالات همراه در انتخاب درمان پانیک اهمیت دارند؛ ارزیابی خطر خودآسیبی در صورت نگرانی بالینی یک تصمیم ایمنی است، نه تشخیص با پرسشنامه.
+    evidence: [NICE-CG113.s7, NICE-NG225.s1]
+    when: {any: [panic_pathway_active, panic_disorder_established, context.mental_health_concern]}
+    branch_fa: در صورت حمایت از الگوی پانیک یا نگرانی سلامت روان، ارزیابی سلامت روان در ویزیت تکمیل شود.
   - id: P2-PANIC-CBT
     step: 2
     title_fa: بررسی گزینه‌های روان‌درمانی

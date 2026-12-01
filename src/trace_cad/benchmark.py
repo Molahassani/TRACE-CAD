@@ -115,7 +115,7 @@ SCENARIOS = (
 
 
 def scenario_report(
-    scenario: Scenario, mode: str, planner=None, critic=None, provider=None, *, prior_profile="vignette"
+    scenario: Scenario, mode: str, planner=None, critic=None, provider=None, *, prior_profile="neutral"
 ) -> dict:
     session = Session(
         strategy="lab" if scenario.labs is not None else "interview",

@@ -26,6 +26,19 @@ STEP_FA = {1: "گام ۱ — ارزیابی اولیه", 2: "گام ۲ — شا�
 _FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
+COMPATIBILITY_FA = {
+    "compatible_phenotype_or_clue": "الگو یا سرنخ سازگار",
+    "risk_factor_only": "فقط عامل خطر",
+    "opposing_clue": "شاهد مخالف معیار",
+    "mixed": "شواهد متعارض",
+    "unresolved": "در دست بررسی",
+}
+
+
+def compatibility_label(claim):
+    return COMPATIBILITY_FA.get(claim.get("evidence_compatibility"), "در دست بررسی")
+
+
 def fa_digits(value) -> str:
     return str(value).translate(_FA_DIGITS)
 
@@ -94,7 +107,7 @@ def to_markdown(report: dict) -> str:
         lines.append(f"- **{claim['title']}:** {claim['text']}  `[{', '.join(claim['evidence'])}]`")
     lines += ["", "## تشخیص‌های افتراقی", "", "| ترتیب بررسی | تشخیص | وضعیت |", "|---|---|---|"]
     for claim in _by_kind(report, "differential"):
-        state = "سرنخ ثبت شده" if claim.get("compatibility") == "supporting_clues" else "در دست بررسی"
+        state = compatibility_label(claim)
         lines.append(f"| {fa_digits(claim['rank'])} | {claim['text']} | {state} |")
     lines += ["", "## فوریت"]
     for claim in _by_kind(report, "disposition"):
@@ -187,7 +200,7 @@ def to_html(report: dict) -> str:
         out.append(f"<div class='card'><b>{e(c['title'])}:</b> {e(c['text'])}<br><small>{refs(c)}</small></div>")
     out.append("<h2>تشخیص‌های افتراقی</h2><table><tr><th>ترتیب بررسی</th><th>تشخیص</th><th>وضعیت</th></tr>")
     for c in _by_kind(report, "differential"):
-        status = "سرنخ ثبت شده" if c.get("compatibility") == "supporting_clues" else "در دست بررسی"
+        status = compatibility_label(c)
         out.append(f"<tr><td>{fa_digits(c['rank'])}</td><td>{e(c['text'])}</td><td>{status}</td></tr>")
     out.append("</table><h2>قدم‌های بعدی</h2>")
     for step in (1, 2, 3):

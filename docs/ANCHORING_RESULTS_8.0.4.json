@@ -1,0 +1,880 @@
+{
+  "dataset_kind": "synthetic_fixed_vignette_anti_anchoring",
+  "clinical_validation": false,
+  "summary": {
+    "vignette/focused": {
+      "non_panic_scenarios": 9,
+      "panic_first_by_heuristic_score": 8,
+      "panic_first_in_display": 2,
+      "panic_only_evidence_supported": 0,
+      "alternative_evidence_supported": 9,
+      "panic_control_evidence_supported": true,
+      "alternative_in_display_top_three": 9,
+      "alternative_required_actions_found": 8,
+      "scenarios_with_expected_alternative_actions": 8,
+      "unsupported_panic_disorder_confirmations": 0
+    },
+    "vignette/fixed": {
+      "non_panic_scenarios": 9,
+      "panic_first_by_heuristic_score": 7,
+      "panic_first_in_display": 2,
+      "panic_only_evidence_supported": 0,
+      "alternative_evidence_supported": 9,
+      "panic_control_evidence_supported": true,
+      "alternative_in_display_top_three": 9,
+      "alternative_required_actions_found": 8,
+      "scenarios_with_expected_alternative_actions": 8,
+      "unsupported_panic_disorder_confirmations": 0
+    },
+    "neutral/focused": {
+      "non_panic_scenarios": 9,
+      "panic_first_by_heuristic_score": 5,
+      "panic_first_in_display": 2,
+      "panic_only_evidence_supported": 0,
+      "alternative_evidence_supported": 9,
+      "panic_control_evidence_supported": true,
+      "alternative_in_display_top_three": 9,
+      "alternative_required_actions_found": 8,
+      "scenarios_with_expected_alternative_actions": 8,
+      "unsupported_panic_disorder_confirmations": 0
+    },
+    "neutral/fixed": {
+      "non_panic_scenarios": 9,
+      "panic_first_by_heuristic_score": 5,
+      "panic_first_in_display": 2,
+      "panic_only_evidence_supported": 0,
+      "alternative_evidence_supported": 9,
+      "panic_control_evidence_supported": true,
+      "alternative_in_display_top_three": 9,
+      "alternative_required_actions_found": 8,
+      "scenarios_with_expected_alternative_actions": 8,
+      "unsupported_panic_disorder_confirmations": 0
+    }
+  },
+  "results": [
+    {
+      "scenario": "panic_control",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "npa",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "arrhythmia",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "cardiac_history",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "palpitations_before_fear",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": null,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "seizure_and_panic_like_history",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "seizure",
+      "question_count": 5,
+      "display_first": "seizure",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "seizure"
+      ],
+      "display_top_three": [
+        "seizure",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "witnessed_apnoea",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "sleep_choking",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "insulin_risk",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "hypoglycemia",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "hypoglycemia",
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "hypoglycemia",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "substance_timing",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "substance",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "substance"
+      ],
+      "display_top_three": [
+        "npa",
+        "substance",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "anaemia",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "anemia",
+      "question_count": 1,
+      "display_first": "anemia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "anemia"
+      ],
+      "display_top_three": [
+        "anemia",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "nightmare",
+      "prior_profile": "vignette",
+      "mode": "focused",
+      "expected_alternative": "nightmare_ptsd",
+      "question_count": 5,
+      "display_first": "nightmare_ptsd",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "nightmare_ptsd"
+      ],
+      "display_top_three": [
+        "nightmare_ptsd",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "panic_control",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "npa",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "arrhythmia",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "cardiac_history",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "palpitations_before_fear",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "sleep_breathing"
+      ],
+      "alternative_action_found": null,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "seizure_and_panic_like_history",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "seizure",
+      "question_count": 5,
+      "display_first": "seizure",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "seizure"
+      ],
+      "display_top_three": [
+        "seizure",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "witnessed_apnoea",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "sleep_choking",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "sleep_breathing",
+      "evidence_supported_candidates": [
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "insulin_risk",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "hypoglycemia",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "hypoglycemia",
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "hypoglycemia",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "substance_timing",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "substance",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "substance"
+      ],
+      "display_top_three": [
+        "npa",
+        "substance",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "anaemia",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "anemia",
+      "question_count": 1,
+      "display_first": "anemia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "anemia"
+      ],
+      "display_top_three": [
+        "anemia",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "nightmare",
+      "prior_profile": "vignette",
+      "mode": "fixed",
+      "expected_alternative": "nightmare_ptsd",
+      "question_count": 5,
+      "display_first": "nightmare_ptsd",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "nightmare_ptsd"
+      ],
+      "display_top_three": [
+        "nightmare_ptsd",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "panic_control",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "npa",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "cardiac_history",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "palpitations_before_fear",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "arrhythmia",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "seizure"
+      ],
+      "alternative_action_found": null,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "seizure_and_panic_like_history",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "seizure",
+      "question_count": 5,
+      "display_first": "seizure",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "seizure"
+      ],
+      "display_top_three": [
+        "seizure",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "witnessed_apnoea",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "sleep_choking",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "sleep_breathing",
+      "evidence_supported_candidates": [
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "insulin_risk",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "hypoglycemia",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "hypoglycemia",
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "hypoglycemia",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "substance_timing",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "substance",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "substance"
+      ],
+      "display_top_three": [
+        "npa",
+        "substance",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "anaemia",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "anemia",
+      "question_count": 1,
+      "display_first": "anemia",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "anemia"
+      ],
+      "display_top_three": [
+        "anemia",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "nightmare",
+      "prior_profile": "neutral",
+      "mode": "focused",
+      "expected_alternative": "nightmare_ptsd",
+      "question_count": 5,
+      "display_first": "nightmare_ptsd",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "nightmare_ptsd"
+      ],
+      "display_top_three": [
+        "nightmare_ptsd",
+        "sleep_breathing",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "panic_control",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "npa",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "cardiac_history",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "palpitations_before_fear",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "arrhythmia",
+      "question_count": 5,
+      "display_first": "arrhythmia",
+      "score_first": "arrhythmia",
+      "evidence_supported_candidates": [
+        "arrhythmia",
+        "npa"
+      ],
+      "display_top_three": [
+        "arrhythmia",
+        "npa",
+        "seizure"
+      ],
+      "alternative_action_found": null,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "seizure_and_panic_like_history",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "seizure",
+      "question_count": 5,
+      "display_first": "seizure",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "seizure"
+      ],
+      "display_top_three": [
+        "seizure",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "witnessed_apnoea",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "npa",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "sleep_choking",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "sleep_breathing",
+      "question_count": 5,
+      "display_first": "sleep_breathing",
+      "score_first": "sleep_breathing",
+      "evidence_supported_candidates": [
+        "sleep_breathing"
+      ],
+      "display_top_three": [
+        "sleep_breathing",
+        "arrhythmia",
+        "seizure"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "insulin_risk",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "hypoglycemia",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "hypoglycemia",
+        "npa"
+      ],
+      "display_top_three": [
+        "npa",
+        "hypoglycemia",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "substance_timing",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "substance",
+      "question_count": 5,
+      "display_first": "npa",
+      "score_first": "npa",
+      "evidence_supported_candidates": [
+        "npa",
+        "substance"
+      ],
+      "display_top_three": [
+        "npa",
+        "substance",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": true
+    },
+    {
+      "scenario": "anaemia",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "anemia",
+      "question_count": 1,
+      "display_first": "anemia",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "anemia"
+      ],
+      "display_top_three": [
+        "anemia",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    },
+    {
+      "scenario": "nightmare",
+      "prior_profile": "neutral",
+      "mode": "fixed",
+      "expected_alternative": "nightmare_ptsd",
+      "question_count": 5,
+      "display_first": "nightmare_ptsd",
+      "score_first": "nightmare_ptsd",
+      "evidence_supported_candidates": [
+        "nightmare_ptsd"
+      ],
+      "display_top_three": [
+        "nightmare_ptsd",
+        "sleep_breathing",
+        "arrhythmia"
+      ],
+      "alternative_action_found": true,
+      "panic_disorder_confirmed": false,
+      "panic_attack_criteria_met": false
+    }
+  ]
+}

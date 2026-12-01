@@ -23,7 +23,7 @@ DECISION_WEIGHT = 1.0  # design weight, not clinically elicited
 @dataclass(frozen=True)
 class Candidate:
     question_id: str
-    information_gain: float  # expected severity-weighted entropy reduction (bits)
+    information_gain: float  # expected severity-weighted entropy reduction (heuristic units)
     decision_value: float  # expected reduction in weighted ranking loss
     utility: float
     lookahead_value: float | None = None
@@ -43,6 +43,10 @@ class Candidate:
             "independent_answer_cost": self.cost,
             "simulated_safety_change": self.safety_value,
             "simulated_action_change": self.action_value,
+            "prediction_model": "reported-answer-v2",
+            "prediction_condition": "informative_modeled_answer",
+            "unknown_and_unmodeled_answers_have_no_numeric_update": True,
+            "prediction_is_calibrated": False,
         }
 
 
@@ -125,6 +129,12 @@ def legal_candidates(
         and len(kb.question("panic_features").parts) <= remaining
     ):
         return [evaluate_question(kb, "panic_features", dist, answers)], "targeted_panic_episode_criteria"
+    if (
+        answers["awakening"].get("trigger") in (("positional",), ("standing",), ("rolling",))
+        and "dizziness_quality" not in asked
+        and len(kb.question("dizziness_quality").parts) <= remaining
+    ):
+        return [evaluate_question(kb, "dizziness_quality", dist, answers)], "targeted_positional_history"
     ranked = [c for c in score(kb, dist, asked, answers) if c.utility >= MIN_UTILITY and c.cost <= remaining]
     if not ranked:
         return [], "no_question_changes_the_differential"
@@ -142,7 +152,7 @@ def legal_candidates(
     from .lookahead import plan
 
     values = plan(kb, dict(dist), [c.question_id for c in ranked], remaining, atomic=True)
-    ranked = [replace(c, lookahead_value=values[c.question_id], horizon=remaining) for c in ranked]
+    ranked = [replace(c, lookahead_value=values[c.question_id], horizon=min(remaining, 3)) for c in ranked]
     ranked.sort(key=lambda c: (-c.lookahead_value, -c.utility, c.question_id))
     return ranked[:top_k], "bounded_adaptive_lookahead"
 
@@ -156,7 +166,15 @@ def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | 
         ("cardiac_risk", True),
         ("seizure_signs", state in (("unsure",), ("delayed_recovery",), ("conflicting",))),
         ("awakening", True),
-        ("panic_features", trigger == ("sudden",)),
+        (
+            "panic_features",
+            trigger == ("sudden",)
+            or (
+                trigger in (("unknown",), ("conflicting",))
+                and state == ("aware",)
+                and answers.get("cardiac_risk", {}).get("risk") == ("none",)
+            ),
+        ),
         ("duration", trigger == ("choking",)),
         ("seizure_signs", trigger == ("choking",) and answers.get("duration", {}).get("length") == ("seconds",)),
         ("dizziness_quality", trigger in (("positional",), ("standing",), ("rolling",))),
@@ -179,9 +197,9 @@ def focused_candidates(kb, dist, answers, remaining, context: ClinicalContext | 
     for candidate in feasible:
         question = kb.question(candidate.question_id)
         safety_value = action_value = 0.0
-        # Count-band predictions do not identify specific symptoms. Only exact
-        # single-part categorical outcomes contribute to the rule-change term.
-        if len(question.parts) == 1 and question.parts[0].kind == "single":
+        # Count-band predictions do not identify specific symptoms. Exact
+        # single-part categorical/checklist outcomes contribute to rule changes.
+        if len(question.parts) == 1 and question.parts[0].kind in {"single", "multi"}:
             for answer, mass, after in outcomes(question, dist):
                 predicted = evaluate(kb, dict(answers) | {question.id: answer}, after, context=context)
                 safety_value += mass * abs(
@@ -220,6 +238,9 @@ class StrategyDecision:
     def as_dict(self) -> dict:
         return {
             "chosen": self.chosen,
+            "decision_method": "clinical_policy",
+            "utility_method": "severity_weighted_entropy_heuristic",
+            "utility_calibrated": False,
             "lab_panel_expected_gain_bits": round(self.lab_gain, 4),
             "questions_the_lab_route_would_replace": [
                 {"question_id": q, "expected_gain_bits": round(g, 4)} for q, g in self.replaced_question_gains

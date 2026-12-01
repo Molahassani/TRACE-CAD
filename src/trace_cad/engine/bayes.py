@@ -1,9 +1,9 @@
-"""Transparent Bayesian bookkeeping over the competing explanations.
+"""Uncalibrated categorical planning weights and a shared report-space model.
 
-This is deliberately simple: a categorical posterior over the hypotheses,
-updated by the likelihood tables in ``questions.yaml``. It ranks the
-differential and scores how informative each question is. It is not a
-calibrated probability model; reports show only tiers derived from it.
+The weights concern competing leading explanations, not marginal disease risks.
+Observed positive checklists are not exhaustive negatives. Forecasts and actual
+updates share the same normalized *reported-answer* model, conditional on an
+informative response. See docs/INFERENCE_MODEL.md for assumptions and limitations.
 """
 
 from __future__ import annotations
@@ -11,24 +11,36 @@ from __future__ import annotations
 import itertools
 import math
 from collections.abc import Iterable, Iterator, Mapping
+from functools import lru_cache
+from typing import TypeVar
 
 from .kb import KnowledgeBase, Part, Question
 
 Distribution = dict[str, float]
 Answer = Mapping[str, tuple[str, ...]]
+K = TypeVar("K")
 
 TIERS = (("high", 0.35), ("moderate", 0.15), ("low", 0.05), ("unlikely", 0.0))
 TIER_ORDER = {"unlikely": 0, "low": 1, "moderate": 2, "high": 3}
 TIER_FA = {"high": "وزن بالا", "moderate": "وزن متوسط", "low": "وزن کم", "unlikely": "وزن بسیار کم"}
 
 
-def prior(kb: KnowledgeBase) -> Distribution:
-    return normalise({h.id: h.prior for h in kb.hypotheses})
+MODEL_ID = "reported-answer-v2"
+DEFAULT_PRIOR = "neutral"
+PRIOR_PROFILES = ("neutral", "vignette", "uniform_comparator")
 
 
-def normalise(dist: Mapping[str, float]) -> Distribution:
+def prior(kb: KnowledgeBase, profile: str = DEFAULT_PRIOR) -> Distribution:
+    if profile == "vignette":
+        return normalise({h.id: h.prior for h in kb.hypotheses})
+    if profile in {"neutral", "uniform_comparator"}:
+        return dict.fromkeys(kb.hypothesis_ids, 1 / len(kb.hypotheses))
+    raise ValueError(f"Unknown prior profile: {profile}")
+
+
+def normalise(dist: Mapping[K, float]) -> dict[K, float]:
     total = sum(dist.values())
-    if total <= 0:
+    if not math.isfinite(total) or total <= 0 or any(v < 0 or not math.isfinite(v) for v in dist.values()):
         raise ValueError("Degenerate distribution")
     return {k: v / total for k, v in dist.items()}
 
@@ -47,37 +59,66 @@ def weighted_entropy(dist: Mapping[str, float], w: Mapping[str, float]) -> float
 
 
 # ----------------------------------------------------------- likelihood model
-def part_factor(part: Part, selected: tuple[str, ...], hypothesis: str) -> float | None:
-    """P(observed answer to this part | hypothesis), or None if uninformative."""
-    chosen = tuple(selected)
-    if not chosen or "conflicting" in chosen:
+def _report_class(part: Part, selected: tuple[str, ...]) -> tuple[str, ...] | None:
+    """Map an actual answer to a modeled class; unknown/unsupported stays neutral."""
+    if not selected or "conflicting" in selected:
         return None
     if part.kind == "single":
-        if chosen == ("lost_delayed_recovery",) and "lost_delayed_recovery" in part.option_ids:
-            return part.row(hypothesis)["lost"]
-        if chosen[0] in part.skip_update or chosen[0] in ("unknown", "unsure"):
+        if selected == ("lost_delayed_recovery",) and "lost_delayed_recovery" in part.option_ids:
+            return ("lost",)
+        if selected[0] in part.skip_update or selected[0] in ("unknown", "unsure"):
             return None
-        return part.row(hypothesis)[chosen[0]]
-    if part.unknown_option and part.unknown_option in chosen:
+        return selected
+    if part.unknown_option and part.unknown_option in selected:
         return None
-    present = set(chosen) - {part.none_option}
+    if part.none_option in selected:
+        return (part.none_option,)
     if part.kind == "count":
-        if present:
-            # A positive checklist is a lower bound, not an exhaustive denial.
-            return sum(
-                prob
-                for band, prob in part.row(hypothesis).items()
-                if any(part.band_for(n) == band for n in range(len(present), len(part.items) + 1))
-            )
-        return part.row(hypothesis)[part.band_for(0)]
-    factor = 1.0
-    for item in part.items:
-        p = part.item_probability(item, hypothesis)
-        if item in present:
-            factor *= p
-        elif part.none_option in chosen:
-            factor *= 1 - p
-    return factor
+        band = part.band_for(len(selected))
+        return (band,)
+    return tuple(i for i in part.items if i in selected)
+
+
+@lru_cache(maxsize=256)
+def _report_rows(serialized: str, hypothesis: str) -> dict[tuple[str, ...], float]:
+    """Normalized compatibility potentials over informative reported answers.
+
+    Equal base weight per positive checklist cardinality, shared over subsets.
+    No unselected item is encoded as absent. Normalization is a modeling
+    assumption, not a measured reporting distribution or clinical likelihood.
+    """
+    part = Part.model_validate_json(serialized)
+    if part.kind == "single":
+        potentials = {
+            (option,): part.row(hypothesis)[option]
+            for option in part.option_ids
+            if option not in part.skip_update and option not in ("unknown", "unsure")
+        }
+    elif part.kind == "count":
+        row = part.row(hypothesis)
+        potentials = {}
+        for band in part.bands:
+            key = (band.id,) if band.min else (part.none_option,)
+            # Positive report is a lower bound. Overlapping tail events are
+            # normalized into disjoint report classes rather than treated as
+            # probabilities of the latent exact count.
+            potentials[key] = sum(row[b.id] for b in part.bands if b.min >= band.min) if band.min else row[band.id]
+    else:
+        items = part.items
+        probs = {i: part.item_probability(i, hypothesis) for i in items}
+        potentials = {(part.none_option,): math.prod(1 - p for p in probs.values())}
+        for n in range(1, len(items) + 1):
+            base = 1 / math.comb(len(items), n)
+            for chosen in itertools.combinations(items, n):
+                potentials[chosen] = base * math.prod(probs[i] for i in chosen)
+    return normalise(potentials)
+
+
+def part_factor(part: Part, selected: tuple[str, ...], hypothesis: str) -> float | None:
+    key = _report_class(part, tuple(selected))
+    if key is None:
+        return None
+    return _report_rows(part.model_dump_json(), hypothesis)[key]
 
 
 def answer_factors(question: Question, answer: Answer, hypotheses: Iterable[str]) -> dict[str, float] | None:
@@ -102,60 +143,45 @@ def update(dist: Mapping[str, float], factors: Mapping[str, float] | None) -> Di
 
 
 # --------------------------------------------------- expected information gain
-def _part_outcomes(part: Part) -> Iterator[tuple[tuple[str, ...], dict]]:
-    """Enumerate informative outcomes of one part with P(outcome | h) tables.
+@lru_cache(maxsize=64)
+def predictive_rows(serialized: str, hypotheses: tuple[str, ...]) -> tuple:
+    """Exact informative report classes, with canonical count representatives.
 
-    Yields (selected option IDs, {hypothesis: probability}). For count parts a
-    band is represented by a canonical selection with that many items.
+    Returned rows are immutable tuples; count representatives are for inference
+    only and must never be treated as simulated clinical symptom identities.
     """
-    if part.kind == "single":
-        for option in part.option_ids:
-            if option not in part.skip_update:
-                yield (option,), {"__single__": option}
-        return
-    if part.kind == "count":
-        # For entropy and Bayes risk, all subsets in a band have identical
-        # likelihood by construction. No symptom-specific action is simulated.
-        for band in part.bands:
-            yield tuple(part.items[: band.min]) or (part.none_option or "",), {"__band__": band.id}
-        return
-    items = part.items
-    for mask in itertools.product((False, True), repeat=len(items)):
-        chosen = tuple(i for i, on in zip(items, mask, strict=True) if on)
-        yield chosen or ((part.none_option,) if part.none_option else ()), {"__multi__": frozenset(chosen)}
-
-
-def _outcome_probability(part: Part, spec: dict, hypothesis: str) -> float:
-    if "__single__" in spec:
-        return part.row(hypothesis)[spec["__single__"]]
-    if "__band__" in spec:
-        return part.row(hypothesis)[spec["__band__"]]
-    present = spec["__multi__"]
-    value = 1.0
-    for item in part.items:
-        p = part.item_probability(item, hypothesis)
-        value *= p if item in present else 1 - p
-    return value
+    question = Question.model_validate_json(serialized)
+    per_part = []
+    for part in question.parts:
+        tables = [_report_rows(part.model_dump_json(), h) for h in hypotheses]
+        rows = []
+        for key in tables[0]:
+            selected = key
+            if part.kind == "count" and key != (part.none_option,):
+                band = next(b for b in part.bands if b.id == key[0])
+                selected = tuple(part.items[: band.min])
+            rows.append((part.id, selected, tuple(table[key] for table in tables)))
+        per_part.append(rows)
+    return tuple(
+        (
+            tuple((row[0], row[1]) for row in combo),
+            tuple(math.prod(row[2][i] for row in combo) for i in range(len(hypotheses))),
+        )
+        for combo in itertools.product(*per_part)
+    )
 
 
 def outcomes(
     question: Question, dist: Mapping[str, float]
 ) -> Iterator[tuple[dict[str, tuple[str, ...]], float, Distribution]]:
-    """Every informative answer with its marginal probability and posterior."""
-    hyps = list(dist)
-    per_part = []
-    for part in question.parts:
-        rows = []
-        for selected, spec in _part_outcomes(part):
-            rows.append((part.id, selected, {h: _outcome_probability(part, spec, h) for h in hyps}))
-        per_part.append(rows)
-    for combo in itertools.product(*per_part):
-        likelihood = {h: math.prod(row[2][h] for row in combo) for h in hyps}
-        marginal = sum(dist[h] * likelihood[h] for h in hyps)
-        if marginal <= 1e-12:
+    """Every modeled report class: same update as an actual informative answer."""
+    hyps = tuple(dist)
+    for answer, likelihood in predictive_rows(question.model_dump_json(), hyps):
+        joint = tuple(dist[h] * factor for h, factor in zip(hyps, likelihood, strict=True))
+        marginal = sum(joint)
+        if marginal <= 0:
             continue
-        posterior = {h: dist[h] * likelihood[h] / marginal for h in hyps}
-        yield {row[0]: row[1] for row in combo}, marginal, posterior
+        yield dict(answer), marginal, {h: v / marginal for h, v in zip(hyps, joint, strict=True)}
 
 
 def expected_gain(kb: KnowledgeBase, question: Question, dist: Mapping[str, float]) -> float:
@@ -184,10 +210,16 @@ def ranked(dist: Mapping[str, float]) -> list[tuple[str, float]]:
     return sorted(dist.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+def top_candidates(dist: Mapping[str, float]) -> list[str]:
+    """An equal planning weight is not a unique leading explanation."""
+    highest = max(dist.values())
+    return sorted(h for h, p in dist.items() if math.isclose(p, highest, rel_tol=1e-10, abs_tol=1e-12))
+
+
 def sensitivity(session) -> dict:
     """Deterministic perturbations, not confidence intervals or calibration."""
     kb = session.kb
-    original = prior(kb)
+    original = prior(kb, session.prior_profile)
     results = []
     for focus in (None, *original):
         for power in (0.5, 1.0, 1.5):
@@ -200,8 +232,10 @@ def sensitivity(session) -> dict:
     return {
         "method": "one-at-a-time prior doubling; likelihood powers 0.5/1/1.5",
         "calibrated": False,
+        "model_id": MODEL_ID,
+        "prior_profile": session.prior_profile,
         "scenarios": len(results),
-        "top_candidates": sorted({ranked(d)[0][0] for d in results}),
+        "top_candidates": sorted({h for d in results for h in top_candidates(d)}),
         "rank_ranges": {
             h: [
                 min(r for d in results for r, (k, _) in enumerate(ranked(d), 1) if k == h),

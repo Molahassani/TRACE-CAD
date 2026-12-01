@@ -1,5 +1,7 @@
 # TRACE-CAD 8.0.1 research release review
 
+Historical 8.0.1 review; see [current patch](PATCH_8.0.4.md) and [test results](TEST_RESULTS.txt) for the current release.
+
 The release covers the supplied vignette about three nocturnal awakenings. It uses one deterministic clinical engine across Streamlit, the CLI and scripted tests. Each independent interview answer consumes one slot. Existing records and volunteered safety information are recorded separately.
 
 ## Acceptance and remaining evidence

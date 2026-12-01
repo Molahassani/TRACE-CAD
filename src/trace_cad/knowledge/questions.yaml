@@ -66,11 +66,11 @@
     پانیک شبانه از خواب غیر REM و بدون رؤیا رخ می‌دهد و از کابوس، آپنه‌ی خواب و
     بیداری ناشی از رؤیا متمایز است؛ شروع با برخاستن یا ادرار به سنکوپ وضعیتی/
     موقعیتی و شروع با غلت زدن به BPPV اشاره دارد.
-  evidence: [CRASKE-2005.s2, NICE-CG109.s7, AASM-2017-OSA.s1, AAO-2017-BPPV.s1]
+  evidence: [CRASKE-2005.s2, NICE-CG109.s7, AASM-2017-OSA.s1, AAO-2017-BPPV.s1, NREM-PARASOMNIA-2023.s1, SLEEP-PARALYSIS-2016.s1]
   parts:
     - id: trigger
       kind: single
-      skip_update: [positional]
+      skip_update: [positional, sleep_paralysis, confused_arousal]
       options:
         - id: nightmare
           label_fa: با کابوس یا خواب ترسناکی که یادم هست
@@ -89,6 +89,12 @@
         - id: rolling
           label_fa: با غلت زدن در تخت یا چرخاندن سر
           keywords: [غلت, چرخیدم, چرخش سر, rolled over, turned my head]
+        - id: sleep_paralysis
+          label_fa: هنگام بیداری هوشیار بودم اما موقتاً نمی‌توانستم حرکت کنم
+          keywords: [فلج خواب, نمی‌توانستم حرکت کنم, unable to move, sleep paralysis]
+        - id: confused_arousal
+          label_fa: با گیجی و بیداری ناقص از خواب برخاستم
+          keywords: [گیج بیدار شدم, بیداری ناقص, confused awakening]
         - id: unknown
           label_fa: نمی‌دانم
           keywords: [نمی‌دانم, نمیدونم, یادم نیست, don't know]

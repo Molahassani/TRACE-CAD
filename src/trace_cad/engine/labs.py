@@ -247,6 +247,19 @@ class LabResults:
 
         hb = readings.get("hb")
         hb_limit = {"male": 13.0, "female": 12.0}.get(self.sex, 12.0)
+        hb_row = rows.get("hb")
+        if (
+            hb is not None
+            and self.sex == "unknown"
+            and 12 <= hb < 13
+            and (hb_row is None or hb_row.reference_low is None)
+        ):
+            add(
+                "hb_reference_uncertain",
+                "هموگلوبین نیازمند تطبیق با محدوده مرجع متناسب با سن، جنس و شرایط بیمار است",
+                ("hb",),
+                category="data_quality",
+            )
         if hb is not None and (outside("hb", "below", hb_limit) or hb < 11):
             severity = "severe" if hb < 8 else "moderate" if hb < 11 else "mild" if hb < hb_limit else None
             add("anemia", "هموگلوبین پایین؛ نیازمند بررسی علت و علائم", ("hb",), severity=severity)
